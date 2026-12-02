@@ -19,6 +19,11 @@ The preview server runs from a worktree, not the main directory:
 
 ---
 
+## Narrated films (folder per film: `aaft-placements/` and newer)
+Follow the project skill `.claude/skills/narrated-film/` — storyboard first, `content/timeline.json` as the single timing source, ElevenLabs one take cut into clips, word-anchored cues, headless playback check (`scripts/play.cjs`) before reporting, Artifact republish from the same path. Preview: launch config `twincafe` (port 3457, repo root).
+
+---
+
 ## video2_201_v1_020426.html — Storylane WIP
 
 Working copy for a **new storylane**, built scene-by-scene. Started as a clone of `video2_v3_020426.html` (same single-file pattern: inline CSS/HTML/JS, GSAP, keyboard `switchScene(1–4)`).
