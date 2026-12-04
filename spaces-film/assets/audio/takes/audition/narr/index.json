@@ -1,0 +1,62 @@
+{
+ "role": "NARR",
+ "text": "Placement prep is all over the place. Group chats, old casebooks, a senior who might reply.\n\nThen practise. Just ask.\n\nInterview day. Every question answered. Every round practised. You walk in ready.",
+ "takes": [
+  {
+   "n": 1,
+   "label": "alok_v3",
+   "voice_id": "ojNjxYKrSUDwsRrANSYc",
+   "model": "eleven_v3",
+   "file": "1_alok_v3.mp3",
+   "secs": 15.2
+  },
+  {
+   "n": 2,
+   "label": "ranbir_v2",
+   "voice_id": "9PvnT6XRzlljoaDG6Knu",
+   "model": "eleven_multilingual_v2",
+   "file": "2_ranbir_v2.mp3",
+   "secs": 18.808
+  },
+  {
+   "n": 3,
+   "label": "ranbir_v3",
+   "voice_id": "9PvnT6XRzlljoaDG6Knu",
+   "model": "eleven_v3",
+   "file": "3_ranbir_v3.mp3",
+   "secs": 17.76
+  },
+  {
+   "n": 4,
+   "label": "sid_young_v3",
+   "voice_id": "ZJCbCDOhcxtHRm4A5Hxk",
+   "model": "eleven_v3",
+   "file": "4_sid_young_v3.mp3",
+   "secs": 18.4
+  },
+  {
+   "n": 5,
+   "label": "arjun_s_v3",
+   "voice_id": "vI5IuGhcicixEHytH8oX",
+   "model": "eleven_v3",
+   "file": "5_arjun_s_v3.mp3",
+   "secs": 16.96
+  },
+  {
+   "n": 6,
+   "label": "shalin_v3",
+   "voice_id": "cMIyRgOZdMqrilVzYCVh",
+   "model": "eleven_v3",
+   "file": "6_shalin_v3.mp3",
+   "secs": 14.96
+  },
+  {
+   "n": 7,
+   "label": "ash_female_v3",
+   "voice_id": "2dDzpDuNxZQVoXv3ZTep",
+   "model": "eleven_v3",
+   "file": "7_ash_female_v3.mp3",
+   "secs": 20.0
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Read-through</title>
+<style>
+:root{--bg:#F6F2EE;--card:#fff;--ink:#16141A;--mut:#6b6570;--acc:#E44D86;--line:#E4DFD9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17151A;--card:#222027;--ink:#F2EEF4;--mut:#A59FAC;--line:#34303A}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:820px;margin:0 auto;padding:36px 16px 80px}
+h1{font-size:26px;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+button{font:600 15px system-ui;border:0;border-radius:999px;padding:10px 20px;background:var(--acc);color:#fff;cursor:pointer}
+#tc{font:600 15px ui-monospace,monospace;color:var(--mut)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:64px 70px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+li .t{font:13px ui-monospace,monospace;color:var(--mut)} li .s{font:700 11px system-ui;letter-spacing:.08em;color:var(--mut);padding-top:2px}
+li.NARR .s{color:var(--acc)} li.on{outline:2px solid var(--acc)}
+li .b{font-size:12px;color:var(--mut)}
+</style></head>
+<body><main>
+<h1>Placement Spaces · voice read-through</h1>
+<p class="sub">Every recorded line in film order, at its real timing, with gaps where the visuals hold. Click a line to start from it.</p>
+<div class="bar"><button id="go">▶ Play from start</button><button id="stop" style="background:#6b6570">■ Stop</button><span id="tc">0:00.0</span></div>
+<ol id="list"></ol>
+</main>
+<script>
+let ctx, srcs=[], base=0, raf, rows=[];
+const fmt=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
+(async()=>{
+  const TL=await (await fetch('content/timeline.json',{cache:'no-store'})).json();
+  const C=await (await fetch('assets/audio/clips.json',{cache:'no-store'})).json();
+  let lastEnd=-Infinity, shift=0;
+  for(const b of TL.beats){
+    let st=b.start+shift; const br=b.breath??TL.breath??0.6;
+    if(b.clips.length && st+TL.lead<lastEnd+br){const d=lastEnd+br-(st+TL.lead); shift+=d; st+=d;}
+    let t=st+TL.lead;
+    for(const id of b.clips){ rows.push({id,t,dur:C[id].duration,spk:C[id].speaker,text:C[id].text,beat:b.id+' · '+b.name}); t+=C[id].duration+TL.gap; lastEnd=t-TL.gap; }
+  }
+  document.getElementById('list').innerHTML=rows.map((r,i)=>`<li class="${r.spk}" data-i="${i}"><span class="t">${fmt(r.t)}</span><span class="s">${r.spk}</span><div>${r.text}<div class="b">${r.beat}</div></div></li>`).join('');
+  document.querySelectorAll('li').forEach(li=>li.onclick=()=>play(rows[+li.dataset.i].t-0.2));
+  document.getElementById('go').onclick=()=>play(0);
+  document.getElementById('stop').onclick=stop;
+})();
+async function play(from){
+  stop(); ctx=ctx||new AudioContext(); await ctx.resume();
+  base=ctx.currentTime+0.1-from;
+  for(const r of rows){ if(r.t+r.dur<from) continue;
+    const buf=await ctx.decodeAudioData(await (await fetch(`assets/audio/${r.id}.mp3`)).arrayBuffer());
+    const s=ctx.createBufferSource(); s.buffer=buf; s.connect(ctx.destination);
+    s.start(Math.max(ctx.currentTime,base+r.t), Math.max(0,from-r.t)); srcs.push(s); }
+  const tick=()=>{ const t=ctx.currentTime-base; document.getElementById('tc').textContent=fmt(Math.max(0,t));
+    document.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',t>=rows[i].t&&t<rows[i].t+rows[i].dur)); raf=requestAnimationFrame(tick); };
+  tick();
+}
+function stop(){ srcs.forEach(s=>{try{s.stop()}catch(e){}}); srcs=[]; cancelAnimationFrame(raf); }
+</script>
+</body></html>

@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement Spaces Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Placement Spaces (generic, student-facing) — Storyboard v2, 3 Dec 2026.
+   Shares the CSS and app chrome of legal-agents/storyboard.html so the films look like one product. */
+:root{
+  --g-base:#F6E6E0;--g-peach:#EC9A64;--g-pink:#EE93B6;--g-peri:#A6A3EA;--g-rose:#F2A6BC;
+  --ink:#16141A;--accent:#E44D86;
+  --ground: radial-gradient(62% 70% at 0% 0%, var(--g-peach) 0%, rgba(236,154,100,0) 72%),
+            radial-gradient(42% 62% at 100% 42%, var(--g-pink) 0%, rgba(238,147,182,0) 72%),
+            radial-gradient(58% 62% at 100% 100%, var(--g-peri) 0%, rgba(166,163,234,0) 76%),
+            radial-gradient(46% 56% at 0% 100%, var(--g-rose) 0%, rgba(242,166,188,0) 72%),
+            var(--g-base);
+  --ui-ink:#111827;--ui-ink-2:#4B5563;--ui-ink-3:#9CA3AF;--ui-line:#E7E7EA;--ui-chip:rgba(15,23,42,.05);
+  --plum:#3B0964;--lav:#6E5BD8;
+  --f-head:'Instrument Serif',Georgia,serif;
+  --f-ui:'Geist',system-ui,-apple-system,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#EEEAE6;color:var(--ink);font-family:var(--f-ui);-webkit-font-smoothing:antialiased}
+.board{max-width:1920px;margin:0 auto;padding:72px 64px 120px}
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #D9D3CC;padding-bottom:28px;margin-bottom:56px;gap:24px;flex-wrap:wrap}
+.board-head h1{font:400 56px/1 var(--f-head)}
+.board-head h1 em{color:var(--accent)}
+.board-head p{color:#5b5560;font-size:16px;margin-top:10px;max-width:900px;line-height:1.5}
+.board-head .meta{font-size:13px;color:#5b5560;text-align:right;line-height:1.7}
+.sec{margin-bottom:72px}
+.sec-title{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6b6570;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols2{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.note{background:#fff;border:1px solid #E4DFD9;border-radius:16px;padding:28px}
+.note h3{font:400 28px/1.1 var(--f-head);margin-bottom:12px}
+.note h3 em{color:var(--accent)}
+.note li{font-size:15px;line-height:1.6;color:#4b4650;margin:0 0 6px 18px}
+.note li b{color:var(--ink);font-weight:600}
+.note p{font-size:15px;line-height:1.6;color:#4b4650;margin-bottom:10px}
+.vo-read p{font:400 24px/1.45 var(--f-head);color:var(--ink);margin-bottom:12px}
+.vo-read p small{font:500 12px var(--f-ui);color:#8a838f;letter-spacing:.06em;margin-right:10px;vertical-align:3px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:44px 48px}
+.frame-wrap h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.frame-wrap h4 small{font-weight:500;color:#8a838f;margin-left:6px}
+.frame-wrap p{font-size:13px;color:#5b5560;margin-bottom:6px;line-height:1.5}
+.frame-wrap p.vo{font-size:14px;color:var(--ink);background:#fff;border:1px solid #E4DFD9;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.frame-wrap p.vo b{font-size:11px;letter-spacing:.12em;color:var(--accent);margin-right:8px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 40px rgba(0,0,0,.08);cursor:zoom-in;background:var(--g-base)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.ph-tag{position:absolute;left:24px;bottom:20px;z-index:60;font:600 12px/1 var(--f-ui);letter-spacing:.1em;color:#9a3412;background:#FFEDD5;border:1px solid #FDBA74;border-radius:6px;padding:7px 9px}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E4DFD9;border-radius:16px;overflow:hidden}
+table.tbl th,table.tbl td{text-align:left;padding:13px 18px;border-bottom:1px solid #F0ECE7;font-size:14px;vertical-align:top;line-height:1.5}
+table.tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b6570;font-weight:600;background:#FAF8F6}
+table.tbl td:first-child{font-weight:600;white-space:nowrap}
+table.tbl em{font-family:var(--f-head);font-size:19px;color:var(--accent)}
+table.tbl td.vo{color:var(--ink);font-weight:500}
+.flag{display:inline-block;font-size:11px;font-weight:600;color:#9a3412;background:#FFEDD5;border-radius:4px;padding:2px 6px;margin-left:4px}
+.btn-replay{font:600 13px var(--f-ui);border:1px solid #D9D3CC;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.lightbox{position:fixed;inset:0;background:rgba(20,18,24,.86);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox .lb-frame{position:relative;overflow:hidden;border-radius:6px}
+
+/* ============ SCENE PRIMITIVES ============ */
+.ground{position:absolute;inset:0;background:var(--ground)}
+.tc-corner{position:absolute;right:64px;top:42px;width:206px;color:var(--ink);z-index:20}
+.head{position:absolute;left:0;right:0;top:78px;text-align:center;font:400 76px/1 var(--f-head);color:var(--ink);letter-spacing:-.005em;z-index:10}
+.head em,.big em,.side-head em{font-style:italic;color:var(--accent)}
+.big{font:400 92px/1.08 var(--f-head);color:var(--ink)}
+.w{display:inline-block}
+.p1 .w{opacity:0;transition:opacity 220ms ease-out}
+.p1 .w.on{opacity:1}
+.side-head{position:absolute;font:400 84px/1.05 var(--f-head);color:var(--ink);z-index:8}
+.side-head .dim{color:rgba(22,20,26,.28)}
+.cursor{position:absolute;width:34px;height:34px;z-index:40;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.ecard{position:absolute;background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(80,30,80,.14);padding:28px 32px;z-index:8;font-family:var(--f-ui)}
+.ecard .eb{font:600 15px/1 var(--f-ui);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.ecard ul{list-style:none;margin-top:16px}
+.ecard li{display:flex;align-items:center;gap:14px;font:500 24px/1.3 var(--f-ui);color:var(--ink);padding:10px 0;border-top:1px solid #EFEBEF}
+.ecard li:first-child{border-top:0}
+.ecard li i{width:30px;height:30px;border-radius:50%;background:#FBE3EC;color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;font-style:normal;font-size:15px;font-weight:600}
+
+/* browser window */
+.bw{position:absolute;left:210px;top:186px;width:1500px;height:780px;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(60,20,60,.06),0 40px 90px rgba(80,30,80,.16);overflow:hidden;z-index:5}
+.bw.r{left:800px;top:130px;width:1040px;height:860px}
+.bw-bar{height:46px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #EFEDEB;background:#fff}
+.bw-bar .dots{position:absolute;left:20px;top:17px;display:flex;gap:8px}
+.bw-bar .dots i{width:12px;height:12px;border-radius:50%}
+.bw-bar .url{font:500 14px var(--f-ui);color:#3f3a44;background:#F3F1EE;border-radius:8px;padding:5px 82px}
+.bw-body{position:absolute;left:0;right:0;top:46px;bottom:0;overflow:hidden}
+
+/* twincafe app (rebuilt from staging) */
+.app{position:absolute;left:0;top:0;width:100%;height:100%;zoom:1.32;font-family:var(--f-ui);color:var(--ui-ink);background:#F7F7F8;display:flex}
+.sb{width:186px;flex:none;padding:12px 10px;font-size:12px;color:var(--ui-ink)}
+.sb .lg{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+.sb .lg svg{width:84px;color:var(--ui-ink)}
+.sb .srch{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--ui-line);border-radius:8px;padding:6px 8px;color:var(--ui-ink-3);margin-bottom:12px}
+.sb .it{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px}
+.sb .it.on{background:#ECEAF3}
+.sb .grp{color:var(--ui-ink-2);padding:7px 6px 3px}
+.sb .mi{width:16px;height:16px;border-radius:50%;color:#fff;font-size:7px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.main{flex:1;margin:8px 8px 8px 0;background:#fff;border-radius:12px;border:1px solid #ECECEE;position:relative;overflow:hidden}
+.app.solo .main{margin:0;border-radius:0;border:0}
+.mh{height:50px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:12px}
+.mh .bk{color:var(--ui-ink-2)}
+.mh b{display:block;font-size:13px;font-weight:600}
+.mh span{font-size:10.5px;color:var(--ui-ink-2)}
+.mh .sum{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:500;font-size:12px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--lav);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.av.sm{width:24px;height:24px;font-size:9px}
+.av.cl{background:#B4572B}
+.col{position:absolute;left:50%;transform:translateX(-50%);width:560px;top:56px}
+.card{border:1px solid var(--ui-line);border-radius:14px;padding:12px 14px;background:#fff;font-size:12px;line-height:1.55;margin-bottom:12px}
+.card .ey{font-size:10.5px;color:var(--ui-ink-2)}
+.card h6{font-size:13px;font-weight:600;margin:2px 0 6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0}
+.chk.todo{color:var(--ui-ink-3)}
+.chk .sp{width:12px;height:12px;border-radius:50%;border:1.5px solid #9CA3AF;border-top-color:transparent}
+.trow{display:flex;gap:10px;margin-bottom:12px;font-size:12px;line-height:1.55}
+.trow .nm{font-weight:600;font-size:12.5px;margin-bottom:2px}
+.mine{display:flex;justify-content:flex-end;margin-bottom:12px}
+.mine .bub{background:var(--ui-chip);border-radius:18px;padding:8px 14px;font-size:12.5px;max-width:420px}
+.fchip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ui-line);border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:500;margin-bottom:6px}
+.fchip .pdf{width:22px;height:26px;border-radius:4px;background:#E5383B;color:#fff;font-size:7px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.ans{display:inline-flex;align-items:center;gap:6px;background:var(--ui-chip);border-radius:999px;padding:4px 10px;font-size:11.5px}
+.ans a{color:var(--lav);font-weight:500}
+.kv{background:#F7F7F8;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:11.5px}
+.kv div{display:flex;gap:10px;padding:2px 0}
+.kv div span{width:90px;color:var(--ui-ink-2);flex:none}
+.tagai{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#6D28D9;background:#F1ECFE;border-radius:999px;padding:3px 9px}
+.flagl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.flagl span{font-size:10.5px;background:#FEF3E7;color:#9A3412;border-radius:6px;padding:3px 7px}
+.btn-p{display:inline-flex;align-items:center;gap:6px;background:var(--plum);color:#fff;font-size:11.5px;font-weight:600;border-radius:8px;padding:7px 12px}
+.btn-s{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;border:1px solid var(--ui-line);border-radius:8px;padding:6px 11px;background:#fff}
+.seg{display:flex;gap:6px;margin:6px 0 4px}
+.seg span{font-size:11px;font-weight:500;border:1px solid var(--ui-line);border-radius:8px;padding:5px 10px;background:#fff}
+.seg span.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.q{font-size:11.5px;font-weight:600;margin-top:8px}
+.ta{border:1px solid var(--ui-line);border-radius:8px;padding:7px 9px;font-size:11.5px;line-height:1.5;margin-top:4px;background:#fff}
+.ta del{color:#B91C1C}
+.ta ins{text-decoration:none;background:#E7F6EC;color:#14532D}
+.caret{display:inline-block;width:1.5px;height:13px;background:var(--ui-ink);vertical-align:-2px;margin-left:1px}
+.meta{font-size:11px;color:var(--ui-ink-2);display:flex;align-items:center;gap:6px;padding:1px 0}
+.meta.ok{color:#157F45}
+.comp{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:600px;border:1px solid var(--ui-line);border-radius:14px;padding:10px 12px 34px;font-size:12px;color:var(--ui-ink-3);background:#fff}
+.disc{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:9px;color:var(--ui-ink-3)}
+.pdfp{position:absolute;right:0;top:0;bottom:0;width:330px;border-left:1px solid var(--ui-line);background:#fff;padding:14px 16px;font-size:11px;line-height:1.55}
+.pdfp .ph{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:10px}
+.pdfp .pg{border:1px solid var(--ui-line);border-radius:8px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.pdfp h5{font-size:13px;font-weight:600;margin-bottom:6px}
+.pdfp .sig{margin-top:12px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--ui-line);padding-top:10px;font-size:10.5px;color:var(--ui-ink-2)}
+.pdfp .sig b{font:400 20px var(--f-head);font-style:italic;color:var(--ui-ink)}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,.42)}
+.pay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.25);font-size:12px}
+.pay .pt{background:linear-gradient(135deg,#2F5BEA,#1E40AF);color:#fff;padding:14px 16px}
+.pay .pt span{font-size:10.5px;opacity:.8}
+.pay .pt b{display:block;font-size:22px;font-weight:600;margin-top:2px}
+.pay .po{padding:12px 16px}
+.pay .po div{display:flex;justify-content:space-between;border:1px solid var(--ui-line);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.pay .go{margin:4px 16px 14px;background:#111827;color:#fff;border-radius:8px;text-align:center;padding:9px;font-weight:600}
+
+/* scene 3: twin card with agents */
+.tw-card{position:absolute;left:660px;top:330px;width:600px;height:420px;border-radius:32px;background:rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(80,30,80,.12)}
+.tw-id{position:absolute;left:0;right:0;top:44px;text-align:center}
+.tw-id .bigav{width:132px;height:132px;border-radius:50%;margin:0 auto;background:var(--lav);color:#fff;font:600 46px var(--f-ui);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(110,91,216,.14)}
+.tw-id b{display:block;font:400 44px var(--f-head);margin-top:20px}
+.tw-id span{font:500 20px var(--f-ui);color:#6b6570}
+.agent{position:absolute;display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 22px 16px 16px;box-shadow:0 14px 36px rgba(80,30,80,.12);font:600 22px var(--f-ui);color:var(--ink);z-index:6}
+.agent i{width:44px;height:44px;border-radius:12px;background:#F1ECFE;display:flex;align-items:center;justify-content:center;color:#6D28D9;font-style:normal}
+.agent small{display:block;font:500 16px var(--f-ui);color:#8b8592;margin-top:2px}
+.agent.add{background:rgba(255,255,255,.5);border:2px dashed rgba(59,9,100,.3);box-shadow:none;color:#5b5560}
+/* scene 10: use-case rail */
+.rail{position:absolute;left:1230px;top:200px;width:560px;z-index:6}
+.uc{background:#fff;border-radius:20px;box-shadow:0 14px 36px rgba(80,30,80,.12);padding:22px 26px;margin-bottom:18px;font-family:var(--f-ui)}
+.uc b{display:block;font-size:26px;font-weight:600;color:var(--ink)}
+.uc span{display:block;font-size:18px;color:#6b6570;margin-top:6px;line-height:1.4}
+.uc.dim{opacity:.55;transform:scale(.94);transform-origin:left center}
+.more-uc{font:400 34px/1.5 var(--f-head);color:rgba(22,20,26,.45);padding-left:8px;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+
+/* v2: Spaces chrome, readout panel, one-box status, redlined PDF */
+.av.sp{background:var(--plum);border-radius:8px}
+.tw-id .bigav.sq{border-radius:34px;background:var(--plum);box-shadow:0 0 0 8px rgba(59,9,100,.12)}
+.bl{margin:4px 0 0 16px;color:var(--ui-ink-2);font-size:12px;line-height:1.6}
+.pend{display:inline-flex;align-items:center;gap:6px;background:#FEF3C7;color:#92400E;font-weight:700;font-size:11px;border-radius:999px;padding:4px 10px}
+.pend i{width:7px;height:7px;border-radius:50%;background:#D97706}
+.pend.lg{font-size:12.5px;padding:6px 12px}
+.hr{border-top:1px solid var(--ui-line);margin:8px 0}
+.iss{border:1px solid var(--ui-line);border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:11px;line-height:1.5;background:#fff}
+.iss b{font-size:11.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.iss .sev{font-size:9.5px;font-weight:600;border-radius:5px;padding:2px 6px;background:#FEE2E2;color:#991B1B}
+.iss .sev.m{background:#FEF3C7;color:#92400E}
+.iss .pr{color:#14532D;margin-top:3px}
+.btn-s.hl{border-color:var(--plum);color:var(--plum);box-shadow:0 0 0 3px rgba(59,9,100,.12)}
+.pdfp.doc{width:430px;background:#F3F4F6}
+.pdfp.doc .pg{background:#fff;padding:16px 18px}
+.pdfp .lh{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ui-ink-2);border-bottom:2px solid var(--plum);padding-bottom:6px;margin-bottom:10px}
+.pdfp .lh b{color:var(--plum);font-size:10.5px}
+.pdfp .rl{font-size:10.5px;line-height:1.55;margin-top:3px}
+.pdfp .rl del{color:#B91C1C}
+.pdfp .rl ins{text-decoration:none;background:#E7F6EC;color:#14532D}
+/* v2.1: staging readout panel + Razorpay checkout recreation (from nda-full 1:24–1:38) */
+.rdp{position:absolute;right:0;top:0;bottom:0;width:470px;border-left:1px solid var(--ui-line);background:#FAFAFB;overflow:hidden}
+.rdp-h{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 16px;background:#fff;border-bottom:1px solid var(--ui-line)}
+.rdp-h b{display:block;font-size:13px;font-weight:600}
+.rdp-h span{font-size:10.5px;color:var(--ui-ink-2)}
+.rdp-h .ic{font-size:13px;color:var(--ui-ink-2)}
+.rdp-pg{margin:12px 14px;background:#fff;border:1px solid var(--ui-line);border-radius:10px;padding:18px 22px;box-shadow:0 2px 10px rgba(0,0,0,.04);font-size:11.5px;line-height:1.55}
+.rdp-pg h3{font-size:20px;font-weight:600;margin:2px 0 8px}
+.rdp-pg p{color:var(--ui-ink);margin-bottom:6px}
+.rdp-pg h4{font-size:12.5px;font-weight:600;margin:12px 0 4px}
+.kt{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:3px 0}
+.kt span{color:var(--ui-ink-2)}
+.rzp-dim{position:absolute;left:0;right:0;top:46px;bottom:0;background:rgba(17,24,39,.45);z-index:3}
+.rzp{position:absolute;left:770px;top:232px;width:380px;height:650px;border-radius:12px;overflow:hidden;background:#fff;z-index:8;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:var(--f-ui)}
+.rzp-h{height:60px;background:#0E2F75;display:flex;align-items:center;gap:12px;padding:0 16px;color:#fff;font-size:18px}
+.rzp-h .lt{width:36px;height:36px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center}
+.rzp-h b{font-weight:600;flex:1}
+.rzp-h .u{opacity:.6}
+.rzp-s{position:absolute;left:0;right:0;top:60px;bottom:0;text-align:center;opacity:0;background:#fff;animation:5s infinite}
+.rzp-s h5{font:600 22px var(--f-ui);color:#111;margin-top:46px}
+.rzp-s p{font-size:14px;color:#555;margin-top:10px}
+.proc{animation-name:rzProc}.conf{animation-name:rzConf}
+.succ{top:0;background:#08A04B;animation-name:rzSucc}
+.succ .rd{color:rgba(255,255,255,.78);font-size:13px;margin-top:40px}
+.succ h5{color:#fff;margin-top:6px}
+.coin{position:absolute;left:50%;top:250px;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFF3A6 0 10%,#FFD43B 32%,#F2B705 70%,#D99A00 100%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.28),inset -6px -8px 0 rgba(180,120,0,.25);animation:rzCoin .8s linear infinite;z-index:2}
+.coin.sm{top:230px}
+.streak{position:absolute;left:0;top:240px;width:196px;height:116px;background:linear-gradient(90deg,rgba(59,111,224,0) 0%,rgba(59,111,224,.35) 45%,#3B6FE0 100%);clip-path:polygon(0 0,100% 40%,100% 60%,0 100%);transform-origin:right center;animation:rzStreak 5s infinite}
+.cxl{position:absolute;left:20px;right:20px;bottom:20px;border:1px solid #E5E7EB;border-radius:6px;padding:12px;color:#2563EB;font-size:14px}
+.rzp .sec{position:absolute;left:0;right:0;bottom:18px;font-size:12px;color:#9CA3AF}
+.rzp .sec b{font-style:italic;color:#0E2F75;font-weight:700}
+.rzp .sec.w,.rzp .sec.w b{color:#fff}
+.badge{position:absolute;left:50%;top:190px;width:0;height:0}
+.ring{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 7px #8BF06C;display:flex;align-items:center;justify-content:center;animation:rzPop 5s infinite}
+.tick{stroke-dasharray:24;stroke-dashoffset:24;animation:rzTick 5s infinite}
+.ray{position:absolute;left:-2.5px;top:-8px;width:5px;height:16px;border-radius:3px;background:#C6F76B;opacity:0;animation:rzRay 5s infinite}
+.rcpt{position:absolute;left:18px;right:18px;bottom:52px;background:#EEF4FB;border-radius:10px;padding:14px 16px;text-align:left;font-size:12px;color:#6B7280;animation:rzRcpt 5s infinite}
+.rcpt .r1{display:flex;justify-content:space-between;color:#111;font-size:15px}
+.rcpt .r2{margin-top:6px}
+.rcpt .r3{margin-top:12px;text-align:center;font-size:11px}
+@keyframes rzProc{0%{opacity:1;transform:translateY(40px)}3%,9%{opacity:1;transform:none}11%,100%{opacity:0}}
+@keyframes rzConf{0%,9%{opacity:0}11%,33%{opacity:1}35%,100%{opacity:0}}
+@keyframes rzSucc{0%,33%{opacity:0}35%,100%{opacity:1}}
+@keyframes rzCoin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.18)}}
+@keyframes rzStreak{0%,18%{opacity:0;transform:scaleX(0)}24%,33%{opacity:1;transform:scaleX(1)}35%,100%{opacity:0}}
+@keyframes rzPop{0%,35%{transform:scale(.2);opacity:0}40%{transform:scale(1.15);opacity:1}44%,100%{transform:scale(1);opacity:1}}
+@keyframes rzTick{0%,40%{stroke-dashoffset:24}47%,100%{stroke-dashoffset:0}}
+@keyframes rzRay{0%,38%{opacity:0;transform:rotate(var(--a)) translateY(-58px)}42%{opacity:1}56%,100%{opacity:0;transform:rotate(var(--a)) translateY(-100px)}}
+@keyframes rzRcpt{0%,42%{transform:translateY(40px);opacity:0}50%,100%{transform:none;opacity:1}}
+/* v3: staging left nav (first entry), space header Agents button, breadth swaps + idea sweep */
+.app.nav .main{margin-top:30px}
+.app.nav .sb .it{padding:3.2px 6px;font-size:11.5px;white-space:nowrap}
+.sb .it svg{flex:none;color:var(--ui-ink-2)}
+.sb .it.sub{padding-left:14px}
+.sb .it.mut{color:var(--ui-ink-2)}
+.sb .it.on{color:#3B0964;font-weight:600}
+.sb .chev{margin-left:auto;color:var(--ui-ink-3);display:flex}
+.sb .udot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#5B21B6}
+.sb .stack{display:flex;align-items:center;padding:1px 0 4px 22px}
+.sb .stack span{width:15px;height:15px;border-radius:50%;margin-left:-4px;border:1.5px solid #F7F7F8}
+.sb .stack em{font-style:normal;background:#3B0964;color:#fff;font-size:7px;font-weight:600;padding:2px 4px;border-radius:999px;margin-left:-3px}
+.topr{position:absolute;right:12px;top:4px;display:flex;align-items:center;gap:12px;z-index:2}
+.topr .bell{position:relative;color:var(--ui-ink-2);display:flex}
+.topr .bell b{position:absolute;top:-5px;right:-8px;background:#5B21B6;color:#fff;font-size:7px;border-radius:999px;padding:1px 3px}
+.mh .agb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ui-line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--ui-ink);position:relative}
+.mh .agb i{position:absolute;top:-1px;right:-1px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dl{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:10.5px;font-weight:600;color:#B91C1C;background:#FEE2E2;border-radius:6px;padding:3px 8px}
+.uc.ag{display:flex;align-items:center;gap:16px}
+.uc.ag i{width:52px;height:52px;border-radius:14px;background:#F1ECFE;color:#6D28D9;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;flex:none}
+.uc.ag.dim{opacity:.55;transform:scale(.94);transform-origin:right center}
+.uc.ag.on{box-shadow:0 0 0 3px rgba(228,77,134,.35),0 18px 44px rgba(80,30,80,.18)}
+.glow-link{position:absolute;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(228,77,134,0),rgba(228,77,134,.8));z-index:6;filter:blur(1px)}
+.sweep{position:absolute;left:0;right:0;top:250px;z-index:7}
+.sweep .row{position:relative;height:122px}
+.sweep .lbl{position:absolute;left:40px;top:2px;z-index:2;font:600 13px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#6b6570;background:rgba(255,255,255,.8);border-radius:6px;padding:4px 8px}
+.trk{position:absolute;top:30px;left:0;display:flex;gap:18px;white-space:nowrap;animation:mq 18s linear infinite}
+.trk.r{animation-direction:reverse}
+.sweep .row:nth-child(2) .trk{animation-duration:22s}.sweep .row:nth-child(3) .trk{animation-duration:15s}.sweep .row:nth-child(4) .trk{animation-duration:25s}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pil{font:500 24px var(--f-ui);padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.82);border:1.5px solid rgba(59,9,100,.16);color:var(--ink)}
+.pil.st{background:rgba(255,255,255,.82);border-color:rgba(59,9,100,.16);color:var(--ink)}
+.pil.hot{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.1);margin:0 14px;box-shadow:0 10px 30px rgba(228,77,134,.35)}
+.fly{position:absolute;z-index:8;font:500 22px var(--f-ui);padding:12px 22px;border-radius:999px;background:#FBE3EC;color:#8A1C47;transform-origin:left center}
+.addag{position:absolute;left:1500px;top:900px;z-index:9;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:14px 18px 14px 14px;font:600 24px var(--f-ui);color:var(--ink);box-shadow:0 0 0 6px rgba(228,77,134,.18),0 18px 44px rgba(80,30,80,.2)}
+.addag .pl{width:38px;height:38px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.addag b{background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-size:18px}
+/* v3.1: real Space chrome (staging 1 Dec) + closed icon rail after first entry */
+.app.cl .main{margin:30px 8px 8px 0}
+.app.cl .main,.app.nav .main{background:#F6F6F7}
+.crail{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px;color:var(--ui-ink-2)}
+.crail span{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.crail span.on{background:#ECEAF3;color:#3B0964}
+.crail .gap{height:8px}
+.mh{background:#fff;border-bottom:1px solid #EFEFF1;height:56px}
+.mh .av.sp{width:34px;height:34px;border-radius:9px;font-size:12px}
+.mh span .sh{display:inline-flex;vertical-align:-2px;margin:0 2px 0 3px}
+.mh .sum{gap:8px}
+.mh .agb{padding:5px 12px;font-size:11.5px;gap:6px}
+.mh .kb{width:28px;height:28px;border:1px solid var(--ui-line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ui-ink-2);margin:0!important}
+.ddv{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:600;color:var(--ui-ink-2);margin:2px 0 12px}
+.ddv::before,.ddv::after{content:'';flex:1;border-top:1px solid #E5E5E8}
+.mine{justify-content:flex-start;padding-left:34px}
+.umsg{display:flex;gap:10px;margin-bottom:12px}
+.umsg .nm{font-weight:600;font-size:12.5px;margin-bottom:3px}
+.ubub{display:inline-block;background:#fff;border:1px solid var(--ui-line);border-radius:14px;padding:7px 12px;font-size:12.5px;line-height:1.5}
+.at{background:#ECE6FB;color:#5B21B6;border-radius:4px;padding:0 3px}
+.ubub .t,.rcard .t{font-size:9.5px;color:var(--ui-ink-3);margin-left:8px}
+.trow .av.sp{position:relative}
+.trow .av.sp::after{content:'';position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#5B21B6;border:2px solid #fff}
+.rcard{background:#fff;border:1px solid var(--ui-line);border-radius:14px;padding:9px 12px;font-size:12px;line-height:1.55}
+.chime{display:inline-flex;gap:5px;align-items:center;margin-top:6px;background:#F3F4F6;border-radius:999px;padding:3px 9px;font-size:10.5px;color:var(--ui-ink-2)}
+.comp.rc{padding:0;bottom:24px;overflow:hidden;color:var(--ui-ink-3)}
+.comp.rc .tb{display:flex;gap:16px;padding:5px 12px;background:#FAFAFA;border-bottom:1px solid var(--ui-line);font-size:11px;color:var(--ui-ink-2)}
+.comp.rc .ph{padding:8px 12px 4px;font-size:12px}
+.comp.rc .cr{display:flex;align-items:center;gap:8px;padding:2px 10px 7px;color:var(--ui-ink-2)}
+.pub{display:inline-flex;align-items:center;gap:4px;background:#ECEAF3;color:#3B0964;font-weight:600;font-size:10.5px;border-radius:999px;padding:3px 8px;position:relative}
+.pub i{position:absolute;top:-2px;right:-2px;width:5px;height:5px;border-radius:50%;background:#3B0964}
+.comp.rc .rt{margin-left:auto;display:flex;align-items:center;gap:8px}
+.snd{width:22px;height:22px;border-radius:50%;background:#F3F4F6;display:flex;align-items:center;justify-content:center}
+.discl{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:8.5px;color:var(--ui-ink-3)}
+.discl u{text-decoration:underline}
+
+/* composer: proportions matched to the real Space composer (1 Dec screenshot) */
+.comp.rc{bottom:28px;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.comp.rc .tb{gap:24px;padding:9px 18px;font-size:13px;background:#F5F5F6;color:#4B5563}
+.comp.rc .tb b{font-weight:700}.comp.rc .tb i{font-style:italic;font-weight:400}.comp.rc .tb u{text-underline-offset:2px}
+.comp.rc .ph{padding:14px 18px 20px;font-size:12.5px;color:#8B8F98}
+.comp.rc .cr{display:flex;align-items:center;gap:12px;padding:4px 12px 11px 16px;color:#4B5563;font-size:15px}
+.comp.rc .pub{gap:6px;padding:5px 12px;font-size:11.5px}
+.comp.rc .pub i{top:-3px;right:-3px;width:6px;height:6px}
+.comp.rc .pub svg:last-child{margin-left:2px}
+.comp.rc .rt{gap:16px}
+.comp.rc .snd{width:28px;height:28px;background:#F1F1F3;color:#4B5563}
+.discl{bottom:9px;font-size:9px}
+.tv{bottom:160px}
+/* viewpoint pill: whose screen is this? (top-left, mirrors the logo) */
+.pov{position:absolute;left:64px;top:38px;z-index:30;display:flex;align-items:center;gap:12px;white-space:nowrap;background:#fff;border-radius:999px;padding:8px 26px 8px 8px;box-shadow:0 10px 30px rgba(80,30,80,.12);font:500 25px var(--f-ui);color:var(--ink)}
+.pov .av{width:50px;height:50px;font-size:17px}
+.pov b{font-weight:600}
+.pov .rl{color:#6b6570}
+@media (max-width:1200px){.frames,.cols3,.cols2{grid-template-columns:1fr}.board{padding:40px 16px 80px}}
+
+/* ===== 9b · before / after with Twin Agents (2 Dec feedback) ===== */
+.ba-row{position:absolute;left:122px;top:262px;display:flex;gap:24px}
+.ba-card{width:316px;height:486px;border-radius:24px;background:#fff;box-shadow:0 18px 50px rgba(60,20,60,.12);padding:16px 16px 20px;display:flex;flex-direction:column;font-family:var(--f-ui);color:var(--ui-ink)}
+.ba-card.bf{background:rgba(250,249,251,.86);box-shadow:0 10px 30px rgba(40,30,60,.08)}
+.ba-vig{position:relative;height:300px;border-radius:16px;background:#F6F4F2;overflow:hidden;font-size:13px;line-height:1.35}
+.ba-card.bf .ba-vig{background:#EFEEF2;filter:saturate(.35)}
+.ba-step{margin-top:18px;font:600 12px/1 var(--f-ui);letter-spacing:.14em;color:#8b8592}
+.ba-t{margin-top:8px;font:600 25px/1.18 var(--f-ui);letter-spacing:-.01em;color:var(--ink)}
+.ba-pain{margin-top:auto;display:flex;align-items:center;gap:9px;font:400 24px/1.1 var(--f-head);font-style:italic;color:#7a3a52}
+.ba-pain i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #C4677F;color:#C4677F;font:700 13px/18px var(--f-ui);font-style:normal;text-align:center}
+.ba-good{margin-top:auto;display:flex;align-items:center;gap:9px;font:400 24px/1.1 var(--f-head);font-style:italic;color:var(--ink)}
+.ba-good i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/22px var(--f-ui);font-style:normal;text-align:center}
+.ba-when{position:absolute;right:10px;top:10px;font:600 12px/1 var(--f-ui);color:#5b5560;background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ba-pill{display:inline-block;font:600 12px/1 var(--f-ui);border-radius:999px;padding:6px 11px}
+.ba-pill.ag{background:var(--accent);color:#fff}
+.ba-pill.wh{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(22,20,26,.12)}
+.ba-who{position:absolute;left:10px;top:10px}
+/* vignette parts */
+.vg-pad{position:absolute;inset:40px 14px 14px}
+.vg-mail{display:flex;gap:8px;align-items:center;padding:8px 9px;border-radius:10px;background:#fff;margin-bottom:6px}
+.vg-mail .d{width:24px;height:24px;border-radius:50%;background:#D9D5DE;flex:none}
+.vg-mail .ln{flex:1;min-width:0}
+.vg-mail .ln b{display:block;font-size:12px;color:#374151}
+.vg-mail .ln span{display:block;font-size:11.5px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-bar{height:7px;border-radius:4px;background:#DDD9E0;margin:4px 0}
+.vg-badge{position:absolute;left:14px;top:12px;font:700 12px/1 var(--f-ui);color:#374151;display:flex;gap:6px;align-items:center}
+.vg-badge em{font-style:normal;background:#B4536E;color:#fff;border-radius:999px;padding:3px 7px;font-size:11px}
+.vg-bub{max-width:220px;margin-left:auto;background:#fff;border-radius:12px 12px 3px 12px;padding:8px 10px;color:#374151;font-size:12px;margin-bottom:4px}
+.vg-ts{text-align:right;font-size:10.5px;color:#9CA3AF;margin-bottom:8px}
+.vg-gap{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--f-ui);color:#7a3a52;margin:6px 0 10px}
+.vg-gap:before,.vg-gap:after{content:"";flex:1;height:1px;background:#CFC9D3}
+.vg-doc{position:absolute;left:30px;right:30px;top:44px;bottom:14px;background:#fff;border-radius:6px;padding:14px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.vg-doc .l{height:6px;border-radius:3px;background:#E3E0E6;margin:7px 0}
+.vg-doc .x{height:6px;border-radius:3px;background:#E3E0E6;margin:7px 0;position:relative}
+.vg-doc .x:after{content:"";position:absolute;left:-2px;right:-2px;top:2px;height:2px;background:#C0392B}
+.vg-doc .ins{height:6px;border-radius:3px;background:#E7A0A0;margin:7px 0}
+.vg-file{display:flex;align-items:center;gap:7px;background:#fff;border-radius:9px;padding:7px 9px;font-size:11.5px;color:#374151;margin-bottom:7px}
+.vg-file .ic{flex:none;font:700 9px/1 var(--f-ui);color:#fff;background:#2B579A;border-radius:3px;padding:4px 3px}
+.vg-file .ar{margin-left:auto;font-size:11px;color:#6B7280;white-space:nowrap}
+.vg-sig{font:400 44px/1 var(--f-head);font-style:italic;color:#1F2A6B;text-align:center;margin-top:6px}
+.vg-sigl{text-align:center;font-size:11px;color:#6B7280;border-top:1px solid #D1D5DB;margin:4px 30px 14px;padding-top:6px}
+.vg-inv{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;color:#374151}
+.vg-inv b{color:#B4536E;font-size:11.5px}
+.vg-chat{display:flex;gap:8px;align-items:flex-start}
+.vg-chat .av{width:26px;height:26px;border-radius:50%;background:#C9B6E4 center/cover;flex:none}
+.vg-chat .bx{background:#fff;border-radius:3px 12px 12px 12px;padding:8px 10px;font-size:12px;color:#374151}
+.vg-chat .nm{font:600 11px/1 var(--f-ui);color:#111827;margin-bottom:4px}
+.vg-pdf{display:flex;align-items:center;gap:7px;margin-top:7px;background:#F3F4F6;border-radius:8px;padding:6px 8px;font-size:11px;color:#374151}
+.vg-pdf .ic{font:700 9px/1 var(--f-ui);color:#fff;background:#DC2626;border-radius:3px;padding:4px 3px}
+.vg-q{font-size:11.5px;color:#4B5563;margin:6px 0 4px}
+.vg-chip{display:inline-flex;gap:5px;align-items:center;font:600 11.5px/1 var(--f-ui);background:var(--plum);color:#fff;border-radius:999px;padding:6px 10px}
+.vg-chip.off{background:#fff;color:#4B5563;box-shadow:0 0 0 1px #E5E7EB}
+.vg-ok{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:7px;justify-content:center;font:600 12px/1 var(--f-ui);color:#047857;background:#ECFDF5;border-radius:9px;padding:8px}
+.vg-del{color:#B91C1C;text-decoration:line-through;font-size:11px}
+.vg-insT{color:#047857;font-size:11px;font-weight:600}
+.vg-ro{background:#fff;border-radius:12px;padding:10px 12px}
+.vg-ro h6{font:600 12.5px/1.2 var(--f-ui);color:#111827;display:flex;justify-content:space-between;align-items:center}
+.vg-ro h6 span{font:600 10px/1 var(--f-ui);color:var(--lav);background:#F1ECFE;border-radius:999px;padding:4px 7px}
+.vg-ro .it{display:flex;gap:7px;align-items:center;font-size:11.5px;color:#374151;margin-top:7px}
+.vg-ro .it:before{content:"";width:7px;height:7px;border-radius:50%;background:#F59E0B;flex:none}
+/* the agent band under steps 2–4 */
+.ba-band{position:absolute;top:790px;height:64px;border-radius:999px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font:500 24px/1 var(--f-ui);box-shadow:0 14px 36px rgba(228,77,134,.3)}
+.ba-band b{font-weight:600}
+.ba-side{position:absolute;top:790px;height:64px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--f-ui);color:#3f3a44}
+/* time bars */
+.ba-mini{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:14px}
+.ba-mini span{font:600 17px/1 var(--f-ui);border-radius:999px;padding:11px 16px;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ba-mini span.ag{background:var(--accent);color:#fff}
+.ba-bars{position:absolute;left:250px;right:250px;top:380px}
+.ba-cap{font:600 14px/1 var(--f-ui);letter-spacing:.14em;color:#6b6470;margin-bottom:26px}
+.ba-bl{display:grid;grid-template-columns:270px 1fr;align-items:center;gap:24px;margin-bottom:34px}
+.ba-bl .lb{font:500 30px/1.1 var(--f-ui);color:var(--ink)}
+.ba-bl .lb small{display:block;font-size:17px;color:#6b6470;margin-top:6px}
+.ba-track{position:relative;height:84px}
+.ba-fill{position:absolute;left:0;top:0;bottom:0;border-radius:18px;display:flex;align-items:center;padding:0 26px;font:400 46px/1 var(--f-head)}
+.ba-fill.bf{width:100%;background:rgba(22,20,26,.12);color:#3f3a44;justify-content:flex-end}
+.ba-fill.af{width:16%;background:var(--accent);color:#fff;box-shadow:0 14px 36px rgba(228,77,134,.35)}
+.ba-after{position:absolute;left:18%;top:0;bottom:0;display:flex;align-items:center;font:400 46px/1 var(--f-head);font-style:italic;color:var(--accent)}
+.ba-foot{position:absolute;left:0;right:0;top:760px;text-align:center;font:500 26px var(--f-ui);color:#3f3a44}
+.ba-foot b{color:var(--ink)}
+
+/* ============ Spaces film additions (3 Dec) ============ */
+/* student composer: no toolbar in the shipped Space composer (1 Dec screenshots) */
+.comp.rc .tb{display:none}
+.comp.rc .ph{padding:16px 18px 18px}
+.pub.pv{background:#ECEAF3}
+/* Public / Private menu (screenshot 01) */
+.pmenu{position:absolute;left:calc(50% - 300px);bottom:96px;width:300px;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(17,24,39,.16),0 0 0 1px rgba(17,24,39,.04);padding:6px;z-index:4;font-size:12px}
+.pmenu .op{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px}
+.pmenu .op.hv{background:#F4F2F9}
+.pmenu .op b{display:block;font-weight:600;font-size:12.5px;color:var(--ui-ink)}
+.pmenu .op span{font-size:11px;color:var(--ui-ink-2)}
+.pmenu .op .ic{color:var(--ui-ink-2);margin-top:2px;display:flex}
+.pmenu .op .ck{margin-left:auto;color:#3B0964;font-weight:700}
+/* private banner (screenshot 02) */
+.pban{display:flex;align-items:center;gap:8px;background:#EFEAF8;color:var(--ui-ink);font-size:12px;font-weight:500;padding:10px 18px;border-bottom:1px solid #E6E0F2}
+.pban .bk{margin-left:auto;color:#3B0964;font-weight:600;display:flex;align-items:center;gap:5px}
+.mine.r{justify-content:flex-end;padding-left:0}
+.mine.r .bub{background:#EFEFF1;border-radius:16px;padding:9px 14px}
+.mine.r .bub .t{font-size:9.5px;color:var(--ui-ink-3);margin-left:8px}
+.src{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#F3F4F6;border-radius:999px;padding:3px 10px;font-size:10.5px;color:var(--ui-ink-2)}
+.rcard .rf{display:flex;justify-content:space-between;align-items:center}
+.av.sp.dk{background:#1E1B24;border-radius:50%;font-size:7.5px;letter-spacing:.02em}
+.mh .av.sp.dk{border-radius:50%;font-size:9px}
+.av.pt{background:#0F766E}
+.av.cm{background:#B45309}
+/* space cards for the four verticals (frame 2) */
+.spc{position:absolute;width:400px;background:rgba(255,255,255,.92);border-radius:28px;box-shadow:0 24px 60px rgba(80,30,80,.12);padding:30px 32px;font-family:var(--f-ui);z-index:6}
+.spc .ic{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:600 22px var(--f-ui)}
+.spc b{display:block;font:400 38px/1.1 var(--f-head);margin-top:18px;color:var(--ink)}
+.spc span{display:block;font:500 18px var(--f-ui);color:#6b6570;margin-top:8px}
+.spc .vt{position:absolute;right:26px;top:30px;font:600 13px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#8b8592}
+.spc.hot{box-shadow:0 0 0 4px rgba(228,77,134,.35),0 30px 70px rgba(80,30,80,.2);z-index:7}
+.spc.fade{opacity:.5}
+/* knowledge pills (frame 4) */
+.kn{position:absolute;display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:16px 24px 16px 16px;box-shadow:0 14px 36px rgba(80,30,80,.12);font:600 24px var(--f-ui);color:var(--ink);z-index:6}
+.kn i{width:48px;height:48px;border-radius:12px;background:#F1ECFE;color:#6D28D9;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px}
+.kn small{display:block;font:500 17px var(--f-ui);color:#8b8592;margin-top:3px}
+/* agents panel + mock interview list (frame 8) */
+.agp{position:absolute;right:0;top:56px;bottom:0;width:360px;background:#fff;border-left:1px solid var(--ui-line);padding:14px 16px;font-size:12px}
+.agp h5{font-size:13px;font-weight:600;margin-bottom:2px}
+.agp .sub{font-size:10.5px;color:var(--ui-ink-2);margin-bottom:12px}
+.agr{display:flex;align-items:center;gap:10px;border:1px solid var(--ui-line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.agr .ai{width:30px;height:30px;border-radius:9px;background:#F1ECFE;color:#6D28D9;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.agr b{display:block;font-size:12px;font-weight:600}
+.agr span{font-size:10.5px;color:var(--ui-ink-2)}
+.agr .go{margin-left:auto;font-size:10.5px;font-weight:600;color:#3B0964}
+.agr.hl{border-color:#3B0964;box-shadow:0 0 0 3px rgba(59,9,100,.1)}
+.tchip{display:inline-flex;font-size:10.5px;font-weight:500;border:1px solid var(--ui-line);border-radius:999px;padding:4px 10px;margin:0 4px 4px 0;background:#fff}
+.tchip.on{border-color:#16141A;font-weight:600}
+/* call screen (AAFT call, orb simplified for the board) */
+.callv{position:absolute;inset:0;background:#FBFAFD;display:flex;flex-direction:column;align-items:center}
+.callv .ttl{margin-top:18px;font-size:12px;font-weight:600}
+.callv .ttl span{font-weight:500;color:var(--ui-ink-2)}
+.orbx{position:relative;width:200px;height:200px;margin-top:40px;border-radius:50%;background:conic-gradient(from 20deg,#4B1D75 0deg,#57277F 25deg,rgba(175,150,205,.6) 90deg,rgba(200,186,222,.5) 230deg,rgba(160,132,196,.7) 300deg,#4B1D75 360deg);box-shadow:0 0 0 30px rgba(170,140,205,.08)}
+.orbx::after{content:'';position:absolute;inset:44px;border-radius:50%;background:#fff;box-shadow:0 2px 14px rgba(59,9,100,.12)}
+.callv .prm{margin-top:42px;width:540px;text-align:center;font-size:15px;line-height:1.55;color:var(--ui-ink)}
+.callv .prm .lbl{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-ink-3);margin-bottom:6px}
+.callv .ctl{position:absolute;bottom:24px;display:flex;gap:14px}
+.callv .ctl span{width:40px;height:40px;border-radius:50%;background:#EFEFF1;display:flex;align-items:center;justify-content:center;color:var(--ui-ink-2)}
+.callv .ctl span.end{background:#DC2626;color:#fff;width:64px;border-radius:999px}
+.spk{position:absolute;z-index:8;display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:18px 24px 18px 18px;box-shadow:0 18px 44px rgba(80,30,80,.14);font-family:var(--f-ui);width:430px}
+.spk .av{width:60px;height:60px;font-size:20px}
+.spk b{display:block;font-size:24px;font-weight:600}
+.spk p{font-size:19px;line-height:1.45;color:#3f3a44;margin-top:6px}
+.spk .pl{display:inline-block;font-size:13px;font-weight:600;color:#BE185D;background:#FCE7F3;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:3px}
+.clk{position:absolute;z-index:8;font:500 26px var(--f-ui);background:#fff;border-radius:999px;padding:12px 24px;box-shadow:0 10px 30px rgba(80,30,80,.12);color:var(--ink)}
+/* scorecard (AAFT attempt page, condensed) */
+.scx{position:absolute;inset:0;background:#fff;padding:18px 26px;font-size:12px;overflow:hidden}
+.scx .top{display:flex;align-items:center;gap:12px}
+.scx .top b{font-size:15px;font-weight:600;display:block}
+.scx .top span{font-size:10.5px;color:var(--ui-ink-2)}
+.scx .att{margin-left:auto;display:flex;gap:6px}
+.scx .att i{font-style:normal;font-size:10.5px;border:1px solid var(--ui-line);border-radius:999px;padding:3px 10px;color:var(--ui-ink-2)}
+.scx .att i.on{border-color:#3B0964;color:#3B0964;font-weight:600}
+.scx .scr{display:flex;align-items:center;gap:12px;margin:16px 0 4px;font-size:30px;font-weight:600}
+.dots4{display:flex;gap:5px}.dots4 i{width:12px;height:12px;border-radius:50%;background:#E5E7EB}.dots4 i.f{background:#3B0964}
+.lvl{font-size:11px;font-weight:600;color:#157F45;background:#E7F6EC;border-radius:999px;padding:3px 10px}
+.up{font-size:11px;font-weight:600;color:#6D28D9;background:#F1ECFE;border-radius:999px;padding:3px 10px}
+.scx .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.scx .bx{border:1px solid var(--ui-line);border-radius:12px;padding:10px 12px;line-height:1.5}
+.scx .bx h6{font-size:11.5px;font-weight:600;margin-bottom:4px}
+.scx .bx p{font-size:11px;color:var(--ui-ink-2)}
+.scx .crit{margin-top:14px;border:1px solid var(--ui-line);border-radius:12px}
+.scx .crit div{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-top:1px solid #F1F1F3;font-size:11px}
+.scx .crit div:first-child{border-top:0}
+.scx>*{zoom:1.2}
+.qr{position:absolute;width:150px;height:150px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(80,30,80,.12);padding:14px;background-image:repeating-linear-gradient(0deg,rgba(22,20,26,.85) 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,rgba(22,20,26,.85) 0 8px,transparent 8px 16px);background-blend-mode:multiply;background-origin:content-box;background-clip:content-box}
+
+
+/* ============ v2 (3 Dec): Know · Learn · Ask · Practise + AAFT interview screens ============ */
+.chap{position:absolute;left:64px;top:40px;z-index:30;display:flex;gap:6px;background:rgba(255,255,255,.7);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(80,30,80,.10);font:600 19px var(--f-ui)}
+.chap span{padding:9px 18px;border-radius:999px;color:#9b94a0}
+.chap span.done{color:#5b5560}
+.chap span.on{background:var(--accent);color:#fff}
+/* hook fragments: the old, scattered way (cool, desaturated, P20) */
+.frag{position:absolute;background:#fff;border-radius:16px;box-shadow:0 14px 36px rgba(40,40,60,.12);padding:16px 20px;font:500 20px/1.4 var(--f-ui);color:#3f3f46;filter:saturate(.25);z-index:5}
+.frag small{display:block;font-size:15px;color:#8a8a93;margin-bottom:4px}
+.frag .pdf{display:inline-flex;width:30px;height:36px;border-radius:5px;background:#E5383B;color:#fff;font-size:9px;font-weight:700;align-items:flex-end;justify-content:center;padding-bottom:4px;margin-right:10px;vertical-align:middle}
+.frag.wa{background:#E7F7E2}
+/* Agents dropdown (screenshot 03) */
+.agdd{position:absolute;right:14px;top:60px;width:330px;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(17,24,39,.14),0 0 0 1px rgba(17,24,39,.04);padding:6px;z-index:4}
+.agdd .row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#F6F5F8}
+.agdd .row b{display:block;font-size:12px;font-weight:500}
+.agdd .row span{font-size:10px;color:var(--ui-ink-2)}
+.agdd .row .mg{margin-left:auto;font-size:10.5px;color:var(--ui-ink-2)}
+.pico{width:30px;height:30px;border-radius:50%;background:#FCE3D6;color:#C2410C;display:flex;align-items:center;justify-content:center;flex:none}
+.pico.lg{width:38px;height:38px}
+/* Practice interview page, student view (AAFT list rows + new header) */
+.pih{display:flex;align-items:center;gap:12px;padding:14px 22px;background:#fff;border-bottom:1px solid #EFEFF1}
+.pih .bk{color:var(--ui-ink-2);display:flex}
+.pih b{display:block;font-size:14px;font-weight:600}
+.pih span{font-size:10.5px;color:var(--ui-ink-2)}
+.pih .sr{margin-left:auto;border:1px solid var(--ui-line);border-radius:999px;padding:6px 14px;font-size:11px;color:var(--ui-ink-3);width:200px}
+.pil2{padding:16px 0 0;width:640px;margin:0 auto}
+.pil2 h5{font-size:13px;font-weight:600;margin-bottom:8px}
+.pir{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px}
+.pir.hv{background:#F4F4F6}
+.pir .bi{width:30px;height:30px;border-radius:8px;background:#F1F1F3;display:flex;align-items:center;justify-content:center;color:var(--ui-ink-2)}
+.pir b{display:block;font-size:12.5px;font-weight:500}
+.pir span{font-size:11px;color:var(--ui-ink-2)}
+.pir .ch{margin-left:auto;color:var(--ui-ink-3)}
+/* How it works modal (AAFT 5a) */
+.dim{position:absolute;inset:0;background:rgba(17,24,39,.42);z-index:3}
+.hiw{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:520px;background:#fff;border-radius:16px;padding:20px 22px;z-index:4;font-size:12px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.hiw h5{font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.hiw h6{font-size:12px;font-weight:600;margin:14px 0 8px}
+.hiw .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hiw .tl div{height:80px;border-radius:10px;background:#F3F3F5;display:flex;align-items:center;justify-content:center}
+.hiw .tl p{font-size:11px;color:var(--ui-ink-2);margin-top:6px}
+.hiw .tl p b{color:var(--ui-ink);margin-right:3px}
+.hiw .ws{display:flex;justify-content:space-between;border-top:1px solid var(--ui-line);margin-top:14px;padding-top:12px;font-weight:600}
+.hiw .ws span{font-weight:400;color:var(--ui-ink-2)}
+.hiw .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;align-items:center}
+.cvc{display:inline-flex;align-items:center;gap:6px;background:#F3F3F5;border-radius:8px;padding:7px 10px;font-weight:500}
+/* call (AAFT 5b) */
+.cx{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 40%,#fff 0%,#F8F6FB 100%)}
+.cx .who{position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:8px;background:#F1F0F4;border-radius:999px;padding:6px 16px 6px 6px}
+.cx .who i{width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ui-ink-2)}
+.cx .who b{display:block;font-size:12px;font-weight:500}
+.cx .who span{font-size:10px;color:var(--ui-ink-2)}
+.cx .res{position:absolute;right:52px;top:18px;border:1px solid var(--ui-line);border-radius:8px;padding:6px 12px;font-size:11.5px;font-weight:600;color:#3B0964;background:#fff}
+.cx .mo{position:absolute;right:16px;top:18px;width:28px;height:28px;border-radius:50%;border:1px solid var(--ui-line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ui-ink-2);font-size:12px}
+.orb2{position:absolute;left:50%;top:210px;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:conic-gradient(from 160deg,rgba(75,29,117,.95),rgba(120,85,165,.7) 60deg,rgba(200,186,222,.35) 140deg,rgba(200,186,222,.3) 230deg,rgba(160,132,196,.6) 300deg,rgba(75,29,117,.95));filter:blur(10px)}
+.orb2c{position:absolute;left:50%;top:210px;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#6B7280;box-shadow:0 2px 14px rgba(59,9,100,.1)}
+.cx .tl2{position:absolute;left:0;right:0;top:372px;text-align:center;font-size:11px;color:var(--ui-ink-3)}
+.cx .pr{position:absolute;left:60px;right:60px;top:398px;text-align:center;font-size:14px;line-height:1.55;color:var(--ui-ink)}
+.cx .bt{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:16px;align-items:center}
+.cx .bt .hu{width:40px;height:40px;border-radius:50%;background:#E53935;color:#fff;display:flex;align-items:center;justify-content:center}
+.cx .bt .mc{width:58px;height:58px;border-radius:50%;background:#3B0964;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(59,9,100,.14)}
+.spk2{position:absolute;z-index:8;width:600px;background:#fff;border-radius:22px;padding:24px 30px;box-shadow:0 18px 44px rgba(80,30,80,.14);font-family:var(--f-ui)}
+.spk2 .tp{display:flex;align-items:center;gap:12px}
+.spk2 .tp .av{width:44px;height:44px;font-size:16px}
+.spk2 .tp b{font-size:20px;font-weight:600}
+.spk2 .tp em{font-style:normal;font-size:17px;color:#8b8592}
+.spk2 .sp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px var(--f-ui);letter-spacing:.12em}
+.spk2 .sp i{display:inline-flex;gap:3px}.spk2 .sp i u{width:3px;height:14px;background:#fff;border-radius:2px;text-decoration:none}
+.spk2 p{font:500 28px/1.35 var(--f-ui);color:var(--ink);margin-top:16px}
+/* attempt page (AAFT 7) */
+.atp{position:absolute;inset:0;background:#fff;overflow:hidden}
+.atp .hd{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid #EFEFF1}
+.atp .hd .bk{width:32px;height:32px;border-radius:50%;background:#F3F3F5;display:flex;align-items:center;justify-content:center;color:var(--ui-ink-2)}
+.atp .hd b{display:block;font-size:14px;font-weight:600}
+.atp .hd span{font-size:11px;color:var(--ui-ink-2)}
+.atp .bd{width:600px;margin:14px auto 0;font-size:12px}
+.atp .r1{display:flex;justify-content:space-between;align-items:center}
+.atp .nav{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:500}
+.atp .nav i{font-style:normal;color:var(--ui-ink-3)}
+.atp .nav i.hl{color:#3B0964;background:#ECEAF3;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.atp .sl{margin-top:14px;font-size:11px;color:var(--ui-ink-2)}
+.atp .sv{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:600;margin-top:2px}
+.atp .dd{display:flex;gap:4px}.atp .dd i{width:9px;height:9px;border-radius:50%;background:var(--ui-ink)}.atp .dd i.o{background:#fff;border:1.2px solid var(--ui-ink)}
+.atp .was{font-size:11px;font-weight:500;color:var(--ui-ink-3);margin-left:6px}
+.orb2c svg{width:30px;height:30px}
+.cx .who i svg{width:14px;height:14px}
+.hiw .tl div{font-size:28px;color:#A1A1AA}
+.hiw .tl .pg{width:34px;height:42px;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hiw .tl .pc{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#6B7280}
+.atp .pl{display:flex;align-items:center;gap:10px;background:#F3F3F5;border-radius:12px;padding:9px 14px;margin-top:12px}
+.atp .pl .pb{width:30px;height:30px;border-radius:50%;background:#3B0964;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px}
+.atp .pl .ln{flex:1;height:2px;background:#DADADF;position:relative}
+.atp .pl .ln::before{content:'';position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--ui-ink)}
+.atp .pl span{font-size:10.5px;color:var(--ui-ink-2)}
+.atp h6{font-size:12.5px;font-weight:600;margin:14px 0 6px}
+.atp ul{margin-left:16px;color:var(--ui-ink);line-height:1.6}
+
+
+/* v2.1 · frame 1 micro-dramas */
+.cdown{position:absolute;left:64px;top:44px;z-index:30;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 22px;font:500 22px var(--f-ui);color:#3f3f46;box-shadow:0 10px 30px rgba(40,40,60,.10)}
+.cdown b{font-weight:700;color:var(--ink)}
+.cdown .dt{width:10px;height:10px;border-radius:50%;background:#DC2626}
+.cdown.hot b{color:#DC2626}
+.phn{position:absolute;width:420px;height:790px;border-radius:58px;background:#1b1b1f;padding:13px;box-shadow:0 40px 90px rgba(30,30,50,.28);z-index:6}
+.phn .scr{position:relative;width:100%;height:100%;border-radius:46px;background:#EDEFF1;overflow:hidden;font-family:var(--f-ui)}
+.phn .ubadge{position:absolute;right:-18px;top:-18px;min-width:72px;height:72px;border-radius:36px;background:#E11D48;color:#fff;font:700 30px/72px var(--f-ui);text-align:center;padding:0 14px;box-shadow:0 10px 24px rgba(225,29,72,.4)}
+.phn.back,.pdfw.back{transform:scale(.94);filter:brightness(.92) saturate(.4);opacity:.7}
+.ghd{display:flex;align-items:center;gap:12px;background:#fff;padding:56px 20px 14px;border-bottom:1px solid #E2E4E7}
+.ghd .ga{width:44px;height:44px;border-radius:50%;background:#9CA3AF;color:#fff;font:700 12px var(--f-ui);display:flex;align-items:center;justify-content:center}
+.ghd b{display:block;font-size:19px;font-weight:600;color:#27272a}
+.ghd span{font-size:14px;color:#8a8a93}
+.gms{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.gm{align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 16px 16px 16px;padding:9px 14px;font-size:18px;line-height:1.35;color:#27272a;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.gm i{display:block;font-style:normal;font-weight:600;font-size:14px;color:#7a6a5a;margin-bottom:2px}
+.gin{position:absolute;left:14px;right:14px;bottom:24px;background:#fff;border-radius:999px;padding:14px 20px;font-size:17px;color:#a1a1aa}
+.pdfw{position:absolute;width:480px;height:640px;background:#3f3f46;border-radius:12px;box-shadow:0 40px 90px rgba(30,30,50,.28);overflow:hidden;z-index:7;transform:rotate(1.5deg);font-family:var(--f-ui)}
+.pdfw .pt{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#e4e4e7;font-size:15px;background:#27272a}
+.pdfw .pt .pdf{width:26px;height:32px;border-radius:4px;background:#B91C1C;color:#fff;font-size:8px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.pdfw .pt .pg{margin-left:auto;color:#a1a1aa;font-size:13px}
+.pgx{position:relative;margin:22px 26px;height:540px;background:#F4F1EA;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.pgx .sk{position:absolute;inset:34px 30px;transform:rotate(-2.2deg)}
+.pgx .sk i{display:block;height:9px;border-radius:4px;background:#BDB8AE;margin:12px 0}
+.pgx .hl1{font:600 19px var(--f-ui);color:#57534e;background:linear-gradient(transparent 55%,rgba(234,213,120,.55) 55%);display:inline-block;margin-bottom:8px}
+.pgx .stamp{position:absolute;right:28px;bottom:120px;transform:rotate(-14deg);border:4px solid rgba(160,60,60,.45);color:rgba(160,60,60,.5);font:800 30px var(--f-ui);letter-spacing:.1em;padding:6px 16px;border-radius:8px}
+.pgx .cring{position:absolute;left:40px;bottom:40px;width:120px;height:120px;border-radius:50%;border:9px solid rgba(120,85,50,.16);box-shadow:inset 0 0 0 3px rgba(120,85,50,.08)}
+.dmw{position:absolute;width:440px;background:#fff;border-radius:24px;box-shadow:0 40px 90px rgba(30,30,50,.22);overflow:hidden;z-index:8;font-family:var(--f-ui)}
+.dmw .dh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #EEE}
+.dmw .da{width:46px;height:46px;border-radius:50%;background:#A8A29E;color:#fff;font:600 18px var(--f-ui);display:flex;align-items:center;justify-content:center}
+.dmw .dh b{display:block;font-size:19px;font-weight:600;color:#27272a}
+.dmw .dh span{font-size:14px;color:#8a8a93}
+.dmw .db{padding:22px 20px 24px;background:#F6F6F7;display:flex;flex-direction:column}
+.dmw .out{align-self:flex-end;max-width:85%;background:#D9DEE5;color:#27272a;border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:19px;line-height:1.4}
+.dmw .typ{align-self:flex-start;display:flex;gap:6px;background:#fff;border-radius:18px;padding:14px 16px;margin-top:16px}
+.dmw .typ i{width:9px;height:9px;border-radius:50%;background:#A1A1AA}
+.dmw .typ.ghost{opacity:.25;border:1.5px dashed #A1A1AA;background:transparent}
+.dmw .seen{align-self:flex-end;font-size:15px;color:#8a8a93;margin-top:8px}
+.cap{position:absolute;z-index:9;font:400 italic 44px/1 var(--f-head);color:var(--ink);text-align:center}
+.mini{transform-origin:center;filter:blur(.8px) saturate(.6);opacity:.92}
+.trail{position:absolute;inset:0;z-index:5;pointer-events:none}
+.flood{position:absolute;inset:0;background:radial-gradient(circle at 57% 47%,rgba(255,255,255,0) 0 22%,rgba(200,200,210,.55) 40%,rgba(200,200,210,.75) 70%);z-index:1}
+
+/* v2.3 · case call, fast-forward, end, type list */
+.cx.fast .orb2{filter:blur(20px);transform:rotate(70deg) scale(1.06)}
+.cx.fast .pr,.cx.fast .tl2{filter:blur(1.6px);opacity:.6}
+.cx.end .orb2{opacity:.3;filter:blur(14px)}
+.cx.end .bt{display:none}
+.cdone{position:absolute;left:50%;top:470px;transform:translateX(-50%);background:#fff;border:1px solid var(--ui-line);border-radius:12px;padding:10px 18px;text-align:center;font-size:11px;color:var(--ui-ink-2);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.cdone b{display:block;font-size:13px;color:var(--ui-ink);margin-bottom:3px}
+.spn{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #9CA3AF;border-top-color:transparent;margin-right:6px;vertical-align:-1px}
+.ffw{position:absolute;left:100px;top:170px;z-index:9;font:600 38px var(--f-ui);background:var(--ink);color:#fff;border-radius:999px;padding:16px 32px}
+.tsc{position:absolute;width:640px;z-index:6}
+.tsc p{font:500 21px/1.4 var(--f-ui);color:#3f3a44;background:rgba(255,255,255,.75);border-radius:14px;padding:11px 18px;margin-bottom:12px}
+.tsc p b{font-size:13px;letter-spacing:.1em;color:#8b8592;margin-right:10px}
+.tsc p:nth-child(1){opacity:.25;filter:blur(3px)}.tsc p:nth-child(2){opacity:.35;filter:blur(2.4px)}.tsc p:nth-child(3){opacity:.5;filter:blur(1.8px)}.tsc p:nth-child(4){opacity:.65;filter:blur(1.2px)}.tsc p:nth-child(5){opacity:.8;filter:blur(.6px)}
+.pir.lift{background:#fff;box-shadow:0 4px 14px rgba(59,9,100,.08)}
+.pir .ty{font-style:normal;color:var(--accent)}
+
+/* v2.4 · chat-started practice */
+.agbadge{display:inline-block;font-size:9.5px;font-weight:600;background:#3B0964;color:#fff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.card.fm .fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card.fm .seg span{font-size:10.5px}
+.ok2{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#16A34A;color:#fff;font-size:9px;align-items:center;justify-content:center}
+.card.rdy{border-color:#3B0964;box-shadow:0 0 0 3px rgba(59,9,100,.08)}
+
+/* v2.5 · payoff */
+.cdown.ok .dt{background:#16A34A}
+.cdown.ok b{color:#157F45}
+.rs{position:absolute;width:440px;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(80,30,80,.14);padding:22px 24px;display:flex;flex-direction:column;gap:12px;font-family:var(--f-ui);z-index:6}
+.rsh{display:flex;align-items:center;gap:10px}.rsh b{font-size:18px;font-weight:600}
+.rsh .av{width:30px;height:30px;font-size:8px}
+.rq{align-self:flex-start;background:#F4F2F9;border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.4;color:var(--ui-ink)}
+.ra{background:#fff;border:1px solid var(--ui-line);border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.45;color:var(--ui-ink)}
+.rf2{display:flex;justify-content:space-between;align-items:center}
+.rs .src{font-size:13px}.rs .tm{font-size:14px;color:#157F45;font-weight:500}
+.att3{display:flex;align-items:center;gap:14px;font-size:18px;color:var(--ui-ink-2);padding:10px 12px;border-radius:12px}
+.att3 b{margin-left:auto;font-size:22px;color:var(--ui-ink)}
+.att3 .dd{display:flex;gap:6px}.att3 .dd i{width:13px;height:13px;border-radius:50%;background:var(--ui-ink)}.att3 .dd i.o{background:#fff;border:1.5px solid var(--ui-ink)}
+.att3.top{background:#E7F6EC}.att3.top b{color:#157F45}
+
+/* v2.6 · spaces-next private chat + practice flow (recording 3 Dec) */
+.mh .bk2{display:flex;color:var(--ui-ink-2);margin-right:2px}
+.mh b .cv{font-style:normal;color:var(--ui-ink-3);font-weight:400}
+.mh .kb svg{width:12px;height:12px}
+.app.nx .main{background:#ECEAE6}
+.app.nx .mh{background:#FAF9F7;border-bottom:0}
+.nbar{display:flex;align-items:center;gap:8px;background:#E4E2DC;padding:7px 16px;font-size:12px;font-weight:500;color:#27272a}
+.nbar .nbav{width:22px;height:22px;font-size:6.5px;border-radius:50%}
+.nbe{margin-left:auto;display:inline-flex;gap:5px;align-items:center;background:#FAF9F7;border:1px solid #DCDAD5;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:600}
+.ncol{position:absolute;left:50%;transform:translateX(-50%);top:104px;width:640px;display:flex;flex-direction:column;gap:10px}
+.nsys{align-self:center;text-align:center;font-size:10.5px;color:#6b6b6b;width:300px;line-height:1.5}
+.nsys span{display:flex;justify-content:center;margin-bottom:3px}
+.nme{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:440px}
+.nme .nb{background:#E2E0DB;border-radius:18px;padding:8px 14px;font-size:12.5px;line-height:1.45;color:#27272a}
+.nfile{display:flex;align-items:center;gap:9px;background:#E2E0DB;border-radius:12px;padding:8px 12px}
+.nfile .pdf{width:22px;height:26px;border-radius:4px;background:#9CA3AF;color:#fff;font-size:7px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.nfile b{display:block;font-size:12px;font-weight:600}.nfile span{font-size:10px;color:#6b6b6b}
+.ntw{display:flex;align-items:center;gap:8px;font-size:12px}
+.ntw .av{position:relative}.ntw .av::after{content:'';position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#5B21B6;border:2px solid #ECEAE6}
+.ntw b{font-weight:600}
+.ntw .oy{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:#6b6b6b}
+.ntw .oy svg,.nsys svg{width:10px;height:10px}
+.ncard{margin-left:32px;margin-top:-4px;background:#FAF9F6;border-radius:18px;padding:14px 16px;font-size:12.5px;line-height:1.55;color:#27272a;max-width:560px}
+.ncard .bl{color:#3f3f46}
+.nq{font-size:12.5px;margin-bottom:8px}.nq.mut{color:#6b6b6b;margin:8px 0 6px}
+.nch{display:inline-flex;align-items:center;gap:6px;background:#EFEEEA;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;margin:0 6px 6px 0;color:#27272a}
+.nch.hv{background:#E2E0DB}
+.n3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.n3 span{background:#EFEEEA;border-radius:999px;padding:7px;text-align:center;font-weight:600;font-size:11.5px}.n3 span.hv{background:#E2E0DB}
+.ncard.rd{width:340px}
+.nrl{font-size:11.5px;font-weight:600;margin-top:8px}
+.nrv{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#3f3f46;margin-top:2px}
+.ncg{margin-left:auto;background:#EFEEEA;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:600;color:#27272a}
+.ncr{font-size:11.5px;font-weight:500;margin-top:5px}
+.nmore{display:inline-block;background:#EFEEEA;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:600;margin-top:6px}
+.nstart{display:inline-flex;align-items:center;gap:6px;background:#4F2BD3;color:#fff;border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:600}
+.nsrc{display:inline-flex;margin-top:8px;background:#EFEEEA;border-radius:999px;padding:3px 10px;font-size:10.5px;color:#4b4b4b}
+.ncomp{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:640px;background:#FAF9F7;border:1px solid #D9D7D2;border-radius:16px;padding:12px 14px 10px;z-index:2}
+.ncomp .ph{font-size:12px;color:#8a8a8a}.ncomp .ph.ty{color:#27272a}
+.ncomp .row{display:flex;align-items:center;margin-top:14px;color:#4b4b4b;font-size:14px}
+.ncomp .rt{margin-left:auto;display:flex;align-items:center;gap:8px}
+.npv{display:inline-flex;align-items:center;gap:5px;background:#EFEEEA;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600}
+.mav{width:16px;height:16px;border-radius:50%;background:#1E1B24;color:#fff;font-size:6px;display:inline-flex;align-items:center;justify-content:center}
+.ci{width:26px;height:26px;border-radius:50%;background:#EFEEEA;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.ci.snd.on{background:#4F2BD3;color:#fff}
+.nsug{position:absolute;left:50%;transform:translateX(-50%);bottom:112px;display:inline-flex;align-items:center;gap:6px;background:#FAF9F7;border:1px solid #D9D7D2;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;z-index:2}
+.ndim{position:absolute;left:-800px;right:-800px;top:-300px;bottom:-900px;background:rgba(30,30,30,.35);z-index:3}
+.ncomp.dimc{filter:brightness(.66)}
+.ncard.rd.cmp{padding:11px 14px}.ncard.cmp .nrl{margin-top:4px}.ncard.cmp .ncg{padding:3px 9px}.ncard.cmp .ncr{margin-top:3px}
+.nmodal{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:450px;background:#fff;border-radius:16px;padding:16px 18px;z-index:4;font-size:12px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.nmodal h5{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:10px}.nmodal h5 span{color:#9CA3AF;font-weight:400}
+.nmodal h6{font-size:12px;font-weight:600;margin:12px 0 6px}
+.nmodal ul{margin-left:16px;line-height:1.75;color:#3f3f46}
+.nmf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #EEE;margin-top:12px;padding-top:12px}
+.ncv{display:inline-flex;align-items:center;gap:6px;background:#F3F3F3;border-radius:10px;padding:4px 4px 4px 10px;font-weight:500}
+.ncv .ncg{margin-left:6px;background:#fff}
+
+/* v2.7 · public view in spaces-next style */
+.sb .live{margin-left:auto;font-size:9.5px;color:#16A34A;font-weight:500}
+.sb .nw{margin-left:auto;font-size:9px;color:var(--ui-ink-2);background:#EFEEEA;border-radius:5px;padding:1px 5px}
+.app.nav.nx .main{margin-top:30px}
+.ncol.pubc{top:70px}
+.ndv{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:600;color:#6b6b6b}
+.ndv::before,.ndv::after{content:'';flex:1;border-top:1px solid #DAD8D3}
+.nmsg{display:flex;align-items:center;gap:8px;font-size:12px}
+.nmsg b{font-weight:600}.nmsg .rl2{font-size:10.5px;color:#6b6b6b}.nmsg .tm2{font-size:10px;color:#9a9a9a}
+.ncard.pb{align-self:flex-start;margin-top:-4px}
+.nft{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.nft .nsrc{margin-top:0}
+.nchm{display:inline-flex;align-items:center;gap:5px;background:#EFEEEA;border-radius:999px;padding:3px 10px;font-size:10.5px;color:#4b4b4b}
+.nchm svg{width:10px;height:10px}
+.nrep{margin-left:32px;display:flex;flex-direction:column;gap:8px}
+.npv.act{background:#E2E0DB;box-shadow:0 0 0 2px rgba(79,43,211,.25)}
+.nmenu{position:absolute;left:calc(50% + 40px);bottom:104px;width:290px;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(17,24,39,.16),0 0 0 1px rgba(17,24,39,.04);padding:6px;z-index:5;font-size:12px}
+.nmenu .op{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px}
+.nmenu .op.hv{background:#F2F0EC}
+.nmenu .op b{display:block;font-weight:600;font-size:12.5px;color:var(--ui-ink)}
+.nmenu .op span{font-size:11px;color:var(--ui-ink-2)}
+.nmenu .op .ic{color:var(--ui-ink-2);margin-top:2px;display:flex}
+.nmenu .op .ck{margin-left:auto;color:#4F2BD3;font-weight:700}
+.imgav{background-size:cover!important;background-position:center!important;color:transparent!important;font-size:0!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tc-logo" viewBox="0 0 615.82 120">
+  <g transform="scale(0.254777) translate(-45 -45)"><defs><linearGradient id="knot" gradientUnits="userSpaceOnUse" x1="46" y1="516" x2="497" y2="52"><stop offset="0" stop-color="#e6855e"/><stop offset="0.5" stop-color="#e83e6a"/><stop offset="1" stop-color="#7a5dd6"/></linearGradient></defs><path fill="url(#knot)" fill-rule="evenodd" d="M209.1 515.4C199.0 512.7 190.9 508.0 183.5 500.5C164.9 481.9 160.9 456.3 172.7 432.0C175.6 426.2 178.5 422.5 185.3 415.6L194.2 406.8L204.4 416.9L214.5 427.0L207.3 433.8C198.2 442.3 194.7 449.2 194.7 458.9C194.6 473.3 204.2 484.8 219.0 488.0C223.7 489.0 225.6 489.0 231.0 487.6C234.6 486.7 238.9 484.9 240.6 483.7C242.3 482.5 260.7 464.9 281.4 444.5C302.1 424.1 319.4 407.4 319.9 407.2C320.3 407.1 324.8 411.4 329.8 416.8L338.9 426.7L298.2 467.2C254.0 511.3 253.7 511.5 238.4 515.4C230.7 517.4 216.4 517.4 209.1 515.4ZM326.0 514.6C321.9 513.4 316.5 511.3 314.0 510.1C309.2 507.6 291.0 490.5 291.0 488.4C291.0 487.8 295.5 483.1 301.0 478.0L311.1 468.7L318.8 476.2C329.5 486.6 331.4 487.5 343.0 487.5C351.5 487.5 353.0 487.2 357.1 484.8C366.6 479.2 371.1 471.8 371.8 460.8C372.7 446.3 370.7 443.9 311.1 383.7L290.5 363.0L300.3 353.2L310.1 343.5L350.1 383.9C388.2 422.4 390.2 424.6 394.0 432.4C402.8 450.1 403.1 467.6 395.0 484.2C382.3 510.2 353.5 522.9 326.0 514.6ZM213.7 413.2C190.8 390.3 172.0 371.0 172.0 370.4C172.0 369.8 176.3 365.1 181.6 360.0L191.1 350.6L233.8 393.4L276.5 436.2L266.6 445.6C261.1 450.8 256.4 455.0 256.1 455.0C255.8 455.0 236.7 436.2 213.7 413.2ZM89.5 398.6C80.4 396.4 71.6 391.6 64.4 384.7C44.7 366.2 39.9 339.4 51.8 315.0C54.6 309.3 57.7 305.1 64.9 297.7L74.4 287.9L84.7 298.2L95.0 308.5L87.5 316.0C78.0 325.6 75.0 331.7 75.0 341.5C75.1 353.1 80.7 362.1 91.5 367.8C95.7 370.0 97.9 370.4 104.6 370.5C117.9 370.5 118.4 370.2 161.9 326.8C182.6 306.0 200.1 289.0 200.6 289.0C201.1 289.0 205.8 293.3 211.0 298.5L220.5 308.0L179.5 349.1C142.1 386.5 137.9 390.4 131.5 393.5C127.7 395.4 121.8 397.7 118.5 398.5C111.5 400.3 96.6 400.3 89.5 398.6ZM447.8 398.4C437.2 395.9 428.5 390.6 418.1 380.5L408.5 371.1L418.8 360.8L429.0 350.5L436.1 357.8C445.4 367.5 451.6 370.5 462.0 370.4C467.8 370.4 470.5 369.9 473.8 368.1C489.5 360.0 495.6 343.7 488.6 328.5C486.2 323.3 481.2 317.8 449.5 286.0C429.5 265.9 412.2 248.3 411.1 246.9L409.1 244.3L419.1 234.4L429.1 224.5L447.8 243.5C505.4 301.8 509.5 306.2 513.3 314.1C515.3 318.2 517.7 324.2 518.5 327.5C520.5 335.2 520.4 348.6 518.4 356.4C513.2 376.5 495.8 393.8 475.9 398.5C468.1 400.3 455.4 400.3 447.8 398.4ZM237.6 383.1L227.7 373.1L270.3 330.3L313.0 287.5L322.5 297.5C327.7 302.9 332.0 307.7 332.0 308.0C332.0 308.3 313.0 327.5 289.7 350.8L247.5 393.0L237.6 383.1ZM363.2 383.7C358.2 378.6 354.0 374.0 354.0 373.5C354.1 372.9 373.0 353.4 396.0 330.0L438.0 287.5L447.6 297.2C452.9 302.5 457.0 307.3 456.8 307.9C456.4 309.0 373.7 393.0 373.0 393.0C372.7 393.0 368.3 388.8 363.2 383.7ZM96.4 296.8C57.9 258.1 55.0 255.0 51.6 248.0C42.9 230.1 43.1 213.4 52.1 195.1C59.3 180.4 73.0 169.2 89.4 164.5C94.0 163.1 97.9 162.9 106.9 163.2C120.1 163.8 125.9 165.5 135.8 172.0C142.4 176.2 157.0 189.6 157.0 191.4C157.0 192.0 152.6 196.8 147.3 202.2L137.7 211.9L129.9 204.5C119.3 194.6 114.8 192.5 104.5 192.6C98.2 192.6 95.6 193.1 92.2 194.8C85.7 198.2 80.4 203.6 77.4 209.6C75.0 214.5 74.8 215.9 75.2 223.4C75.5 230.2 76.1 232.6 78.5 236.6C80.2 239.6 96.1 256.4 119.3 279.7L157.3 317.9L147.4 328.0L137.5 338.1L96.4 296.8ZM332.3 294.1L290.1 251.5L300.1 241.5L310.1 231.5L352.0 273.6C375.1 296.8 394.0 316.4 394.0 317.2C394.0 318.5 376.0 337.1 375.0 336.9C374.7 336.8 355.5 317.6 332.3 294.1ZM213.6 287.4L171.7 244.9L179.1 237.4C183.2 233.2 187.7 229.0 189.1 228.0L191.6 226.1L233.9 268.4L276.2 310.7L266.8 320.4C261.6 325.7 256.9 330.0 256.4 330.0C255.9 330.0 236.6 310.8 213.6 287.4ZM118.5 265.0L108.6 255.0L129.5 234.0C141.1 222.4 158.6 204.7 168.5 194.6C178.4 184.5 188.2 174.8 190.3 173.0L194.0 169.8L197.3 172.7C199.0 174.3 203.5 178.7 207.2 182.6L213.9 189.6L171.2 232.3L128.5 275.0L118.5 265.0ZM244.1 264.6L234.6 255.1L250.0 239.3C288.0 200.4 304.1 184.3 311.8 177.3L320.2 169.7L329.8 179.3L339.4 188.9L297.5 231.2C274.4 254.5 255.1 273.6 254.5 273.8C253.9 273.9 249.3 269.8 244.1 264.6ZM481.2 264.6C476.1 259.5 472.0 254.9 472.0 254.4C472.0 253.9 475.1 250.2 479.0 246.2C488.2 236.5 491.4 229.8 491.3 221.1C491.2 212.9 488.6 206.6 483.1 201.1C476.4 194.4 471.8 192.5 462.0 192.5C447.1 192.5 447.3 192.3 404.0 235.5C383.3 256.1 366.0 273.0 365.4 273.0C364.8 273.0 360.4 268.9 355.6 264.0L346.7 255.0L351.0 250.2C362.8 237.1 426.1 174.5 430.3 171.8C438.9 166.3 447.3 163.8 459.2 163.2C468.2 162.8 470.9 163.1 477.2 165.0C492.1 169.5 502.7 177.4 510.8 189.9C517.5 200.2 519.5 207.5 519.5 221.5C519.5 235.1 517.7 241.8 511.3 251.9C508.2 256.9 492.4 274.0 491.0 274.0C490.6 274.0 486.2 269.8 481.2 264.6ZM216.7 178.8C195.4 157.2 176.9 137.9 175.6 135.9C174.3 134.0 172.1 129.7 170.7 126.4C161.1 103.6 166.8 77.6 185.2 60.6C203.1 43.9 228.2 40.5 250.8 51.6C256.2 54.2 260.7 57.6 267.6 64.3L277.1 73.5L267.1 83.4L257.1 93.3L249.6 86.2C240.7 78.0 235.2 75.0 227.2 74.3C218.3 73.5 210.9 76.0 204.5 82.1C197.6 88.6 194.6 95.3 194.7 104.0C194.7 116.1 194.9 116.3 237.8 159.2L276.5 198.0L266.5 208.0C261.0 213.5 256.3 218.0 256.0 218.0C255.7 218.0 238.0 200.3 216.7 178.8ZM333.0 168.5L290.5 126.0L300.7 115.8L310.8 105.7L350.3 145.6C372.0 167.5 390.9 186.9 392.3 188.6L394.9 191.7L385.2 201.3L375.5 211.0L333.0 168.5ZM238.1 145.6C230.2 137.6 228.9 136.0 229.8 134.4C230.4 133.3 248.3 115.2 269.7 94.0C312.1 51.8 313.3 50.9 328.6 47.0C342.3 43.5 355.7 44.9 368.8 51.2C377.9 55.5 389.6 67.1 394.3 76.6C407.3 102.5 401.0 130.2 377.2 151.5L372.9 155.3L365.4 147.9C361.2 143.8 357.0 139.3 355.9 137.7L353.9 135.0L361.0 127.1C365.5 122.1 368.8 117.3 370.1 114.1C377.0 95.8 365.3 76.4 346.1 74.4C338.8 73.6 331.7 75.2 326.0 79.0C323.6 80.6 305.2 98.3 285.1 118.4C264.9 138.5 248.2 155.0 247.9 155.0C247.7 155.0 243.3 150.8 238.1 145.6Z"/></g>
+  <path fill="currentColor" d="M186.438 94.987L176.548 94.987Q168.072 94.987 164.010 91.102Q159.948 87.216 159.948 78.975L159.948 78.975L159.948 41.299L150.764 41.299L150.764 32.587L159.948 32.587L159.948 17.988L169.838 17.988L169.838 32.587L186.438 32.587L186.438 41.299L169.838 41.299L169.838 78.739Q169.838 82.978 171.721 84.626Q173.605 86.275 177.490 86.275L177.490 86.275L186.438 86.275L186.438 94.987Z M223.290 94.987L210.927 94.987L191.619 32.587L202.450 32.587L217.050 84.626L231.884 32.587L242.481 32.587L257.315 84.626L272.032 32.587L282.864 32.587L263.555 94.987L251.075 94.987L237.182 47.539L223.290 94.987Z M303.350 94.987L293.460 94.987L293.460 32.587L303.350 32.587L303.350 94.987ZM303.585 22.815L293.225 22.815L293.225 11.277L303.585 11.277L303.585 22.815Z M330.665 94.987L320.775 94.987L320.775 32.587L329.841 32.587L330.076 43.772Q332.548 37.296 337.670 34.235Q342.792 31.174 349.267 31.174L349.267 31.174Q356.449 31.174 361.099 34.353Q365.750 37.532 368.046 42.889Q370.342 48.246 370.342 54.839L370.342 54.839L370.342 94.987L360.452 94.987L360.452 57.665Q360.452 48.952 357.332 44.419Q354.212 39.887 347.148 39.887L347.148 39.887Q339.966 39.887 335.315 44.419Q330.665 48.952 330.665 57.665L330.665 57.665L330.665 94.987Z M412.138 96.400L412.138 96.400Q403.425 96.400 397.009 92.397Q390.592 88.394 387.060 81.035Q383.528 73.677 383.528 63.787L383.528 63.787Q383.528 53.897 387.060 46.598Q390.592 39.298 397.009 35.236Q403.425 31.174 412.138 31.174L412.138 31.174Q422.970 31.174 430.034 36.767Q437.098 42.359 438.629 52.838L438.629 52.838L428.268 53.544Q427.208 47.304 422.852 43.948Q418.496 40.593 412.138 40.593L412.138 40.593Q403.543 40.593 398.716 46.774Q393.889 52.955 393.889 63.787L393.889 63.787Q393.889 74.619 398.716 80.800Q403.543 86.981 412.138 86.981L412.138 86.981Q418.496 86.981 422.852 83.449Q427.208 79.917 428.268 72.853L428.268 72.853L438.629 73.559Q437.098 83.920 430.034 90.160Q422.970 96.400 412.138 96.400Z M467.474 96.400L467.474 96.400Q457.819 96.400 452.109 91.926Q446.399 87.452 446.399 79.446L446.399 79.446Q446.399 71.440 451.109 66.848Q455.818 62.256 466.061 60.373L466.061 60.373L488.195 56.252Q488.195 40.593 473.361 40.593L473.361 40.593Q466.885 40.593 463.118 43.478Q459.350 46.362 457.937 51.778L457.937 51.778L447.459 50.954Q449.225 42.124 455.995 36.649Q462.764 31.174 473.361 31.174L473.361 31.174Q485.370 31.174 491.727 37.944Q498.085 44.714 498.085 56.605L498.085 56.605L498.085 82.389Q498.085 86.275 501.382 86.275L501.382 86.275L503.854 86.275L503.854 94.987Q502.441 95.222 500.087 95.222L500.087 95.222Q494.671 95.222 491.904 93.044Q489.137 90.866 488.431 85.921L488.431 85.921L488.313 85.333Q485.958 90.160 480.189 93.280Q474.420 96.400 467.474 96.400ZM468.416 87.687L468.416 87.687Q477.835 87.687 483.015 82.389Q488.195 77.091 488.195 69.321L488.195 69.321L488.195 64.847L467.945 68.614Q461.587 69.792 459.173 72.205Q456.760 74.619 456.760 78.504L456.760 78.504Q456.760 82.860 459.880 85.274Q463.000 87.687 468.416 87.687Z M530.109 94.987L520.219 94.987L520.219 41.299L511.742 41.299L511.742 32.587L520.219 32.587L520.219 26.936Q520.219 19.989 524.222 15.692Q528.225 11.395 536.702 11.395L536.702 11.395L546.592 11.395L546.592 20.107L537.409 20.107Q533.759 20.107 531.934 22.108Q530.109 24.110 530.109 27.642L530.109 27.642L530.109 32.587L545.768 32.587L545.768 41.299L530.109 41.299L530.109 94.987Z M583.561 96.400L583.561 96.400Q574.731 96.400 568.315 92.397Q561.898 88.394 558.425 81.035Q554.952 73.677 554.952 63.787L554.952 63.787Q554.952 53.897 558.425 46.598Q561.898 39.298 568.197 35.236Q574.496 31.174 583.090 31.174L583.090 31.174Q591.214 31.174 597.454 35.001Q603.694 38.827 607.167 46.127Q610.641 53.426 610.641 63.905L610.641 63.905L610.641 66.848L565.312 66.848Q565.901 76.856 570.669 81.918Q575.438 86.981 583.561 86.981L583.561 86.981Q589.684 86.981 593.628 84.096Q597.572 81.212 599.102 76.502L599.102 76.502L609.699 77.327Q607.226 85.686 600.339 91.043Q593.451 96.400 583.561 96.400ZM565.312 58.136L565.312 58.136L599.809 58.136Q599.102 49.070 594.570 44.832Q590.037 40.593 583.090 40.593L583.090 40.593Q575.909 40.593 571.258 45.008Q566.607 49.423 565.312 58.136Z"/>
+</symbol></svg>
+<div class="board">
+  <header class="board-head">
+    <div>
+      <h1>Placement Spaces · <em>storyboard</em></h1>
+      <p>The generic, student-facing version of the AAFT Placements film. One message: <b>your placement Space is the one place for all of it. Know, learn, ask, practise.</b> Practice now starts in the chat: ask for a mock interview, set it up in a form, and it's built around your CV. The film ends on interview day. </p>
+    </div>
+    <div class="meta">~2:45 · 22 frames · storyboard v3 · 3 Dec 2026<br>Narrator speaks to the student as "you"<br>Orange tags = waiting on an input or a decision</div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-title">The story</div>
+    <div class="cols3">
+      <div class="note">
+        <h3>In one line</h3>
+        <p><b>Placement prep is scattered. Your placement Space puts all of it in one place.</b> Know what's coming, learn from what others faced, ask anything (even privately), and practise until you're ready.</p>
+        <p>Any college can show it: the Space is just "Placement Cohort 2026", with no school name or logo.</p>
+      </div>
+      <div class="note">
+        <h3>Four chapters, one Space</h3>
+        <ul>
+          <li><b>Know</b>: which companies are coming, and when (frame 4).</li>
+          <li><b>Learn</b>: what others were asked, with sources, and the placement team still chiming in (frame 5).</li>
+          <li><b>Ask</b>: anything, and anything about you (your CV, your scorecards) in private chat (frames 6–7, 13).</li>
+          <li><b>Practise</b>: ask for a mock interview in the chat, pick a role or upload a JD, choose how long, and it's built around your CV (frames 8–10a). Then a consulting case with two back-and-forths, fast-forwarded to the end, and the attempt page (frames 11a–12). Frame 13 closes the loop: ask the Twin what to work on before retaking.</li>
+          <li>A chapter strip top-left lights the current word, so "one place for everything" is always on screen.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>What we don't claim</h3>
+        <ul>
+          <li><b>Private chat in the product's own words.</b> "Only you and the Twin can read it." The film never says scores are private: the placement team can see interview results.</li>
+          <li><b>No real company questions.</b> Interviews are role-plays built from job descriptions.</li>
+          <li><b>No outcomes.</b> No placement rates. Dates, scores and feedback are illustrative until copied from real runs.</li>
+          <li><b>No real people or firms.</b> Kavya, Meera, Arnav and Corvane Consulting are fictional.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Script · read-through (narrator ~280 words, conversational: it voices each typed question and what came back)</div>
+    <div class="cols2">
+      <div class="note vo-read">
+        <p><small>1</small>Placement prep is all over the place. Group chats begging for the same file. Old casebooks from batches ago. And a senior who might reply… or might not.</p>
+        <p><small>2</small>TwinCafe Spaces give every community its own Twin. This is your batch's placement Space: one place for all of it.</p>
+        <p><small>3 KNOW</small>Know what's coming. Just ask, "When is Corvane coming?" The Space checks the placement calendar: the talk is on the fourteenth, and interviews are on the seventeenth.</p>
+        <p><small>4 LEARN</small>Learn from what others faced. Ask, "What have people from our batch been asked in Corvane's case round?" It pulls from your batch's debriefs: market sizing first, then why consulting. Every answer shows its sources, and your placement team can chime in.</p>
+        <p><small>5 ASK</small>Some questions are just about you. For those, switch to private.</p>
+        <p><small>5</small>Only you and the Twin can read it. Share your CV, and ask which interviews to try first. It ranks three for you, starting with Corvane's case round.</p>
+        <p><small>6 PRACTISE</small>Then practise. Your Space has Twin Agents built in, so just ask, "Can I practice an interview?"</p>
+        <p><small>6</small>It gives you choices. Pick a role from your Space, or upload the job description,</p>
+        <p><small>6</small>choose how long,</p>
+        <p><small>6</small>and your interview is built around your CV and that role. Change anything you like, then start.</p>
+        <p><small>INT</small><i>Our client is a retail chain. Margins fell from 8% to 5% in two years. Where would you start?</i></p>
+        <p><small>KAVYA</small><i>I'd split it into revenue and cost per store, and see which one moved.</i></p>
+        <p><small>INT</small><i>Revenue is flat. Costs are up three points. What do you look at first?</i></p>
+        <p><small>KAVYA</small><i>Logistics. They opened forty stores but kept the same two warehouses.</i></p>
+        <p><small>7</small>It listens to your answer, and pushes back, like a real interviewer would.</p>
+        <p><small>⏩</small>Twenty minutes later.</p>
+        <p><small>INT</small><i>That's all from my side. Thank you, Kavya.</i></p>
+        <p><small>8</small>Every attempt shows what went well, and what to improve. Your second try? Three out of four, up from two.</p>
+        <p><small>8</small>Then ask the Twin, "What should I work on before I retake it?" It points you to the casebook cases that fix your weak spots. So the next one is better.</p>
+        <p><small>9</small>Interview day. Every question answered. Every round practised. You walk in ready.</p>
+        <p><small>10</small>Know. Learn. Ask. Practise. Your placements, in one Space.</p>
+      </div>
+      <div class="note">
+        <h3>What changed in v2 / v2.1</h3>
+        <ul>
+          <li><b>v3 · Conversational narration:</b> the narrator now voices each typed question ("When is Corvane coming?", "What have people from our batch been asked…?", "Can I practice an interview?", "What should I work on before I retake it?") and says what came back. It also says the Space has Twin Agents built in, so you just ask, get choices, change anything, then start. About 2:45; frame times below are from the v2.9 cut and are retimed in <code>content/timeline.json</code>.</li>
+          <li><b>v2.9:</b> AI-generated portraits for Kavya, Meera, Arnav and Rohit, and still-life images for the Spaces (placements: a graduation cap on a leather portfolio; health; faith; law reuses the Twin Agents scales). All fictional, from <code>content/people.md</code>.</li>
+          <li><b>v2.8:</b> the "Before you start" modal (old 10b) is cut; Start interview on the ready card goes straight into the call.</li>
+          <li><b>v2.7 · Public frames 3–6 also in the spaces-next design:</b> new left nav (as in the recording), warm chat area, Twin answers as "Placement Cohort 2026's Twin" cards, your own messages on the right, and an <b>Everyone ⌄</b> audience pill on the right of the composer (label inferred from "Back to Everyone"). The whole film now uses one design.</li>
+          <li><b>v2.6 · Practise flow matches the spaces-next recording (frames 7–10b, 13):</b> "Can I practice an interview?" → "Which job do you want to practice for?" (the Space's interviews, See all 7, Upload a job description, Start without one) → the JD uploads → "Only you and the Space admins can see it. How long?" → Reading your resume, Setting the scoring criteria → "Your interview is ready" with Change and Edit → Before you start → Connecting. The private chat uses the new design (Private chat bar, Back to Everyone, "Only you" tags), and the Space is renamed <b>Placement Cohort 2026</b> to match.</li>
+          <li><b>v2.5 · Payoff frame (14):</b> interview day, as a bookend of the opening. The three problem cards return in the same layout and flip to their resolved versions: a sourced answer, three attempts climbing 2/4 → 4/4, and a Twin that replies in seconds. The countdown resolves to "Interview today".</li>
+          <li><b>v2.4 · Practise starts in the chat (frames 8–10):</b> no Agents menu or ready-made list. Kavya asks for a mock interview in private chat; the Practice interview agent replies with a form (company and role filled in, interview type, JD upload, CV from the chat, what to focus on); it builds a custom interview and a ready card starts the call. The interview-type beat now lives in the form.</li>
+          <li><b>v2.3 · Practise reworked (frames 11a–12):</b> a consulting case (the "Retail chain: falling margins" case from the old casebook in 1b) with two back-and-forths, a ⏩ fast-forward through the rest of the call, the interviewer closing it, then a beat showing any interview type (HR, resume discussion, technical, case) before the scorecard and the ask-to-improve loop.</li>
+          <li><b>v2.2 · "all over the place"</b> replaces "everywhere": it means chaotic and scattered at once, and it sets up the echo in line 2, "one <i>place</i> for all of it".</li>
+          <li><b>v2.1 · New opening (frames 1a–1d):</b> three micro-dramas, one per phrase: the group chat whose unread count races to 312, a crooked 2021 casebook PDF, and a polite DM to a senior that ends on "Seen · 2 days ago" with a beat of silence. A countdown chip ticks 6 → 4 days. Then everything is pulled into the placement Space card as colour floods back.</li>
+          <li><b>The message is "one place for everything placements".</b> The hook now shows the scattered way (group chats, old casebooks, an unanswered message), and the end card names the four verbs.</li>
+          <li><b>New Know beat</b>, modelled on the real "When is Cognizant coming?" answer: dates, then "Want to practise for it? Just ask", which hands off to Practise.</li>
+          <li><b>The call and attempt page use the AAFT screens</b>: the orb, the speaking card, Attempt 1 → 2, "What went well" and "Areas of improvement". (The v2 Agents menu and interview list were replaced in v2.4.)</li>
+          <li><b>Feedback uses the product's own headings</b>, "What went well" and "Areas of improvement", and the attempt switcher shows 1 → 2.</li>
+          <li><b>Students' own questions</b>, adapted from the placement team's guide: a 30-second debrief from a batchmate (frame 3), "What have people from our batch been asked in Corvane's case round?" (frame 5), "Here's my CV… which practice interviews first?" (frame 7), and "Based on my scorecard, what should I practise before I retake it?" (frame 13).</li>
+          <li><b>Removed</b>: the "Interview ready" and "↑ from 2/4" badges, which aren't in the product.</li>
+        </ul>
+        <h3 style="margin-top:20px">Spoken vs on screen</h3>
+        <ul><li>"eight percent to five" → 8% to 5% · "C-V" → CV · "Twin Cafe" → TwinCafe.</li><li>Avoid slurring pairs in the audition: "an interview", "ask anything".</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Storyboard · key frames <button class="btn-replay" id="replay">Replay reveals</button></div>
+    <div class="frames">
+
+      <!-- 1a -->
+      <div class="frame-wrap">
+        <h4>1a · Group chats <small>0:00–0:02.5</small></h4>
+        <p>Cold open, cool and desaturated (P20). A phone rises into frame centre-stage (P2, 500ms ease-out) on the batch group chat. Messages scroll up fast, and the same plea arrives three times from three people. The red unread badge, the only saturated colour, races 47 → 312. A small countdown chip ticks in top-left: "Interview in 6 days". The headline types word by word (P1), and the serif caption "Group chats." lands under the phone on the spoken word.</p>
+        <p class="vo"><b>VO</b>Placement prep is all over the place. Group chats begging for the same file.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground" style="filter:saturate(.3)"></div>
+          <div class="head">Placement prep is <em>all over the place</em></div>
+          <div class="cdown"><span class="dt"></span>Interview in <b>6 days</b></div>
+          <div class="phn" style="left:750px;top:210px"><div class="scr">
+            <div class="ghd"><span class="ga">MBA</span><div><b>MBA 26-27 Batch 🎓</b><span>214 members</span></div></div>
+            <div class="gms">
+              <div class="gm"><i>Ishita</i>anyone has the Corvane casebook??</div>
+              <div class="gm"><i style="color:#6b7280">Dev</i>+1 pls 🙏</div>
+              <div class="gm"><i style="color:#7c6f64">Rahul</i>does anyone have last year's casebook?</div>
+              <div class="gm"><i style="color:#5b6b7a">Sana</i>anyone has the Corvane casebook??</div>
+              <div class="gm"><i style="color:#6b5b7a">Arjun</i>is the PPT still on Thursday or did it move?</div>
+              <div class="gm"><i>Ishita</i>???</div>
+            </div>
+            <div class="gin">Message</div>
+          </div><span class="ubadge">312</span></div>
+          <div class="cap" style="left:750px;top:1020px;width:420px">Group chats.</div>
+        </div></div>
+      </div>
+
+      <!-- 1b -->
+      <div class="frame-wrap">
+        <h4>1b · Old casebooks <small>0:02.5–0:04.5</small></h4>
+        <p>The phone slides left and eases back (scale .94, 30% dimmer). A PDF slaps down centre-stage with a small overshoot and a paper SFX: <i>casebook_2023_FINAL_v3 (1).pdf</i>, page 3 of 148, scanned slightly crooked, a faded "2021 BATCH" stamp, a coffee ring. Its pages flick twice (two 120ms turns). The countdown ticks to <b>5 days</b>. Caption: "Old casebooks."</p>
+        <p class="vo"><b>VO</b>Old casebooks from batches ago.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground" style="filter:saturate(.3)"></div>
+          <div class="head">Placement prep is <em>all over the place</em></div>
+          <div class="cdown"><span class="dt"></span>Interview in <b>5 days</b></div>
+          <div class="phn back" style="left:200px;top:210px"><div class="scr">
+            <div class="ghd"><span class="ga">MBA</span><div><b>MBA 26-27 Batch 🎓</b><span>214 members</span></div></div>
+            <div class="gms"><div class="gm"><i>Sana</i>anyone has the Corvane casebook??</div><div class="gm"><i>Arjun</i>is the PPT still on Thursday or did it move?</div><div class="gm"><i>Ishita</i>???</div></div>
+          </div><span class="ubadge">312</span></div>
+          <div class="pdfw" style="left:720px;top:250px">
+            <div class="pt"><span class="pdf">PDF</span>casebook_2023_FINAL_v3 (1).pdf<span class="pg">3 / 148</span></div>
+            <div class="pgx">
+              <div class="sk">
+                <div class="hl1">Case 7 · Retail chain: falling margins</div>
+                <i style="width:92%"></i><i style="width:86%"></i><i style="width:95%"></i><i style="width:70%"></i>
+                <i style="width:90%;margin-top:22px"></i><i style="width:82%"></i><i style="width:94%"></i><i style="width:60%"></i>
+                <i style="width:88%;margin-top:22px"></i><i style="width:79%"></i>
+              </div>
+              <div class="stamp">2021 BATCH</div>
+              <div class="cring"></div>
+            </div>
+          </div>
+          <div class="cap" style="left:720px;top:1020px;width:480px">Old casebooks.</div>
+        </div></div>
+      </div>
+
+      <!-- 1c -->
+      <div class="frame-wrap">
+        <h4>1c · A senior who might reply <small>0:04.5–0:07.5</small></h4>
+        <p>The PDF steps back too. A direct message slides in on the right. Kavya's polite ask is already sent; the typing dots appear… hold… and vanish. A small grey <b>"Seen · 2 days ago"</b> fades in. The narrator leaves a 0.8s beat of silence on it, with the countdown on <b>4 days</b>. Caption: "A senior who might reply."</p>
+        <p class="vo"><b>VO</b>And a senior who might reply… or might not. <i>(beat)</i></p>
+        <div class="frame"><div class="stage">
+          <div class="ground" style="filter:saturate(.3)"></div>
+          <div class="head">Placement prep is <em>all over the place</em></div>
+          <div class="cdown hot"><span class="dt"></span>Interview in <b>4 days</b></div>
+          <div class="phn back" style="left:200px;top:210px"><div class="scr">
+            <div class="ghd"><span class="ga">MBA</span><div><b>MBA 26-27 Batch 🎓</b><span>214 members</span></div></div>
+            <div class="gms"><div class="gm"><i>Sana</i>anyone has the Corvane casebook??</div><div class="gm"><i>Ishita</i>???</div></div>
+          </div><span class="ubadge">312</span></div>
+          <div class="pdfw back" style="left:720px;top:250px">
+            <div class="pt"><span class="pdf">PDF</span>casebook_2023_FINAL_v3 (1).pdf<span class="pg">3 / 148</span></div>
+            <div class="pgx"><div class="sk"><div class="hl1">Case 7 · Retail chain: falling margins</div><i style="width:92%"></i><i style="width:86%"></i><i style="width:95%"></i><i style="width:70%"></i></div><div class="stamp">2021 BATCH</div><div class="cring"></div></div>
+          </div>
+          <div class="dmw" style="left:1300px;top:330px">
+            <div class="dh"><span class="da">R</span><div><b>Rohit</b><span>MBA 2025 · Corvane Consulting</span></div></div>
+            <div class="db">
+              <div class="out">Hi Rohit! Sorry to bother you 🙏 Could you share what Corvane asked you in round 1?</div>
+              <div class="typ ghost"><i></i><i></i><i></i></div>
+              <div class="seen">Seen · 2 days ago</div>
+            </div>
+          </div>
+          <div class="cap" style="left:1300px;top:1020px;width:440px">A senior who might reply.</div>
+        </div></div>
+      </div>
+
+      <!-- 1d -->
+      <div class="frame-wrap">
+        <h4>1d · The pull <small>0:07.5–0:08.5</small></h4>
+        <p>On the downbeat after the silence, everything is pulled to one point right of centre: the phone, the PDF and the DM shrink and curve inward (600ms ease-in, 60ms stagger, slight motion blur). Colour floods outward from that point as a radial wipe, and the placement Space card blooms there. The countdown chip fades out. This hands straight into frame 2's "TwinCafe Spaces give every community…".</p>
+        <p class="vo"><b>VO</b>(silence ends; line 2 begins)</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <div class="flood"></div>
+          <svg class="trail" viewBox="0 0 1920 1080"><g fill="none" stroke-linecap="round"><path d="M410 600 C 560 560, 700 520, 820 500" stroke="rgba(120,110,130,.28)" stroke-width="26"/><path d="M960 820 C 990 720, 1020 640, 1060 590" stroke="rgba(120,110,130,.22)" stroke-width="22"/><path d="M1520 480 C 1440 480, 1380 480, 1300 490" stroke="rgba(120,110,130,.22)" stroke-width="22"/></g></svg>
+          <div class="phn mini" style="left:600px;top:110px;transform:scale(.3) rotate(-14deg)"><div class="scr"><div class="ghd"><span class="ga">MBA</span><div><b>MBA 26-27 Batch</b></div></div><div class="gms"><div class="gm"><i>Sana</i>anyone has the Corvane casebook??</div></div></div><span class="ubadge">312</span></div>
+          <div class="pdfw mini" style="left:860px;top:450px;transform:scale(.26) rotate(12deg)"><div class="pt"><span class="pdf">PDF</span>casebook_2023…</div><div class="pgx"><div class="stamp">2021 BATCH</div></div></div>
+          <div class="dmw mini" style="left:1190px;top:400px;transform:scale(.34) rotate(-8deg)"><div class="dh"><span class="da">R</span><div><b>Rohit</b></div></div><div class="db"><div class="seen">Seen · 2 days ago</div></div></div>
+          <div class="spc hot" style="left:900px;top:400px;transform:scale(.82)"><div class="vt">Education</div><div class="ic" style="background:#1E1B24;font-size:20px">PC</div><b>Placement Cohort 2026</b><span>214 members</span></div>
+        </div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="frame-wrap">
+        <h4>2 · One place for all of it <small>0:08.5–0:15</small></h4>
+        <p>Colour returns. Four Space cards deal in (P4, 90ms) on "every community": law, health, faith, placements. On "This is your batch's placement Space" the other three dim and drift back. On "one place for all of it", the fragments from frame 1 fly into the placement card and it gives a soft pulse.</p>
+        <p class="vo"><b>VO</b>TwinCafe Spaces give every community its own Twin. This is your batch's placement Space: one place for all of it.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Every community, <em>its own Twin</em></div>
+          <div class="spc fade" style="left:150px;top:330px;transform:rotate(-3deg)"><div class="vt">Law</div><div class="ic" style="background:#3B0964">LS</div><b>Spaces for Lawyers</b><span>38 members</span></div>
+          <div class="spc fade" style="left:520px;top:560px;transform:rotate(2deg)"><div class="vt">Health</div><div class="ic" style="background:#0F766E">HC</div><b>Heart Care Circle</b><span>120 members</span></div>
+          <div class="spc fade" style="left:1370px;top:560px;transform:rotate(-2deg)"><div class="vt">Faith</div><div class="ic" style="background:#B45309">GS</div><b>Gita Study Circle</b><span>460 members</span></div>
+          <div class="spc hot" style="left:900px;top:300px;transform:scale(1.08)"><div class="vt">Education</div><div class="ic" style="background:#1E1B24;font-size:20px">PC</div><b>Placement Cohort 2026</b><span>214 members</span></div>
+          <div class="frag" style="left:1290px;top:250px;transform:scale(.6) rotate(8deg);opacity:.7"><span class="pdf">PDF</span>casebook…</div>
+          <div class="frag wa" style="left:770px;top:250px;transform:scale(.55) rotate(-6deg);opacity:.6">anyone has the…</div>
+          <div class="ph-tag">CONFIRM · NAMES OF THE THREE OTHER SPACES</div>
+        </div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="frame-wrap">
+        <h4>3 · Into your Space <small>0:15–0:17</small></h4>
+        <p>The placement card is the <b>shared element</b>: the camera pushes in and it becomes the twincafe.com window, in the spaces-next design. The left nav matches the recording (Home, Connections, Spaces → <b>Placement Cohort 2026</b>, My Twin · Live, Train your twin, Explore, Meetings, Rehearsal Labs · New); this is the only frame with the full nav. The feed is lived-in: Arnav has just shared a 30-second debrief (from the guide), and Meera replied. The "Kavya · you" pill says whose screen this is. The cursor clicks the Space; the nav collapses into the icon rail, and the pill hands its spot to the chapter strip.</p>
+        <p class="vo"><b>VO</b>(line 2 finishes)</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Your batch's <em>placement Space</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app nav nx"><div class="topr" data-topr></div><div class="sb" data-sb></div><div class="main"><div class="mh" data-mh="space"></div><div class="ncol pubc">
+                <div class="ndv">Today</div>
+                <div class="nmsg"><span class="av sm cm">A</span><b>Arnav</b><span class="tm2">18:12</span></div>
+                <div class="ncard pb">Just finished Corvane round 1. Market sizing on EV chargers, then "why consulting". The interviewer pushed hard on the numbers.</div>
+                <div class="nmsg"><span class="av sm pt">M</span><b>Meera</b><span class="rl2">Placement team</span><span class="tm2">18:20</span></div>
+                <div class="ncard pb">Thanks Arnav! Corvane round 2 shortlist goes out tomorrow.</div>
+          </div><div class="ncomp"><div class="ph">Message everyone in Placement Cohort 2026, or @space</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="globe"></span>Everyone ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:420px;top:424px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">PUBLIC VIEW BUILT FROM THE SPACES-NEXT PRIVATE-CHAT RECORDING · CONFIRM</div>
+        </div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="frame-wrap">
+        <h4>4 · KNOW what's coming <small>0:17–0:26</small></h4>
+        <p>Chapter strip lights <b>Know</b>. Kavya types "@space When is Corvane coming?" (her own message sits on the right, as in the recording). The Twin's answer streams in (P7), modelled on the real Cognizant answer: the pre-placement talk and the interview date. It ends "Want to practise for it? Just ask", which sets up how Practise starts. "3 Sources" lands on "when".</p>
+        <p class="vo"><b>VO</b>Know what's coming. Just ask, "When is Corvane coming?" The Space checks the placement calendar: the talk is on the fourteenth, and interviews are on the seventeenth.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="on">Know</span><span class="">Learn</span><span class="">Ask</span><span class="">Practise</span></div>
+          <div class="head"><em>Know</em> what's coming</div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="ncol pubc">
+                <div class="nme"><div class="nb"><span class="at">@space</span> When is Corvane coming?</div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b></div><div class="ncard">Corvane Consulting's pre-placement talk is on <b>14 January</b>, with interviews on <b>17 January</b>. They're hiring Associate Consultants and Business Analysts. Want to practise for it? Just ask me to set up a mock interview.
+                  <div class="nft"><span class="nsrc">▤ 3 Sources</span><span class="nchm"><span data-ic="chat"></span>Chime in</span></div></div>
+          </div><div class="ncomp"><div class="ph">Message everyone in Placement Cohort 2026, or @space</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="globe"></span>Everyone ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <div class="ph-tag">ILLUSTRATIVE DATES · "JUST ASK" LINE TO CONFIRM</div>
+        </div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="frame-wrap">
+        <h4>5 · LEARN from what others faced <small>0:26–0:37</small></h4>
+        <p>Strip moves to <b>Learn</b>. Kavya asks the guide's public question about Corvane's case round. The answer draws on Arnav's debrief and earlier ones, and "3 Sources" lands on "sources". On "chime in", Meera's reply slides in under the answer with one useful, current detail.</p>
+        <p class="vo"><b>VO</b>Learn from what others faced. Ask, "What have people from our batch been asked in Corvane's case round?" It pulls from your batch's debriefs: market sizing first, then why consulting. Every answer shows its sources, and your placement team can chime in.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="on">Learn</span><span class="">Ask</span><span class="">Practise</span></div>
+          <div class="head"><em>Learn</em> from what others faced</div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="ncol pubc">
+                <div class="nme"><div class="nb"><span class="at">@space</span> What have people from our batch been asked in Corvane's case round?</div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b></div><div class="ncard">Corvane's round 1 usually opens with <b>market sizing</b> (EV chargers came up this week), then a <b>"why consulting"</b> question.
+                  <div class="bl">• Expect hard pushback on your numbers: say each assumption out loud<br>• Round 2 debriefs mention operations cases: cost and throughput</div>
+                  <div class="nft"><span class="nsrc">▤ 3 Sources</span><span class="nchm"><span data-ic="chat"></span>Chime in</span></div></div>
+                <div class="nrep"><div class="nmsg"><span class="av sm pt">M</span><b>Meera</b><span class="rl2">Placement team</span><span class="tm2">20:04</span></div>
+                  <div class="ncard pb" style="margin-left:32px">Worth adding: Corvane told us round 2 is a partner case this year, about 30 minutes.</div></div>
+          </div><div class="ncomp"><div class="ph">Message everyone in Placement Cohort 2026, or @space</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="globe"></span>Everyone ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <div class="ph-tag">CONFIRM · HOW A CHIME-IN REPLY LOOKS · ANSWER FROM A REAL @SPACE QUESTION</div>
+        </div></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="frame-wrap">
+        <h4>6 · ASK anything <small>0:37–0:43</small></h4>
+        <p>Strip moves to <b>Ask</b>. The cursor clicks the audience pill on the right of the composer (<b>Everyone ⌄</b>); the menu opens above it with Everyone ✓ and Private ("Only you and the Twin can read it"). It hovers Private on "about you", and clicks on "switch to private". The thread behind softens.</p>
+        <p class="vo"><b>VO</b>Some questions are just about you. For those, switch to private.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="on">Ask</span><span class="">Practise</span></div>
+          <div class="head"><em>Ask</em> anything</div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="ncol pubc">
+                <div style="opacity:.5;display:flex;flex-direction:column;gap:10px">
+                <div class="nme"><div class="nb"><span class="at">@space</span> What have people from our batch been asked in Corvane's case round?</div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b></div><div class="ncard">Corvane's round 1 usually opens with <b>market sizing</b> (EV chargers came up this week), then a <b>"why consulting"</b> question.
+                  <div class="nft"><span class="nsrc">▤ 3 Sources</span><span class="nchm"><span data-ic="chat"></span>Chime in</span></div></div>
+                </div>
+          </div><div class="nmenu"><div class="op"><span class="ic" data-ic="globe"></span><div><b>Everyone</b><span>Everyone in this Space can read it</span></div><span class="ck">✓</span></div><div class="op hv"><span class="ic" data-ic="lock"></span><div><b>Private</b><span>Only you and the Twin can read it</span></div></div></div><div class="ncomp"><div class="ph">Message everyone in Placement Cohort 2026, or @space</div><div class="row"><span>+</span><span class="rt"><span class="npv act"><span data-ic="globe"></span>Everyone ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:1330px;top:866px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">"EVERYONE" LABEL INFERRED FROM "BACK TO EVERYONE" · CONFIRM THE AUDIENCE MENU</div>
+        </div></div>
+      </div>
+
+      <!-- 7 -->
+      <div class="frame-wrap">
+        <h4>7 · Only you and the Twin <small>0:43–0:52</small></h4>
+        <p>The private chat opens in the new design (spaces-next recording, 3 Dec): a grey <b>Private chat</b> bar with <b>Back to Everyone</b>, and a centred note, "You're now in a private chat with Placement Cohort 2026's Twin. Only you see this." Kavya attaches her CV and asks the guide's "choose where to start" question. The Twin's reply carries the 🔒 <b>Only you</b> tag and ranks three practice interviews from her CV.</p>
+        <p class="vo"><b>VO</b>Only you and the Twin can read it. Share your CV, and ask which interviews to try first. It ranks three for you, starting with Corvane's case round.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="on">Ask</span><span class="">Practise</span></div>
+          <div class="head">Even <em>privately</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="nbar"><span class="av sp dk nbav">PC</span>Private chat<span class="nbe"><span data-ic="globe"></span>Back to Everyone</span></div><div class="ncol">
+                <div class="nsys"><span data-ic="lock"></span>You're now in a private chat with Placement Cohort 2026's Twin. Only you see this.</div>
+                <div class="nme"><div class="nfile"><span class="pdf">PDF</span><div><b>Kavya_CV.pdf</b><span>PDF · 212 KB</span></div></div><div class="nb">Here's my CV. I'm preparing for the Associate Consultant role. Which 3 practice interviews should I attempt first, and in what order?</div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b><span class="oy"><span data-ic="lock"></span>Only you</span></div><div class="ncard">Start with your operations background. It's your strongest case material.
+                  <div class="bl">1. <b>Corvane Consulting · Case interview</b>: lead with your dispatch-delay project<br>2. <b>Corvane Consulting · Resume discussion</b>: practise "why consulting" from operations<br>3. <b>Lumen Analytics · Technical interview</b>: brush up on your numbers first</div>
+                  <div class="nsrc">▤ 2 Sources</div></div>
+          </div><div class="ncomp"><div class="ph">Ask Placement Cohort 2026's Twin privately</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="lock"></span><span class="mav">PC</span>Private ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <div class="ph-tag">NEW PRIVATE-CHAT DESIGN (SPACES-NEXT) · CONFIRM IT SHIPS BEFORE RECORDING</div>
+        </div></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="frame-wrap">
+        <h4>8 · Just ask <small>0:52–0:55</small></h4>
+        <p>Practise lights on the chapter strip. The ranked answer scrolls up and softens. Above the composer sits the real suggestion chip, <b>Practice an interview</b>; Kavya types "Can I practice an interview?" (the product's own wording) and sends. No menus, no separate page.</p>
+        <p class="vo"><b>VO</b>Then practise. Your Space has Twin Agents built in, so just ask, "Can I practice an interview?"</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="head">Then <em>just ask</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="nbar"><span class="av sp dk nbav">PC</span>Private chat<span class="nbe"><span data-ic="globe"></span>Back to Everyone</span></div><div class="ncol">
+                <div style="opacity:.45"><div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b><span class="oy"><span data-ic="lock"></span>Only you</span></div><div class="ncard">Start with your operations background. It's your strongest case material.
+                  <div class="bl">1. <b>Corvane Consulting · Case interview</b><br>2. <b>Corvane Consulting · Resume discussion</b><br>3. <b>Lumen Analytics · Technical interview</b></div></div></div>
+          </div><div class="nsug"><span data-ic="brief"></span>Practice an interview</div><div class="ncomp"><div class="ph ty">Can I practice an interview?<span class="caret"></span></div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="lock"></span><span class="mav">PC</span>Private ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd on">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:1416px;top:980px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div></div>
+      </div>
+
+      <!-- 9a -->
+      <div class="frame-wrap">
+        <h4>9a · Pick a role, or bring your own <small>0:55–1:00</small></h4>
+        <p>The Twin replies (typing dots, then the card): <b>"Which job do you want to practice for?"</b> Two of the Space's ready-made interviews appear as chips, plus <b>See all 7</b>. Under "Or use your own": <b>Upload a job description</b> and <b>Start without one</b>. Corvane isn't in the list yet, so the cursor goes to Upload a job description.</p>
+        <p class="vo"><b>VO</b>It gives you choices. Pick a role from your Space, or upload the job description,</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="head">Pick a role, <em>or bring your own</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="nbar"><span class="av sp dk nbav">PC</span>Private chat<span class="nbe"><span data-ic="globe"></span>Back to Everyone</span></div><div class="ncol">
+                <div class="nme"><div class="nb">Can I practice an interview?</div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b><span class="oy"><span data-ic="lock"></span>Only you</span></div><div class="ncard" style="width:470px">
+                  <div class="nq">Which job do you want to practice for?</div>
+                  <div><span class="nch"><span data-ic="brief"></span>Halden Bank · Management Trainee · HR interview</span></div>
+                  <div><span class="nch"><span data-ic="brief"></span>Lumen Analytics · Product Analyst · Technical interview</span></div>
+                  <div><span class="nch">See all 7 <span data-ic="arrow"></span></span></div>
+                  <div class="nq mut">Or use your own</div>
+                  <div><span class="nch hv"><span data-ic="upload"></span>Upload a job description</span><span class="nch"><span data-ic="arrow"></span>Start without one</span></div>
+                </div>
+          </div><div class="ncomp"><div class="ph">Ask Placement Cohort 2026's Twin privately</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="lock"></span><span class="mav">PC</span>Private ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:840px;top:786px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div></div>
+      </div>
+
+      <!-- 9b -->
+      <div class="frame-wrap">
+        <h4>9b · How long <small>1:00–1:04</small></h4>
+        <p>The JD lands in the chat as Kavya's file bubble (with an upload bar that fills, as in the recording). The Twin confirms in the product's own words: "Got it: Corvane Consulting · Associate Consultant. <b>Only you and the Space admins can see it.</b> How long do you want to practice?" Three buttons: 20, 10, 45 minutes. The cursor clicks <b>20 minutes</b>.</p>
+        <p class="vo"><b>VO</b>…choose how long,</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="head">Choose <em>how long</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="nbar"><span class="av sp dk nbav">PC</span>Private chat<span class="nbe"><span data-ic="globe"></span>Back to Everyone</span></div><div class="ncol">
+                <div style="opacity:.45;align-self:flex-end"><div class="nme"><div class="nb">Can I practice an interview?</div></div></div>
+                <div class="nme"><div class="nfile"><span class="pdf">PDF</span><div><b>JD_Corvane_Associate_Consultant.pdf</b><span>PDF · 184 KB</span></div></div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b><span class="oy"><span data-ic="lock"></span>Only you</span></div><div class="ncard" style="width:470px">Got it: Corvane Consulting · Associate Consultant. Only you and the Space admins can see it. How long do you want to practice?
+                  <div class="n3"><span class="hv">20 minutes</span><span>10 minutes</span><span>45 minutes</span></div>
+                </div>
+          </div><div class="ncomp"><div class="ph">Ask Placement Cohort 2026's Twin privately</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="lock"></span><span class="mav">PC</span>Private ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:788px;top:708px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">COMPANY, ROLE AND FILE ARE FICTIONAL · COPY FROM THE RECORDING</div>
+        </div></div>
+      </div>
+
+      <!-- 10a -->
+      <div class="frame-wrap">
+        <h4>10a · Your interview is ready <small>1:04–1:10</small></h4>
+        <p>"20 minutes" posts as Kavya's reply (scrolled out of view here). The Twin's status line cycles, as in the recording: <i>••• Reading your resume</i>, then <i>••• Setting the scoring criteria</i>. Then the ready card unfolds row by row (P3, 80ms): Job, Interview type, Length and Resume, each with a <b>Change</b> pill, and "Scored on" with <b>Edit</b>, two criteria and "3 more". On "that role", the cursor clicks <b>Start interview</b>, and the window morphs right into the call.</p>
+        <p class="vo"><b>VO</b>…and your interview is built around your CV and that role. Change anything you like, then start.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="head">Built around <em>your CV</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="nbar"><span class="av sp dk nbav">PC</span>Private chat<span class="nbe"><span data-ic="globe"></span>Back to Everyone</span></div><div class="ncol">
+                
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b><span class="oy"><span data-ic="lock"></span>Only you</span></div><div class="ncard rd cmp">
+                  <div style="margin-bottom:6px">Your interview is ready.</div>
+                  <div class="nrl">Job</div><div class="nrv"><span data-ic="brief"></span>Corvane Consulting · Associate Consultant<span class="ncg">Change</span></div>
+                  <div class="nrl">Interview type</div><div class="nrv"><span data-ic="chat"></span>Case interview<span class="ncg">Change</span></div>
+                  <div class="nrl">Length</div><div class="nrv"><span data-ic="clock"></span>20 minutes<span class="ncg">Change</span></div>
+                  <div class="nrl">Resume</div><div class="nrv"><span data-ic="doc"></span>Kavya_CV.pdf<span class="ncg">Change</span></div>
+                  <div class="nrl" style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">Scored on<span class="ncg" style="margin:0">Edit</span></div>
+                  <div class="ncr">Structured problem solving ⌄</div><div class="ncr">Data fluency ⌄ <span class="nmore" style="margin:0 0 0 8px">3 more</span></div>
+                  <div style="margin-top:10px"><span class="nstart">Start interview</span></div>
+                </div>
+          </div><div class="ncomp"><div class="ph">Ask Placement Cohort 2026's Twin privately</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="lock"></span><span class="mav">PC</span>Private ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:705px;top:838px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div></div>
+      </div>
+
+      <!-- 11a -->
+      <div class="frame-wrap">
+        <h4>11a · The case <small>1:10–1:20</small></h4>
+        <p>From the ready card, the window morphs right into the AAFT call: "Partner at Corvane Consulting · AI role-play", Resources, the orb following the interviewer's voice, time left, the question as text, hang-up and mic. The interviewer opens the case; the question types in under the orb as it's spoken. The case is the same "Retail chain: falling margins" from the old casebook in frame 1b, now a live conversation. Kavya's card rises on the left only while she answers (pink SPEAKING pill with level bars).</p>
+        <p class="vo"><b>INT</b>Our client is a retail chain. Margins fell from 8% to 5% in two years. Where would you start? · <b>KAVYA</b>I'd split it into revenue and cost per store, and see which one moved.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="side-head" style="left:100px;top:170px">A real case,<br><em>out loud</em></div>
+          <div class="spk2" style="left:100px;top:480px"><div class="tp"><span class="av">K</span><b>Kavya</b><em>MBA 2026–27</em><span class="sp">SPEAKING <i><u></u><u></u><u></u><u></u></i></span></div><p>"I'd split it into revenue and cost per store, and see which one moved."</p></div>
+          <div class="bw r" style="left:830px;top:150px;width:940px;height:830px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app solo"><div class="main"><div class="cx "><div class="who"><i data-ic="me"></i><div><b>Partner at Corvane Consulting</b><span>AI role-play</span></div></div><span class="res">▥ Resources</span><span class="mo">⋯</span><div class="orb2"></div><div class="orb2c" data-ic="me"></div><div class="tl2">19:12 left</div><div class="pr">Our client is a retail chain. Margins fell from 8% to 5% in two years. Where would you start?</div><div class="bt"><span class="hu">✆</span><span class="mc" data-ic="mic"></span></div></div></div></div></div></div>
+          <div class="ph-tag">ILLUSTRATIVE DIALOGUE · REPLACE WITH A REAL RUN</div>
+        </div></div>
+      </div>
+
+      <!-- 11b -->
+      <div class="frame-wrap">
+        <h4>11b · It pushes back <small>1:20–1:32</small></h4>
+        <p>Kavya's card dips away. The orb speeds up as the interviewer comes back with new information that forces a choice: the follow-up reacts to what she just said. She answers again (card returns). The narrator names it, and the headline swaps on "pushes back".</p>
+        <p class="vo"><b>INT</b>Revenue is flat. Costs are up three points. What do you look at first? · <b>KAVYA</b>Logistics. They opened forty stores but kept the same two warehouses. · <b>VO</b>It listens to your answer, and pushes back, like a real interviewer would.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="side-head" style="left:100px;top:170px">It listens,<br>and it <em>pushes back</em></div>
+          <div class="spk2" style="left:100px;top:480px"><div class="tp"><span class="av">K</span><b>Kavya</b><em>MBA 2026–27</em><span class="sp">SPEAKING <i><u></u><u></u><u></u><u></u></i></span></div><p>"Logistics. They opened forty stores but kept the same two warehouses."</p></div>
+          <div class="bw r" style="left:830px;top:150px;width:940px;height:830px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app solo"><div class="main"><div class="cx "><div class="who"><i data-ic="me"></i><div><b>Partner at Corvane Consulting</b><span>AI role-play</span></div></div><span class="res">▥ Resources</span><span class="mo">⋯</span><div class="orb2"></div><div class="orb2c" data-ic="me"></div><div class="tl2">17:48 left</div><div class="pr">Revenue is flat. Costs are up three points. What do you look at first?</div><div class="bt"><span class="hu">✆</span><span class="mc" data-ic="mic"></span></div></div></div></div></div></div>
+          <div class="ph-tag">ILLUSTRATIVE DIALOGUE · REPLACE WITH A REAL RUN</div>
+        </div></div>
+      </div>
+
+      <!-- 11c -->
+      <div class="frame-wrap">
+        <h4>11c · Fast-forward <small>1:32–1:36</small></h4>
+        <p>A ⏩ chip snaps in and time races: the time-left counter spins from 17:48 to 01:05, the orb whips round, and snippets of the rest of the conversation stream up the left side, blurred with speed (sizing the logistics gap, options, a recommendation). Soft tape-whir SFX, no voice. The chip reads "15 minutes later".</p>
+        <p class="vo"><b>VO</b>Twenty minutes later. <i>(tape-whir SFX under it)</i></p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="ffw">▶▶ 15 minutes later</div>
+          <div class="tsc" style="left:100px;top:300px">
+            <p><b>INT</b>How much of those three points is logistics?</p>
+            <p><b>KAVYA</b>Roughly two. Freight per store is up forty percent…</p>
+            <p><b>INT</b>What would you recommend to the CEO?</p>
+            <p><b>KAVYA</b>A third regional warehouse in the north, phased over…</p>
+            <p><b>INT</b>What's the biggest risk to that plan?</p>
+            <p><b>KAVYA</b>Store growth slowing before the warehouse pays back…</p>
+          </div>
+          <div class="bw r" style="left:830px;top:150px;width:940px;height:830px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app solo"><div class="main"><div class="cx fast"><div class="who"><i data-ic="me"></i><div><b>Partner at Corvane Consulting</b><span>AI role-play</span></div></div><span class="res">▥ Resources</span><span class="mo">⋯</span><div class="orb2"></div><div class="orb2c" data-ic="me"></div><div class="tl2">01:05 left</div><div class="pr">What's the biggest risk to that plan?</div><div class="bt"><span class="hu">✆</span><span class="mc" data-ic="mic"></span></div></div></div></div></div></div>
+        </div></div>
+      </div>
+
+      <!-- 11d -->
+      <div class="frame-wrap">
+        <h4>11d · The interview ends <small>1:36–1:40</small></h4>
+        <p>Normal speed again. The interviewer closes the call, the orb settles and slows, and the call window shows "Interview complete" with a soft spinner: "Getting your results ready". Kavya's card is gone; the headline on the left says what comes next.</p>
+        <p class="vo"><b>INT</b>That's all from my side. Thank you, Kavya.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="side-head" style="left:100px;top:170px">Twenty minutes,<br><em>start to finish</em></div>
+          <div class="bw r" style="left:830px;top:150px;width:940px;height:830px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app solo"><div class="main"><div class="cx end"><div class="who"><i data-ic="me"></i><div><b>Partner at Corvane Consulting</b><span>AI role-play</span></div></div><span class="res">▥ Resources</span><span class="mo">⋯</span><div class="orb2"></div><div class="orb2c" data-ic="me"></div><div class="tl2">00:00</div><div class="pr">That's all from my side. Thank you, Kavya.</div><div class="cdone"><b>Interview complete</b><span><i class="spn"></i>Getting your results ready</span></div><div class="bt"><span class="hu">✆</span><span class="mc" data-ic="mic"></span></div></div></div></div></div></div>
+          <div class="ph-tag">CONFIRM · WHAT THE PRODUCT SHOWS WHEN A CALL ENDS</div>
+        </div></div>
+      </div>
+
+      <!-- 12 -->
+      <div class="frame-wrap">
+        <h4>12 · Better every attempt <small>1:40–1:47</small></h4>
+        <p>The results land: the window morphs back to centre into the AAFT attempt page. It opens on Attempt 1 of 2 (2/4); the cursor clicks › and it flips to <b>Attempt 2 of 2</b>, where the dots fill to 3/4. "What went well" and "Areas of improvement" scroll in on their clauses.</p>
+        <p class="vo"><b>VO</b>Every attempt shows what went well, and what to improve. Your second try? Three out of four, up from two.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="head">Better <em>every attempt</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main">
+                <div class="atp">
+                  <div class="hd"><span class="bk">←</span><span class="av">K</span><div><b>Kavya</b><span>Associate Consultant · Case interview · Thu, Jan 8</span></div></div>
+                  <div class="bd">
+                    <div class="r1"><span class="cvc">▤ Kavya_CV.pdf</span><span class="nav"><i>‹</i> Attempt 2 of 2 <i class="hl">›</i></span></div>
+                    <div class="sl">Score</div>
+                    <div class="sv">3/4 <span class="dd"><i></i><i></i><i></i><i class="o"></i></span><span class="was">↑ from 2/4 on attempt 1</span></div>
+                    <div class="pl"><span class="pb">▶</span><span class="ln"></span><span>0:10 / 14:52</span></div>
+                    <h6>What went well</h6>
+                    <ul><li>You split the margin drop into revenue and cost straight away, and found the logistics gap fast.</li></ul>
+                    <h6>Areas of improvement</h6>
+                    <ul><li>You recommended a new warehouse before sizing the problem. Next time, put a number on how much of the three points logistics explains.</li></ul>
+                  </div>
+                </div>
+          </div></div></div></div>
+          <svg class="cursor" style="left:1356px;top:384px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">ILLUSTRATIVE SCORES AND FEEDBACK · "2/4 ON ATTEMPT 1" IS A FILM CALLOUT, NOT PRODUCT UI</div>
+        </div></div>
+      </div>
+
+      <!-- 13 -->
+      <div class="frame-wrap">
+        <h4>13 · Then ask what to work on <small>1:47–1:55</small></h4>
+        <p>Back in the private chat (new design; the strip briefly lights <b>Ask</b> again, then settles on <b>Practise</b>). Kavya asks the guide's "improve after an attempt" question. The answer names her two weakest areas, two casebook cases, and when to retake. On "the next one is better", the cursor rests on the <b>Practice an interview</b> chip.</p>
+        <p class="vo"><b>VO</b>Then ask the Twin, "What should I work on before I retake it?" It points you to the casebook cases that fix your weak spots. So the next one is better.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><div class="chap"><span class="done">Know</span><span class="done">Learn</span><span class="done">Ask</span><span class="on">Practise</span></div>
+          <div class="head">Then ask <em>what to work on</em></div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div><div class="bw-body"><div class="app cl nx"><div class="topr" data-topr></div><div class="crail" data-rail></div><div class="main"><div class="mh" data-mh="space"></div><div class="nbar"><span class="av sp dk nbav">PC</span>Private chat<span class="nbe"><span data-ic="globe"></span>Back to Everyone</span></div><div class="ncol">
+                <div class="nme"><div class="nb">What should I work on before I retake it?</div></div>
+                <div class="ntw"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026's Twin</b><span class="oy"><span data-ic="lock"></span>Only you</span></div><div class="ncard">Your two weakest areas were <b>sizing the impact</b> and <b>synthesis</b>.
+                  <div class="bl">• Practise <b>Warehouse throughput</b> and <b>Dairy distribution costs</b> from the consulting casebook<br>• For each, put a number on the problem before you recommend<br>• Retake the Corvane case interview after both, before the 14 January talk</div>
+                  <div class="nsrc">▤ 3 Sources</div></div>
+          </div><div class="nsug"><span data-ic="brief"></span>Practice an interview</div><div class="ncomp"><div class="ph">Ask Placement Cohort 2026's Twin privately</div><div class="row"><span>+</span><span class="rt"><span class="npv"><span data-ic="lock"></span><span class="mav">PC</span>Private ⌄</span><span class="ci" data-ic="mic"></span><span class="ci snd">↑</span></span></div></div></div></div></div></div>
+          <svg class="cursor" style="left:1040px;top:880px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">ILLUSTRATIVE · CONFIRM THE TWIN CAN READ YOUR SCORECARD IN PRIVATE CHAT</div>
+        </div></div>
+      </div>
+
+      <!-- 14 -->
+      <div class="frame-wrap">
+        <h4>14 · Interview day <small>1:55–2:02</small></h4>
+        <p><b>The payoff, as a bookend of frame 1.</b> The same three spots as the opening, the same layout, but warm and in full colour. Each old card flips on the Y axis (P4) into its resolved version as the narrator names it: the group-chat scramble becomes a sourced answer, the stale casebook becomes three practice attempts climbing 2/4 → 3/4 → 4/4, and the senior's "Seen" becomes a Twin that replied in seconds. The countdown chip from the opening resolves to <b>Interview today</b> (green). The serif captions answer the opening ones.</p>
+        <p class="vo"><b>VO</b>Interview day. Every question answered. Every round practised. You walk in ready.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <div class="cdown ok"><span class="dt"></span><b>Interview today</b> · 10:00 AM</div>
+          <div class="head">Interview day. <em>Walk in ready.</em></div>
+          <div class="rs" style="left:180px;top:350px">
+            <div class="rsh"><span class="av sm sp dk">PC</span><b>Placement Cohort 2026</b></div>
+            <div class="rq"><span class="at">@space</span> What have people been asked in Corvane's case round?</div>
+            <div class="ra">Round 1 opens with <b>market sizing</b>, then "why consulting". Expect pushback on your numbers.</div>
+            <div class="rf2"><span class="src">▤ 3 Sources</span><span class="tm">answered in 4s</span></div>
+          </div>
+          <div class="cap" style="left:180px;top:740px;width:440px">Every question answered.</div>
+          <div class="rs" style="left:720px;top:330px;width:480px">
+            <div class="rsh"><span class="pico" data-ic="brief"></span><b>Corvane Consulting · Case interview</b></div>
+            <div class="att3"><span>Attempt 1</span><span class="dd"><i></i><i></i><i class="o"></i><i class="o"></i></span><b>2/4</b></div>
+            <div class="att3"><span>Attempt 2</span><span class="dd"><i></i><i></i><i></i><i class="o"></i></span><b>3/4</b></div>
+            <div class="att3 top"><span>Attempt 3</span><span class="dd"><i></i><i></i><i></i><i></i></span><b>4/4</b></div>
+            <div class="tm" style="margin-top:12px">Built from this year's JD and your CV</div>
+          </div>
+          <div class="cap" style="left:720px;top:740px;width:480px">Every round practised.</div>
+          <div class="rs" style="left:1260px;top:380px">
+            <div class="rsh"><span data-ic="lock" style="display:flex;color:#3B0964"></span><b>Private chat with the Twin</b></div>
+            <div class="rq" style="align-self:flex-end;background:#EFEFF1">Anything I should revise this morning?</div>
+            <div class="ra">Lead with structure, size the problem before you recommend, and keep "why consulting" to one project.</div>
+            <div class="rf2"><span class="tm">replied in seconds · 7:42 AM</span></div>
+          </div>
+          <div class="cap" style="left:1260px;top:740px;width:440px">Always an answer.</div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="ph-tag">ILLUSTRATIVE · SCORES AND TIMINGS ARE PLACEHOLDERS</div>
+        </div></div>
+      </div>
+
+      <!-- 15 -->
+      <div class="frame-wrap">
+        <h4>15 · Your placements, in one Space <small>2:02–2:10</small></h4>
+        <p>The three resolved cards from frame 14 fly into the placement Space card (bookend with frame 2). The chapter strip's four words slide to centre and grow into the end line, one per beat (P1). Then "Your placements, in one Space.", the logo, and a QR code with a short link.</p>
+        <p class="vo"><b>VO</b>Know. Learn. Ask. Practise. Your placements, in one Space.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <div class="big p1" data-p1 style="position:absolute;left:0;right:0;top:300px;text-align:center">
+            <span class="w">Know.</span> <span class="w">Learn.</span> <span class="w">Ask.</span> <span class="w">Practise.</span><br><em><span class="w">Your</span> <span class="w">placements,</span> <span class="w">in</span> <span class="w">one</span> <span class="w">Space.</span></em>
+          </div>
+          <svg viewBox="0 0 615.82 120" style="position:absolute;left:640px;top:830px;width:250px;color:var(--ink)"><use href="#tc-logo"/></svg>
+          <div class="qr" style="left:1080px;top:790px"></div>
+          <div style="position:absolute;left:1250px;top:840px;font:500 22px var(--f-ui);color:#3f3a44">Join your placement Space<br><b style="color:var(--ink)">twincafe.com/…</b></div>
+          <div class="ph-tag">CONFIRM · END-CARD LINK / QR TARGET</div>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Flow · how scenes come and go</div>
+    <div class="cols3" style="margin-bottom:20px">
+      <div class="note"><h3>Scattered, then one place</h3><ul><li>Frame 1 is cool and desaturated (the old way). Colour returns on "every community", and the fragments fly into the placement card on "one place for all of it".</li><li>The placement card is the <b>shared element</b>: it becomes the window (2→3), and the window shrinks back into it (14→15).</li></ul></div>
+      <div class="note"><h3>The chapter strip</h3><ul><li>Top-left, mirroring the logo: <b>Know · Learn · Ask · Practise</b>. The active word fills pink as each chapter starts (200ms, ease-out); finished words stay darker.</li><li>At the end, the four words fly to centre and become the end line.</li></ul></div>
+      <div class="note"><h3>Every change has a cause</h3><ul><li>Clicks and typing drive the product beats: the Space, Public ⌄ → Private, the practise request, the form, Create interview, Start interview, hang up, the › attempt arrow, back to private (P16 cursor journey).</li><li>Know ends on "Just ask", and Practise starts with exactly that: one conversation from question to mock interview.</li></ul></div>
+    </div>
+    <table class="tbl">
+      <tr><th>Cut</th><th>Out</th><th>In</th><th>Why it reads</th></tr>
+      <tr><td>1a → 1b · 0:02.5</td><td>Phone slides left, eases back</td><td>The PDF slaps down; pages flick; countdown 6 → 5</td><td>Each phrase gets its own picture</td></tr>
+      <tr><td>1b → 1c · 0:04.5</td><td>PDF eases back</td><td>The DM slides in; typing dots vanish; "Seen · 2 days ago"; countdown 4</td><td>The silence after "Seen" is the hook</td></tr>
+      <tr><td>1c → 1d · 0:07.5</td><td>All three pulled to one point</td><td>Colour floods back; the placement Space card blooms</td><td>Scattered → one place</td></tr>
+      <tr><td>1d → 2 · 0:08.5</td><td>The card settles</td><td>The other three Space cards deal in; the logo fades in</td><td>Then the platform</td></tr>
+      <tr><td>2 → 3 · 0:15</td><td>Camera pushes into the card (1→1.6)</td><td>The window, nav open on the Space; pill "Kavya · you"</td><td>"We're inside your Space"</td></tr>
+      <tr><td>3 → 4 · 0:17</td><td>Nav collapses into the rail; pill swaps for the strip</td><td>Know lights; question types; answer streams</td><td>Chapter one</td></tr>
+      <tr><td>4 → 5 · 0:26</td><td>Thread scrolls up</td><td>Learn lights; new question, answer, then Meera's reply</td><td>People stay in the loop</td></tr>
+      <tr><td>5 → 6 → 7 · 0:37</td><td>Click Everyone ⌄, then Private</td><td>Ask lights; the menu; then the private chat: grey Private chat bar, "You're now in a private chat… Only you see this."</td><td>The switch, in the product's own words</td></tr>
+      <tr><td>7 → 8 · 0:52</td><td>The ranked answer scrolls up and softens</td><td>Practise lights; "Practice an interview" chip; Kavya types "Can I practice an interview?"</td><td>Know said "just ask"; she does</td></tr>
+      <tr><td>8 → 9a · 0:55</td><td>Send; typing dots</td><td>"Which job do you want to practice for?": the Space's interviews, See all 7, Upload a job description, Start without one</td><td>Ready-made or your own</td></tr>
+      <tr><td>9a → 9b · 1:00</td><td>Click Upload a job description</td><td>The JD file bubble fills its upload bar; "Got it… Only you and the Space admins can see it. How long…?"</td><td>Custom, in two clicks</td></tr>
+      <tr><td>9b → 10a · 1:04</td><td>Click 20 minutes</td><td>"Reading your resume" → "Setting the scoring criteria" → the ready card unfolds row by row</td><td>Built around her CV and that role</td></tr>
+      <tr><td>10a → 11a · 1:10</td><td>Click Start interview; <b>morph</b> right</td><td>The call; the case types in under the orb; Kavya's card while she speaks</td><td>A real case, out loud</td></tr>
+      <tr><td>11a → 11b · 1:20</td><td>Kavya's card dips away</td><td>The follow-up reacts to her answer; her card returns</td><td>The pushback is the proof</td></tr>
+      <tr><td>11b → 11c · 1:32</td><td>▶▶ chip snaps in</td><td>Timer races; blurred snippets of the rest stream up</td><td>A full interview, without sitting through it</td></tr>
+      <tr><td>11c → 11d · 1:36</td><td>Back to normal speed</td><td>The interviewer closes; "Interview complete"</td><td>A clear ending</td></tr>
+      <tr><td>11d → 12 · 1:40</td><td><b>Morph</b> back to centre</td><td>Attempt page: Attempt 1 → › → Attempt 2; dots fill; feedback scrolls in</td><td>Better every attempt</td></tr>
+      <tr><td>12 → 13 · 1:47</td><td>Back to the private chat</td><td>The scorecard question and a specific plan</td><td>Ask and Practise, one loop</td></tr>
+      <tr><td>13 → 14 · 1:55</td><td>The window shrinks away; the opening's three cards return, cool</td><td>Each flips on Y (P4) to its warm, resolved version; countdown → "Interview today"</td><td>The payoff mirrors the problem</td></tr>
+      <tr><td>14 → 15 · 2:02</td><td>The three cards fly into the Space card</td><td>The strip's words grow into the end line; logo; QR</td><td>Names the four things, then "one Space"</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Audio</div>
+    <div class="cols3">
+      <div class="note"><h3>Three voices</h3><ul><li><b>NARR</b>: to audition. Options: Alok (the Twin Agents narrator) for a matched series, Ranbir (AAFT), or a younger voice.</li><li><b>INT</b>: Briggs, the AAFT interviewer.</li><li><b>KAVYA</b>: a new Indian English female voice, audition 3–5.</li></ul></div>
+      <div class="note"><h3>One take each</h3><ul><li>The narrator reads all nine lines as one take, cut per beat. The interviewer reads both questions as one take.</li><li>Lock the copy first: re-voicing one line later breaks the flow.</li></ul></div>
+      <div class="note"><h3>Music and timing</h3><ul><li>No music by default (added in the edit). SFX: the fragments, the menu click, the banner, the call connecting, the score dots.</li><li>Timings are estimates at about 150 wpm. The real clips set the final timing in <code>content/timeline.json</code>.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Storyboard · timeline (story, screen and voiceover beats)</div>
+    <table class="tbl">
+      <tr><th>#</th><th>Time</th><th>Story beat</th><th>On screen</th><th>Headline</th><th>Voiceover</th></tr>
+      <tr><td>1a</td><td>0:00–0:02.5</td><td>Group chats</td><td>Phone with the batch group chat; the same plea three times; unread 47 → 312; countdown "6 days"</td><td>Placement prep is <em>all over the place</em></td><td class="vo">Placement prep is all over the place. Group chats begging for the same file.</td></tr>
+      <tr><td>1b</td><td>0:02.5–0:04.5</td><td>Old casebooks</td><td>casebook_2023_FINAL_v3 (1).pdf: crooked scan, "2021 BATCH" stamp, coffee ring; countdown "5 days"</td><td>(holds)</td><td class="vo">Old casebooks from batches ago.</td></tr>
+      <tr><td>1c</td><td>0:04.5–0:07.5</td><td>A senior who might reply</td><td>DM to Rohit; typing dots vanish; "Seen · 2 days ago"; 0.8s silence; countdown "4 days"</td><td>(holds)</td><td class="vo">And a senior who might reply… or might not. (beat)</td></tr>
+      <tr><td>1d</td><td>0:07.5–0:08.5</td><td>The pull</td><td>Everything pulled into one point; colour floods back; the placement Space card blooms</td><td>—</td><td class="vo">(silence)</td></tr>
+      <tr><td>2</td><td>0:08.5–0:15</td><td>One place</td><td>Four Space cards; fragments fly into the placement card <span class="flag">names</span></td><td>Every community, <em>its own Twin</em></td><td class="vo">TwinCafe Spaces give every community its own Twin. This is your batch's placement Space: one place for all of it.</td></tr>
+      <tr><td>3</td><td>0:15–0:17</td><td>Into your Space</td><td>Window with nav; Arnav's 30-second debrief in the feed; pill "Kavya · you"</td><td>Your batch's <em>placement Space</em></td><td class="vo">(line 2 finishes)</td></tr>
+      <tr><td>4</td><td>0:17–0:26</td><td><b>Know</b></td><td>"@space When is Corvane coming?"; dates; "Just ask" line <span class="flag">illustrative</span></td><td><em>Know</em> what's coming</td><td class="vo">Know what's coming. Just ask, "When is Corvane coming?" The Space checks the placement calendar: the talk is on the fourteenth, and interviews are on the seventeenth.</td></tr>
+      <tr><td>5</td><td>0:26–0:37</td><td><b>Learn</b></td><td>"What have people from our batch been asked in Corvane's case round?"; 3 Sources; Meera chimes in <span class="flag">chime-in look</span></td><td><em>Learn</em> from what others faced</td><td class="vo">Learn from what others faced. Ask, "What have people from our batch been asked in Corvane's case round?" It pulls from your batch's debriefs: market sizing first, then why consulting. Every answer shows its sources, and your placement team can chime in.</td></tr>
+      <tr><td>6</td><td>0:37–0:43</td><td><b>Ask</b></td><td>Public ⌄ → menu → Private</td><td><em>Ask</em> anything</td><td class="vo">Some questions are just about you. For those, switch to private.</td></tr>
+      <tr><td>7</td><td>0:43–0:52</td><td>Private</td><td>New private chat: Private chat bar; "Only you see this"; CV attached; ranked answer with "Only you" <span class="flag">new design</span></td><td>Even <em>privately</em></td><td class="vo">Only you and the Twin can read it. Share your CV, and ask which interviews to try first. It ranks three for you, starting with Corvane's case round.</td></tr>
+      <tr><td>8</td><td>0:52–0:55</td><td><b>Practise</b>: just ask</td><td>"Practice an interview" chip; "Can I practice an interview?"</td><td>Then <em>just ask</em></td><td class="vo">Then practise. Your Space has Twin Agents built in, so just ask, "Can I practice an interview?"</td></tr>
+      <tr><td>9a</td><td>0:55–1:00</td><td>Pick a role</td><td>"Which job do you want to practice for?": two Space interviews, See all 7, Upload a job description, Start without one</td><td>Pick a role, <em>or bring your own</em></td><td class="vo">It gives you choices. Pick a role from your Space, or upload the job description,</td></tr>
+      <tr><td>9b</td><td>1:00–1:04</td><td>How long</td><td>JD uploaded; "Only you and the Space admins can see it. How long do you want to practice?" 20 / 10 / 45</td><td>Choose <em>how long</em></td><td class="vo">…choose how long,</td></tr>
+      <tr><td>10a</td><td>1:04–1:10</td><td>Ready</td><td>Reading your resume → Setting the scoring criteria → "Your interview is ready." (Job, Interview type, Length, Resume, Scored on)</td><td>Built around <em>your CV</em></td><td class="vo">…and your interview is built around your CV and that role. Change anything you like, then start.</td></tr>
+      <tr><td>11a</td><td>1:10–1:20</td><td>The case</td><td>AAFT call; the case question under the orb; Kavya's speaking card <span class="flag">illustrative</span></td><td>A real case, <em>out loud</em></td><td class="vo">INT: Our client is a retail chain. Margins fell from 8% to 5% in two years. Where would you start? · KAVYA: I'd split it into revenue and cost per store, and see which one moved.</td></tr>
+      <tr><td>11b</td><td>1:20–1:32</td><td>It pushes back</td><td>The follow-up reacts to her answer; she answers again</td><td>It listens, and it <em>pushes back</em></td><td class="vo">INT: Revenue is flat. Costs are up three points. What do you look at first? · KAVYA: Logistics. They opened forty stores but kept the same two warehouses. · VO: It listens to your answer, and pushes back, like a real interviewer would.</td></tr>
+      <tr><td>11c</td><td>1:32–1:36</td><td>Fast-forward</td><td>▶▶ "15 minutes later"; timer races; blurred snippets</td><td>—</td><td class="vo">Twenty minutes later. (tape-whir SFX)</td></tr>
+      <tr><td>11d</td><td>1:36–1:40</td><td>The end</td><td>Interviewer closes; "Interview complete · Getting your results ready" <span class="flag">confirm</span></td><td>Twenty minutes, <em>start to finish</em></td><td class="vo">INT: That's all from my side. Thank you, Kavya.</td></tr>
+      <tr><td>12</td><td>1:40–1:47</td><td>Better every attempt</td><td>Attempt page: Attempt 1 → 2; 3/4; What went well; Areas of improvement <span class="flag">illustrative</span></td><td>Better <em>every attempt</em></td><td class="vo">Every attempt shows what went well, and what to improve. Your second try? Three out of four, up from two.</td></tr>
+      <tr><td>13</td><td>1:47–1:55</td><td>Close the loop</td><td>Private chat (new design): "Based on my scorecard…"; two weak areas, two casebook cases, when to retake <span class="flag">confirm</span></td><td>Then ask <em>what to work on</em></td><td class="vo">Then ask the Twin, "What should I work on before I retake it?" It points you to the casebook cases that fix your weak spots. So the next one is better.</td></tr>
+      <tr><td>14</td><td>1:55–2:02</td><td><b>Payoff</b></td><td>Opening cards flip to resolved: sourced answer, attempts 2/4 → 4/4, Twin replies in seconds; "Interview today" <span class="flag">illustrative</span></td><td>Interview day. <em>Walk in ready.</em></td><td class="vo">Interview day. Every question answered. Every round practised. You walk in ready.</td></tr>
+      <tr><td>15</td><td>2:02–2:10</td><td>Close</td><td>Four words → end line; logo; QR <span class="flag">link</span></td><td><em>Your placements, in one Space.</em></td><td class="vo">Know. Learn. Ask. Practise. Your placements, in one Space.</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Open before we lock</div>
+    <div class="cols3">
+      <div class="note"><h3>Screens still needed</h3><ul><li><b>Will the spaces-next design ship before recording?</b> Frames 7–10a and 13 follow the 3 Dec prototype recording (Private chat bar, "Only you", the practice flow). The public frames 3–6 use the same design, with the public view built from its components (the recording only shows private chat).</li><li>How your own message looks in the public feed, and a chime-in reply (frames 4–5).</li><li>What the call shows when it ends (frame 11d), and whether the call screen is changing too (the recording shows a new "Connecting to your interviewer" orb).</li></ul></div>
+      <div class="note"><h3>Real content to swap in</h3><ul><li>A real "When is … coming?" answer from a test Space, not a real college's (frame 4).</li><li>Real answers to the guide's questions, asked once in a test Space (frames 5, 7, 13).</li><li>One real case-interview run for the turns in frames 11a–11d.</li><li>One real attempt page for the score and feedback (frame 12).</li></ul></div>
+      <div class="note"><h3>Decisions</h3><ul><li>Narrator voice (audition).</li><li>Names for the three other Spaces (frame 2).</li><li>End line: "Your placements, in one Space." ("Walk in ready" now lives in the payoff, frame 14.)</li><li>End-card link or QR target.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<div class="lightbox" id="lb"><div class="lb-frame" id="lbf"></div></div>
+
+<script>
+/* shared app chrome, filled before anything is cloned */
+const sv=(p,w=13)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={
+  home:sv('<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  users:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  grid:sv('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+  me:sv('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66"/>'),
+  cap:sv('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'),
+  compass:sv('<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>'),
+  cal:sv('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  shield:sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+  search:sv('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',11),
+  panel:sv('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>'),
+  bell:sv('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',14),
+  up:sv('<path d="M18 15l-6-6-6 6"/>',11), down:sv('<path d="M6 9l6 6 6-6"/>',11)};
+const mi=(t,c)=>`<span class="mi" style="background:${c}">${t}</span>`;
+document.querySelectorAll('[data-sb]').forEach(el=>{el.innerHTML=
+ `<div class="lg"><svg viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><span style="color:var(--ui-ink-3);display:flex">${IC.panel}</span></div>
+  <div class="srch"><span style="display:flex;align-items:center;gap:6px">${IC.search} Search</span><span>⌘K</span></div>
+  <div class="it">${IC.home} Home</div>
+  <div class="it">${IC.users} Connections<span class="chev">${IC.down}</span></div>
+  <div class="it">${IC.grid} Spaces<span class="chev">${IC.up}</span></div>
+  <div class="it sub on">${mi('PC','#1E1B24')} Placement Cohort 2026</div>
+  <div class="it sub">${mi('CC','#6366F1')} Case Club<span class="udot"></span></div>
+  <div class="it sub">${mi('FC','#0F766E')} Finance Club<span class="udot"></span></div>
+  <div class="it sub mut">See all</div>
+  <div class="it" style="margin-top:8px">${IC.me} My Twin<span class="live">● Live</span></div>
+  <div class="it">${IC.cap} Train your twin</div>
+  <div class="it">${IC.compass} Explore</div>
+  <div class="it">${IC.cal} Meetings</div>
+  <div class="it">${IC.shield} Rehearsal Labs<span class="nw">New</span></div>`});
+Object.assign(IC,{
+  mic:sv('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',12),
+  send:sv('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',11),
+  inf:sv('<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/>',13),
+  sh:sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',10),
+  chat:sv('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',11),
+  usersS:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',11)});
+document.querySelectorAll('[data-topr]').forEach(el=>{el.innerHTML=`<span class="bell">${IC.bell}<b>3</b></span><span class="av sm">K</span>`});
+document.querySelectorAll('[data-rail]').forEach(el=>{el.innerHTML=
+  `<span>${IC.panel}</span><span class="gap"></span><span>${IC.search}</span><span class="gap"></span><span>${IC.home}</span><span>${IC.users}</span><span class="on">${IC.grid}</span><span>${IC.me}</span><span>${IC.cap}</span><span>${IC.compass}</span><span>${IC.cal}</span><span>${IC.shield}</span>`});
+Object.assign(IC,{bot:sv('<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>',13),
+  globe:sv('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',11),
+  upload:sv('<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',11), arrow:sv('<path d="M5 12h14M13 6l6 6-6 6"/>',11),
+  clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',11), doc:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',11),
+  back:sv('<path d="M19 12H5M11 6l-6 6 6 6"/>',14)});
+const MH={
+  space:`<span class="bk2">${IC.back}</span><div class="av sp dk">PC</div><div><b>Placement Cohort 2026 <i class="cv">›</i></b><span>214 members · You're a member</span></div>`};
+document.querySelectorAll('[data-mh]').forEach(el=>{el.innerHTML=
+ `${MH[el.dataset.mh]}<span class="sum"><span class="agb">${IC.bot} Agents</span><span class="kb">${IC.search}</span><span class="kb">⋯</span></span>`});
+IC.brief=sv('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',13);
+IC.lock=sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',11);
+document.querySelectorAll('.comp').forEach(el=>{el.classList.add('rc');const pv=el.hasAttribute('data-priv');el.innerHTML=
+ `<div class="ph">${pv?'Ask the Twin privately':'Message everyone in Placement Cohort 2026, or @space'}</div>
+  <div class="cr"><span>+</span><span class="pub">${pv?IC.lock+' Private':IC.usersS+' Public'} ${IC.down}</span><span class="rt">${IC.mic}<span class="snd">${IC.send}</span></span></div>`;
+  el.insertAdjacentHTML('afterend',`<div class="discl">Placement Cohort 2026's Twin is AI and may make mistakes. Please verify important information. <u>Terms</u> &amp; <u>Privacy</u></div>`)});
+document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=IC[el.dataset.ic]||''});
+Object.assign(IC,{});
+let povK=false;   // the pill appears once: the first screen inside the product
+document.querySelectorAll('.stage').forEach(st=>{ if(povK||!st.querySelector('.bw')) return; povK=true;
+  st.insertAdjacentHTML('beforeend','<div class="pov"><span class="av">K</span><b>Kavya</b><span class="rl">· you</span></div>'); });
+/* v2.9: AI portraits and Space images replace initials (content/people.md) */
+const IMG={PC:'assets/space/placements_256.jpg',K:'assets/people/avatar/kavya.jpg',M:'assets/people/avatar/meera.jpg',A:'assets/people/avatar/arnav.jpg',R:'assets/people/avatar/rohit.jpg',
+  LS:'assets/space/law_256.jpg',HC:'assets/space/health_256.jpg',GS:'assets/space/faith_256.jpg'};
+document.querySelectorAll('.av,.mi,.mav,.da,.spc .ic,.nbav').forEach(el=>{const t=el.textContent.trim(); if(!IMG[t]) return;
+  el.style.backgroundImage=`url(${IMG[t]})`; el.classList.add('imgav')});
+function fit(){document.querySelectorAll('.frame').forEach(f=>{f.querySelector('.stage').style.transform='scale('+(f.clientWidth/1920)+')'})}
+addEventListener('resize',fit); fit(); document.fonts&&document.fonts.ready.then(fit);
+const lb=document.getElementById('lb'),lbf=document.getElementById('lbf');
+document.querySelectorAll('.frame').forEach(f=>f.addEventListener('click',()=>{
+  const k=Math.min(innerWidth*.96/1920,innerHeight*.96/1080);lbf.innerHTML='';const c=f.querySelector('.stage').cloneNode(true);
+  c.style.transform='scale('+k+')';lbf.style.width=1920*k+'px';lbf.style.height=1080*k+'px';lbf.appendChild(c);lb.classList.add('open');play(lbf)}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+function play(root){
+  root.querySelectorAll('[data-p1]').forEach(g=>{
+    const ws=[...g.querySelectorAll('.w')];ws.forEach(w=>w.classList.remove('on'));
+    ws.forEach((w,i)=>setTimeout(()=>w.classList.add('on'),300+i*180));
+  });
+}
+document.getElementById('replay').addEventListener('click',()=>play(document));
+const solo=location.hash.match(/^#frame-(\d+)$/);
+if(solo){
+  const st=document.querySelectorAll('.stage')[+solo[1]-1];
+  document.querySelector('.board').remove();document.body.style.cssText='margin:0;overflow:hidden';
+  st.style.transform='none';document.body.appendChild(st);
+  if(/still/.test(location.search))st.querySelectorAll('.w').forEach(e=>e.classList.add('on'));else play(document);
+}else play(document);
+</script>
+</body>
+</html>

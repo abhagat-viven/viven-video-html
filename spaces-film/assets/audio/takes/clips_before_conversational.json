@@ -1,0 +1,1332 @@
+{
+ "int_11a": {
+  "speaker": "INT",
+  "text": "Our client is a retail chain. Margins fell from eight percent to five in two years. Where would you start?",
+  "file": "assets/audio/int_11a.mp3",
+  "duration": 7.74,
+  "take": "int",
+  "words": [
+   [
+    "Our",
+    0,
+    0.174
+   ],
+   [
+    "client",
+    0.232,
+    0.615
+   ],
+   [
+    "is",
+    0.673,
+    0.766
+   ],
+   [
+    "a",
+    0.813,
+    0.836
+   ],
+   [
+    "retail",
+    0.894,
+    1.254
+   ],
+   [
+    "chain.",
+    1.312,
+    1.788
+   ],
+   [
+    "Margins",
+    2.229,
+    2.682
+   ],
+   [
+    "fell",
+    2.752,
+    3.042
+   ],
+   [
+    "from",
+    3.158,
+    3.332
+   ],
+   [
+    "eight",
+    3.448,
+    3.646
+   ],
+   [
+    "percent",
+    3.692,
+    4.156
+   ],
+   [
+    "to",
+    4.307,
+    4.412
+   ],
+   [
+    "five",
+    4.505,
+    4.934
+   ],
+   [
+    "in",
+    4.992,
+    5.085
+   ],
+   [
+    "two",
+    5.143,
+    5.422
+   ],
+   [
+    "years.",
+    5.515,
+    6.165
+   ],
+   [
+    "Where",
+    6.769,
+    6.943
+   ],
+   [
+    "would",
+    6.966,
+    7.094
+   ],
+   [
+    "you",
+    7.129,
+    7.198
+   ],
+   [
+    "start?",
+    7.245,
+    7.732
+   ]
+  ]
+ },
+ "int_11b": {
+  "speaker": "INT",
+  "text": "Revenue is flat. Costs are up three points. What do you look at first?",
+  "file": "assets/audio/int_11b.mp3",
+  "duration": 5.42,
+  "take": "int",
+  "words": [
+   [
+    "Revenue",
+    0.093,
+    0.464
+   ],
+   [
+    "is",
+    0.499,
+    0.569
+   ],
+   [
+    "flat.",
+    0.627,
+    1.149
+   ],
+   [
+    "Costs",
+    1.66,
+    2.194
+   ],
+   [
+    "are",
+    2.24,
+    2.368
+   ],
+   [
+    "up",
+    2.403,
+    2.496
+   ],
+   [
+    "three",
+    2.554,
+    2.763
+   ],
+   [
+    "points.",
+    2.821,
+    3.483
+   ],
+   [
+    "What",
+    4.086,
+    4.237
+   ],
+   [
+    "do",
+    4.261,
+    4.307
+   ],
+   [
+    "you",
+    4.354,
+    4.423
+   ],
+   [
+    "look",
+    4.47,
+    4.621
+   ],
+   [
+    "at",
+    4.667,
+    4.737
+   ],
+   [
+    "first?",
+    4.806,
+    5.375
+   ]
+  ]
+ },
+ "int_11d": {
+  "speaker": "INT",
+  "text": "That's all from my side. Thank you, Kavya.",
+  "file": "assets/audio/int_11d.mp3",
+  "duration": 3.38,
+  "take": "int",
+  "words": [
+   [
+    "That's",
+    0.037,
+    0.269
+   ],
+   [
+    "all",
+    0.339,
+    0.56
+   ],
+   [
+    "from",
+    0.629,
+    0.78
+   ],
+   [
+    "my",
+    0.838,
+    0.989
+   ],
+   [
+    "side.",
+    1.082,
+    1.57
+   ],
+   [
+    "Thank",
+    2.173,
+    2.429
+   ],
+   [
+    "you,",
+    2.487,
+    2.615
+   ],
+   [
+    "Kavya.",
+    2.638,
+    3.381
+   ]
+  ]
+ },
+ "kav_11a": {
+  "speaker": "KAVYA",
+  "text": "I'd split it into revenue and cost per store, and see which one moved.",
+  "file": "assets/audio/kav_11a.mp3",
+  "duration": 4.75,
+  "take": "kavya",
+  "words": [
+   [
+    "I'd",
+    0,
+    0.16
+   ],
+   [
+    "split",
+    0.213,
+    0.48
+   ],
+   [
+    "it",
+    0.507,
+    0.56
+   ],
+   [
+    "into",
+    0.624,
+    0.88
+   ],
+   [
+    "revenue",
+    0.96,
+    1.52
+   ],
+   [
+    "and",
+    1.58,
+    1.76
+   ],
+   [
+    "cost",
+    1.84,
+    2.16
+   ],
+   [
+    "per",
+    2.22,
+    2.4
+   ],
+   [
+    "store,",
+    2.453,
+    2.8
+   ],
+   [
+    "and",
+    2.92,
+    3.28
+   ],
+   [
+    "see",
+    3.36,
+    3.6
+   ],
+   [
+    "which",
+    3.653,
+    3.92
+   ],
+   [
+    "one",
+    3.96,
+    4.08
+   ],
+   [
+    "moved.",
+    4.147,
+    4.56
+   ]
+  ]
+ },
+ "kav_11b": {
+  "speaker": "KAVYA",
+  "text": "Logistics. They opened forty stores but kept the same two warehouses.",
+  "file": "assets/audio/kav_11b.mp3",
+  "duration": 5.11,
+  "take": "kavya",
+  "words": [
+   [
+    "Logistics.",
+    0,
+    1.09
+   ],
+   [
+    "They",
+    1.17,
+    1.49
+   ],
+   [
+    "opened",
+    1.536,
+    1.81
+   ],
+   [
+    "forty",
+    1.877,
+    2.21
+   ],
+   [
+    "stores",
+    2.29,
+    2.77
+   ],
+   [
+    "but",
+    2.83,
+    3.01
+   ],
+   [
+    "kept",
+    3.074,
+    3.33
+   ],
+   [
+    "the",
+    3.35,
+    3.41
+   ],
+   [
+    "same",
+    3.506,
+    3.89
+   ],
+   [
+    "two",
+    3.93,
+    4.05
+   ],
+   [
+    "warehouses.",
+    4.123,
+    4.89
+   ]
+  ]
+ },
+ "narr_01": {
+  "speaker": "NARR",
+  "text": "Placement prep is all over the place. Group chats, old casebooks, a senior who might reply.",
+  "file": "assets/audio/narr_01.mp3",
+  "duration": 5.56,
+  "take": "narr",
+  "words": [
+   [
+    "Placement",
+    0,
+    0.4
+   ],
+   [
+    "prep",
+    0.464,
+    0.72
+   ],
+   [
+    "is",
+    0.773,
+    0.88
+   ],
+   [
+    "all",
+    0.94,
+    1.12
+   ],
+   [
+    "over",
+    1.152,
+    1.28
+   ],
+   [
+    "the",
+    1.32,
+    1.44
+   ],
+   [
+    "place.",
+    1.48,
+    2.16
+   ],
+   [
+    "Group",
+    2.213,
+    2.48
+   ],
+   [
+    "chats,",
+    2.56,
+    3.12
+   ],
+   [
+    "old",
+    3.18,
+    3.36
+   ],
+   [
+    "casebooks,",
+    3.424,
+    4.16
+   ],
+   [
+    "a",
+    4.2,
+    4.24
+   ],
+   [
+    "senior",
+    4.286,
+    4.56
+   ],
+   [
+    "who",
+    4.6,
+    4.72
+   ],
+   [
+    "might",
+    4.747,
+    4.88
+   ],
+   [
+    "reply.",
+    4.947,
+    5.36
+   ]
+  ]
+ },
+ "narr_02": {
+  "speaker": "NARR",
+  "text": "Twin Cafe Spaces give every community its own Twin. This is your batch's placement Space: one place for all of it.",
+  "file": "assets/audio/narr_02.mp3",
+  "duration": 7.59,
+  "take": "narr",
+  "words": [
+   [
+    "Twin",
+    0,
+    0.22
+   ],
+   [
+    "Cafe",
+    0.284,
+    0.54
+   ],
+   [
+    "Spaces",
+    0.62,
+    1.1
+   ],
+   [
+    "give",
+    1.132,
+    1.26
+   ],
+   [
+    "every",
+    1.327,
+    1.66
+   ],
+   [
+    "community",
+    1.708,
+    2.14
+   ],
+   [
+    "its",
+    2.2,
+    2.38
+   ],
+   [
+    "own",
+    2.44,
+    2.62
+   ],
+   [
+    "Twin.",
+    2.684,
+    3.02
+   ],
+   [
+    "This",
+    3.164,
+    3.74
+   ],
+   [
+    "is",
+    3.82,
+    3.98
+   ],
+   [
+    "your",
+    4.028,
+    4.22
+   ],
+   [
+    "batch's",
+    4.26,
+    4.62
+   ],
+   [
+    "placement",
+    4.652,
+    4.94
+   ],
+   [
+    "Space:",
+    5.007,
+    5.42
+   ],
+   [
+    "one",
+    5.62,
+    6.22
+   ],
+   [
+    "place",
+    6.273,
+    6.54
+   ],
+   [
+    "for",
+    6.62,
+    6.86
+   ],
+   [
+    "all",
+    6.9,
+    7.02
+   ],
+   [
+    "of",
+    7.047,
+    7.1
+   ],
+   [
+    "it.",
+    7.18,
+    7.38
+   ]
+  ]
+ },
+ "narr_03": {
+  "speaker": "NARR",
+  "text": "Know what's coming: which companies, which roles, and when.",
+  "file": "assets/audio/narr_03.mp3",
+  "duration": 3.74,
+  "take": "narr",
+  "words": [
+   [
+    "Know",
+    0,
+    0.17
+   ],
+   [
+    "what's",
+    0.218,
+    0.61
+   ],
+   [
+    "coming:",
+    0.639,
+    1.13
+   ],
+   [
+    "which",
+    1.183,
+    1.45
+   ],
+   [
+    "companies,",
+    1.506,
+    2.25
+   ],
+   [
+    "which",
+    2.277,
+    2.41
+   ],
+   [
+    "roles,",
+    2.477,
+    2.97
+   ],
+   [
+    "and",
+    3.01,
+    3.13
+   ],
+   [
+    "when.",
+    3.194,
+    3.53
+   ]
+  ]
+ },
+ "narr_04": {
+  "speaker": "NARR",
+  "text": "Learn from what others faced. Every answer shows its sources, and your placement team can chime in.",
+  "file": "assets/audio/narr_04.mp3",
+  "duration": 6.11,
+  "take": "narr",
+  "words": [
+   [
+    "Learn",
+    0,
+    0.29
+   ],
+   [
+    "from",
+    0.322,
+    0.45
+   ],
+   [
+    "what",
+    0.498,
+    0.69
+   ],
+   [
+    "others",
+    0.736,
+    1.01
+   ],
+   [
+    "faced.",
+    1.09,
+    1.89
+   ],
+   [
+    "Every",
+    1.957,
+    2.29
+   ],
+   [
+    "answer",
+    2.359,
+    2.77
+   ],
+   [
+    "shows",
+    2.823,
+    3.09
+   ],
+   [
+    "its",
+    3.15,
+    3.33
+   ],
+   [
+    "sources,",
+    3.39,
+    4.05
+   ],
+   [
+    "and",
+    4.09,
+    4.21
+   ],
+   [
+    "your",
+    4.258,
+    4.45
+   ],
+   [
+    "placement",
+    4.498,
+    4.93
+   ],
+   [
+    "team",
+    4.978,
+    5.17
+   ],
+   [
+    "can",
+    5.23,
+    5.41
+   ],
+   [
+    "chime",
+    5.437,
+    5.65
+   ],
+   [
+    "in.",
+    5.703,
+    5.89
+   ]
+  ]
+ },
+ "narr_05a": {
+  "speaker": "NARR",
+  "text": "Ask anything. For questions about you, like your C-V, switch to private.",
+  "file": "assets/audio/narr_05a.mp3",
+  "duration": 4.99,
+  "take": "narr",
+  "words": [
+   [
+    "Ask",
+    0,
+    0.25
+   ],
+   [
+    "anything.",
+    0.312,
+    0.89
+   ],
+   [
+    "For",
+    1.05,
+    1.53
+   ],
+   [
+    "questions",
+    1.57,
+    1.93
+   ],
+   [
+    "about",
+    1.983,
+    2.25
+   ],
+   [
+    "you,",
+    2.31,
+    2.81
+   ],
+   [
+    "like",
+    2.842,
+    2.97
+   ],
+   [
+    "your",
+    3.002,
+    3.13
+   ],
+   [
+    "C-V,",
+    3.25,
+    3.85
+   ],
+   [
+    "switch",
+    3.896,
+    4.17
+   ],
+   [
+    "to",
+    4.197,
+    4.25
+   ],
+   [
+    "private.",
+    4.31,
+    4.77
+   ]
+  ]
+ },
+ "narr_05b": {
+  "speaker": "NARR",
+  "text": "Only you and the Twin can read it.",
+  "file": "assets/audio/narr_05b.mp3",
+  "duration": 1.91,
+  "take": "narr",
+  "words": [
+   [
+    "Only",
+    0,
+    0.33
+   ],
+   [
+    "you",
+    0.39,
+    0.57
+   ],
+   [
+    "and",
+    0.63,
+    0.81
+   ],
+   [
+    "the",
+    0.83,
+    0.89
+   ],
+   [
+    "Twin",
+    0.938,
+    1.13
+   ],
+   [
+    "can",
+    1.17,
+    1.29
+   ],
+   [
+    "read",
+    1.322,
+    1.45
+   ],
+   [
+    "it.",
+    1.53,
+    1.73
+   ]
+  ]
+ },
+ "narr_06a": {
+  "speaker": "NARR",
+  "text": "Then practise. Just ask.",
+  "file": "assets/audio/narr_06a.mp3",
+  "duration": 1.87,
+  "take": "narr",
+  "words": [
+   [
+    "Then",
+    0,
+    0.17
+   ],
+   [
+    "practise.",
+    0.223,
+    0.73
+   ],
+   [
+    "Just",
+    0.842,
+    1.29
+   ],
+   [
+    "ask.",
+    1.39,
+    1.73
+   ]
+  ]
+ },
+ "narr_06b": {
+  "speaker": "NARR",
+  "text": "Pick a role from your Space, or upload any job description,",
+  "file": "assets/audio/narr_06b.mp3",
+  "duration": 3.32,
+  "take": "narr",
+  "words": [
+   [
+    "Pick",
+    0,
+    0.12
+   ],
+   [
+    "a",
+    0.16,
+    0.2
+   ],
+   [
+    "role",
+    0.248,
+    0.44
+   ],
+   [
+    "from",
+    0.472,
+    0.6
+   ],
+   [
+    "your",
+    0.616,
+    0.68
+   ],
+   [
+    "Space,",
+    0.76,
+    1.32
+   ],
+   [
+    "or",
+    1.347,
+    1.4
+   ],
+   [
+    "upload",
+    1.457,
+    1.8
+   ],
+   [
+    "any",
+    1.86,
+    2.04
+   ],
+   [
+    "job",
+    2.12,
+    2.36
+   ],
+   [
+    "description,",
+    2.407,
+    3.32
+   ]
+  ]
+ },
+ "narr_06c": {
+  "speaker": "NARR",
+  "text": "choose how long,",
+  "file": "assets/audio/narr_06c.mp3",
+  "duration": 0.95,
+  "take": "narr",
+  "words": [
+   [
+    "choose",
+    0.034,
+    0.24
+   ],
+   [
+    "how",
+    0.28,
+    0.4
+   ],
+   [
+    "long,",
+    0.464,
+    1.04
+   ]
+  ]
+ },
+ "narr_06d": {
+  "speaker": "NARR",
+  "text": "and your interview is built around your C-V and that role.",
+  "file": "assets/audio/narr_06d.mp3",
+  "duration": 3.95,
+  "take": "narr",
+  "words": [
+   [
+    "and",
+    0.19,
+    0.31
+   ],
+   [
+    "your",
+    0.374,
+    0.63
+   ],
+   [
+    "interview",
+    0.686,
+    1.19
+   ],
+   [
+    "is",
+    1.243,
+    1.35
+   ],
+   [
+    "built",
+    1.403,
+    1.67
+   ],
+   [
+    "around",
+    1.704,
+    1.91
+   ],
+   [
+    "your",
+    1.974,
+    2.23
+   ],
+   [
+    "C-V",
+    2.35,
+    2.71
+   ],
+   [
+    "and",
+    2.81,
+    3.11
+   ],
+   [
+    "that",
+    3.158,
+    3.35
+   ],
+   [
+    "role.",
+    3.414,
+    3.75
+   ]
+  ]
+ },
+ "narr_07": {
+  "speaker": "NARR",
+  "text": "It listens, and it pushes back.",
+  "file": "assets/audio/narr_07.mp3",
+  "duration": 2.04,
+  "take": "narr",
+  "words": [
+   [
+    "It",
+    0,
+    0.18
+   ],
+   [
+    "listens,",
+    0.24,
+    0.82
+   ],
+   [
+    "and",
+    0.86,
+    0.98
+   ],
+   [
+    "it",
+    1.007,
+    1.06
+   ],
+   [
+    "pushes",
+    1.117,
+    1.46
+   ],
+   [
+    "back.",
+    1.524,
+    1.82
+   ]
+  ]
+ },
+ "narr_08a": {
+  "speaker": "NARR",
+  "text": "Every attempt shows what went well, and what to improve.",
+  "file": "assets/audio/narr_08a.mp3",
+  "duration": 3.28,
+  "take": "narr",
+  "words": [
+   [
+    "Every",
+    0,
+    0.3
+   ],
+   [
+    "attempt",
+    0.35,
+    0.7
+   ],
+   [
+    "shows",
+    0.753,
+    1.02
+   ],
+   [
+    "what",
+    1.084,
+    1.34
+   ],
+   [
+    "went",
+    1.388,
+    1.58
+   ],
+   [
+    "well,",
+    1.644,
+    2.14
+   ],
+   [
+    "and",
+    2.16,
+    2.22
+   ],
+   [
+    "what",
+    2.268,
+    2.46
+   ],
+   [
+    "to",
+    2.513,
+    2.62
+   ],
+   [
+    "improve.",
+    2.67,
+    3.1
+   ]
+  ]
+ },
+ "narr_08b": {
+  "speaker": "NARR",
+  "text": "Then ask the Twin what to work on, and the next one is better.",
+  "file": "assets/audio/narr_08b.mp3",
+  "duration": 4.06,
+  "take": "narr",
+  "words": [
+   [
+    "Then",
+    0,
+    0.18
+   ],
+   [
+    "ask",
+    0.28,
+    0.58
+   ],
+   [
+    "the",
+    0.6,
+    0.66
+   ],
+   [
+    "Twin",
+    0.74,
+    1.06
+   ],
+   [
+    "what",
+    1.108,
+    1.3
+   ],
+   [
+    "to",
+    1.353,
+    1.46
+   ],
+   [
+    "work",
+    1.524,
+    1.78
+   ],
+   [
+    "on,",
+    1.833,
+    2.34
+   ],
+   [
+    "and",
+    2.36,
+    2.42
+   ],
+   [
+    "the",
+    2.44,
+    2.5
+   ],
+   [
+    "next",
+    2.564,
+    2.82
+   ],
+   [
+    "one",
+    2.88,
+    3.06
+   ],
+   [
+    "is",
+    3.167,
+    3.38
+   ],
+   [
+    "better.",
+    3.437,
+    3.86
+   ]
+  ]
+ },
+ "narr_09": {
+  "speaker": "NARR",
+  "text": "Interview day. Every question answered. Every round practised. You walk in ready.",
+  "file": "assets/audio/narr_09.mp3",
+  "duration": 6.3,
+  "take": "narr",
+  "words": [
+   [
+    "Interview",
+    0,
+    0.41
+   ],
+   [
+    "day.",
+    0.47,
+    1.13
+   ],
+   [
+    "Every",
+    1.21,
+    1.61
+   ],
+   [
+    "question",
+    1.654,
+    2.01
+   ],
+   [
+    "answered.",
+    2.063,
+    2.97
+   ],
+   [
+    "Every",
+    3.023,
+    3.29
+   ],
+   [
+    "round",
+    3.343,
+    3.61
+   ],
+   [
+    "practised.",
+    3.663,
+    4.65
+   ],
+   [
+    "You",
+    4.71,
+    4.89
+   ],
+   [
+    "walk",
+    4.954,
+    5.21
+   ],
+   [
+    "in",
+    5.263,
+    5.37
+   ],
+   [
+    "ready.",
+    5.477,
+    6.011
+   ]
+  ]
+ },
+ "narr_10": {
+  "speaker": "NARR",
+  "text": "Know. Learn. Ask. Practise. Your placements, in one Space.",
+  "file": "assets/audio/narr_10.mp3",
+  "duration": 6.3,
+  "take": "narr",
+  "words": [
+   [
+    "Know.",
+    0,
+    0.84
+   ],
+   [
+    "Learn.",
+    0.92,
+    1.8
+   ],
+   [
+    "Ask.",
+    1.92,
+    2.44
+   ],
+   [
+    "Practise.",
+    2.533,
+    3.76
+   ],
+   [
+    "Your",
+    3.848,
+    4.2
+   ],
+   [
+    "placements,",
+    4.258,
+    5.04
+   ],
+   [
+    "in",
+    5.107,
+    5.24
+   ],
+   [
+    "one",
+    5.3,
+    5.48
+   ],
+   [
+    "Space.",
+    5.573,
+    6.041
+   ]
+  ]
+ }
+}

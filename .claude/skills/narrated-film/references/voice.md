@@ -13,6 +13,8 @@ right (starts with `sk_`, length). A key *ID* is not the secret, and this mix-up
 | `cut <name>` | Splits the take into `narr_*.mp3` at line boundaries and writes `clips.json`. |
 | `generate [ids]` | Line by line (fallback; delivery drifts between lines). |
 | `sfx <name> "<prompt>" <secs>` | Sound effect. |
+| `music <name> "<prompt>" <secs>` | Music bed (ElevenLabs Music) → `assets/music/`. See `sound.md`. |
+| `audition ROLE` / `onetake SPK` / `cut SPK` | Spaces film variant: several speakers (NARR, INT, KAVYA), one take each. |
 
 ## Choosing a voice
 

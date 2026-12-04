@@ -1,0 +1,176 @@
+{
+ "_note": "Single source of truth for timing (same model as legal-agents and aaft-placements). Each beat's first clip starts `lead` s in; clips inside a beat are `gap` s apart. A beat never starts its line before the previous line has ended plus `breath` (per-beat override for the run-on sentence 9a\u21929b\u219210a); if a line runs long, later beats slide. Beats with no clips are visual-only. Starts drafted 4 Dec from the conversational narrator take (v2) + Briggs + Zara.",
+ "lead": 0.3,
+ "gap": 0.5,
+ "breath": 0.6,
+ "end": 165.0,
+ "beats": [
+  {
+   "id": "1",
+   "start": 0.0,
+   "clips": [
+    "narr_01"
+   ],
+   "name": "Prep is all over the place"
+  },
+  {
+   "id": "1d",
+   "start": 10.98,
+   "clips": [],
+   "name": "The pull"
+  },
+  {
+   "id": "2",
+   "start": 11.88,
+   "clips": [
+    "narr_02"
+   ],
+   "name": "Every community, its own Twin"
+  },
+  {
+   "id": "4",
+   "start": 21.56,
+   "clips": [
+    "narr_03"
+   ],
+   "name": "Know"
+  },
+  {
+   "id": "5",
+   "start": 33.36,
+   "clips": [
+    "narr_04"
+   ],
+   "name": "Learn"
+  },
+  {
+   "id": "6",
+   "start": 51.6,
+   "clips": [
+    "narr_05a"
+   ],
+   "name": "Ask"
+  },
+  {
+   "id": "7",
+   "start": 56.66,
+   "clips": [
+    "narr_05b"
+   ],
+   "name": "Private"
+  },
+  {
+   "id": "8",
+   "start": 67.86,
+   "clips": [
+    "narr_06a"
+   ],
+   "name": "Just ask"
+  },
+  {
+   "id": "9a",
+   "start": 74.77,
+   "clips": [
+    "narr_06b"
+   ],
+   "name": "Pick a role or upload",
+   "breath": 0.3
+  },
+  {
+   "id": "9b",
+   "start": 80.26,
+   "clips": [
+    "narr_06c"
+   ],
+   "name": "How long",
+   "breath": 0.3
+  },
+  {
+   "id": "10a",
+   "start": 81.58,
+   "clips": [
+    "narr_06d"
+   ],
+   "name": "Ready",
+   "breath": 0.3
+  },
+  {
+   "id": "11a",
+   "start": 90.04,
+   "clips": [
+    "int_11a",
+    "kav_11a"
+   ],
+   "name": "The case"
+  },
+  {
+   "id": "11b",
+   "start": 103.73,
+   "clips": [
+    "int_11b",
+    "kav_11b",
+    "narr_07"
+   ],
+   "name": "It pushes back"
+  },
+  {
+   "id": "11c",
+   "start": 120.23,
+   "clips": [
+    "narr_07b"
+   ],
+   "name": "Fast-forward"
+  },
+  {
+   "id": "11d",
+   "start": 124.0,
+   "clips": [
+    "int_11d"
+   ],
+   "name": "The end"
+  },
+  {
+   "id": "12",
+   "start": 128.88,
+   "clips": [
+    "narr_08a"
+   ],
+   "name": "Better every attempt"
+  },
+  {
+   "id": "13",
+   "start": 137.58,
+   "clips": [
+    "narr_08b"
+   ],
+   "name": "Ask what to work on"
+  },
+  {
+   "id": "14",
+   "start": 148.47,
+   "clips": [
+    "narr_09"
+   ],
+   "name": "Interview day"
+  },
+  {
+   "id": "15",
+   "start": 155.64,
+   "clips": [
+    "narr_10"
+   ],
+   "name": "End card"
+  }
+ ],
+ "keys": {
+  "1": "1",
+  "2": "2",
+  "3": "4",
+  "4": "6",
+  "5": "8",
+  "6": "11a",
+  "7": "12",
+  "8": "14",
+  "9": "15"
+ }
+}
