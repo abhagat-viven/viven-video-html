@@ -19,8 +19,8 @@ The preview server runs from a worktree, not the main directory:
 
 ---
 
-## Narrated films (folder per film: `aaft-placements/` and newer)
-Follow the project skill `.claude/skills/narrated-film/` — storyboard first, `content/timeline.json` as the single timing source, ElevenLabs one take cut into clips, word-anchored cues, headless playback check (`scripts/play.cjs`) before reporting, Artifact republish from the same path. Preview: launch config `twincafe` (port 3457, repo root).
+## Narrated films (folder per film: `aaft-placements/`, `legal-agents/`, `spaces-film/`)
+Follow the project skill `.claude/skills/narrated-film/` — copy the closest reference build (for anything inside a TwinCafe Space, `spaces-film/` and `references/spaces-ui.md`), storyboard first, `content/timeline.json` as the single timing source, ElevenLabs one take cut into clips, word-anchored cues, headless playback check (`scripts/play.cjs`) before reporting, Artifact republish from the same path. Preview: launch config `twincafe` (port 3457, repo root).
 
 ---
 
