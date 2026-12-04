@@ -1,0 +1,22 @@
+{
+ "role": "INT",
+ "text": "Our client is a retail chain. Margins fell from eight percent to five in two years. Where would you start?\n\nRevenue is flat. Costs are up three points. What do you look at first?",
+ "takes": [
+  {
+   "n": 1,
+   "label": "briggs_v2",
+   "voice_id": "uhfmGpskiOe0s3pNnkP6",
+   "model": "eleven_multilingual_v2",
+   "file": "1_briggs_v2.mp3",
+   "secs": 13.886
+  },
+  {
+   "n": 2,
+   "label": "briggs_v3",
+   "voice_id": "uhfmGpskiOe0s3pNnkP6",
+   "model": "eleven_v3",
+   "file": "2_briggs_v3.mp3",
+   "secs": 13.04
+  }
+ ]
+}
