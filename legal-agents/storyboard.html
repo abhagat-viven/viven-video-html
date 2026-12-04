@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents in Spaces Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Agents in Spaces for Lawyers (legal) — Storyboard v3, 1 Dec 2026
+   Look: same family as the AAFT Placements film (sunset gradient,
+   Instrument Serif headline with one italic pink word, TwinCafe
+   logo top-right, UI inside a twincafe.com browser window).
+   UI: rebuilt from the staging NDA / POA / case recordings.
+   Click any frame to view it full size. #frame-N = one frame at 1:1.
+   ============================================================ */
+:root{
+  --g-base:#F6E6E0;--g-peach:#EC9A64;--g-pink:#EE93B6;--g-peri:#A6A3EA;--g-rose:#F2A6BC;
+  --ink:#16141A;--accent:#E44D86;
+  --ground: radial-gradient(62% 70% at 0% 0%, var(--g-peach) 0%, rgba(236,154,100,0) 72%),
+            radial-gradient(42% 62% at 100% 42%, var(--g-pink) 0%, rgba(238,147,182,0) 72%),
+            radial-gradient(58% 62% at 100% 100%, var(--g-peri) 0%, rgba(166,163,234,0) 76%),
+            radial-gradient(46% 56% at 0% 100%, var(--g-rose) 0%, rgba(242,166,188,0) 72%),
+            var(--g-base);
+  --ui-ink:#111827;--ui-ink-2:#4B5563;--ui-ink-3:#9CA3AF;--ui-line:#E7E7EA;--ui-chip:rgba(15,23,42,.05);
+  --plum:#3B0964;--lav:#6E5BD8;
+  --f-head:'Instrument Serif',Georgia,serif;
+  --f-ui:'Geist',system-ui,-apple-system,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#EEEAE6;color:var(--ink);font-family:var(--f-ui);-webkit-font-smoothing:antialiased}
+.board{max-width:1920px;margin:0 auto;padding:72px 64px 120px}
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #D9D3CC;padding-bottom:28px;margin-bottom:56px;gap:24px;flex-wrap:wrap}
+.board-head h1{font:400 56px/1 var(--f-head)}
+.board-head h1 em{color:var(--accent)}
+.board-head p{color:#5b5560;font-size:16px;margin-top:10px;max-width:900px;line-height:1.5}
+.board-head .meta{font-size:13px;color:#5b5560;text-align:right;line-height:1.7}
+.sec{margin-bottom:72px}
+.sec-title{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6b6570;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols2{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.note{background:#fff;border:1px solid #E4DFD9;border-radius:16px;padding:28px}
+.note h3{font:400 28px/1.1 var(--f-head);margin-bottom:12px}
+.note h3 em{color:var(--accent)}
+.note li{font-size:15px;line-height:1.6;color:#4b4650;margin:0 0 6px 18px}
+.note li b{color:var(--ink);font-weight:600}
+.note p{font-size:15px;line-height:1.6;color:#4b4650;margin-bottom:10px}
+.vo-read p{font:400 24px/1.45 var(--f-head);color:var(--ink);margin-bottom:12px}
+.vo-read p small{font:500 12px var(--f-ui);color:#8a838f;letter-spacing:.06em;margin-right:10px;vertical-align:3px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:44px 48px}
+.frame-wrap h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.frame-wrap h4 small{font-weight:500;color:#8a838f;margin-left:6px}
+.frame-wrap p{font-size:13px;color:#5b5560;margin-bottom:6px;line-height:1.5}
+.frame-wrap p.vo{font-size:14px;color:var(--ink);background:#fff;border:1px solid #E4DFD9;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.frame-wrap p.vo b{font-size:11px;letter-spacing:.12em;color:var(--accent);margin-right:8px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 40px rgba(0,0,0,.08);cursor:zoom-in;background:var(--g-base)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.ph-tag{position:absolute;left:24px;bottom:20px;z-index:60;font:600 12px/1 var(--f-ui);letter-spacing:.1em;color:#9a3412;background:#FFEDD5;border:1px solid #FDBA74;border-radius:6px;padding:7px 9px}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E4DFD9;border-radius:16px;overflow:hidden}
+table.tbl th,table.tbl td{text-align:left;padding:13px 18px;border-bottom:1px solid #F0ECE7;font-size:14px;vertical-align:top;line-height:1.5}
+table.tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b6570;font-weight:600;background:#FAF8F6}
+table.tbl td:first-child{font-weight:600;white-space:nowrap}
+table.tbl em{font-family:var(--f-head);font-size:19px;color:var(--accent)}
+table.tbl td.vo{color:var(--ink);font-weight:500}
+.flag{display:inline-block;font-size:11px;font-weight:600;color:#9a3412;background:#FFEDD5;border-radius:4px;padding:2px 6px;margin-left:4px}
+.btn-replay{font:600 13px var(--f-ui);border:1px solid #D9D3CC;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.lightbox{position:fixed;inset:0;background:rgba(20,18,24,.86);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox .lb-frame{position:relative;overflow:hidden;border-radius:6px}
+
+/* ============ SCENE PRIMITIVES ============ */
+.ground{position:absolute;inset:0;background:var(--ground)}
+.tc-corner{position:absolute;right:64px;top:42px;width:206px;color:var(--ink);z-index:20}
+.head{position:absolute;left:0;right:0;top:78px;text-align:center;font:400 76px/1 var(--f-head);color:var(--ink);letter-spacing:-.005em;z-index:10}
+.head em,.big em,.side-head em{font-style:italic;color:var(--accent)}
+.big{font:400 92px/1.08 var(--f-head);color:var(--ink)}
+.w{display:inline-block}
+.p1 .w{opacity:0;transition:opacity 220ms ease-out}
+.p1 .w.on{opacity:1}
+.side-head{position:absolute;font:400 84px/1.05 var(--f-head);color:var(--ink);z-index:8}
+.side-head .dim{color:rgba(22,20,26,.28)}
+.cursor{position:absolute;width:34px;height:34px;z-index:40;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.ecard{position:absolute;background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(80,30,80,.14);padding:28px 32px;z-index:8;font-family:var(--f-ui)}
+.ecard .eb{font:600 15px/1 var(--f-ui);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.ecard ul{list-style:none;margin-top:16px}
+.ecard li{display:flex;align-items:center;gap:14px;font:500 24px/1.3 var(--f-ui);color:var(--ink);padding:10px 0;border-top:1px solid #EFEBEF}
+.ecard li:first-child{border-top:0}
+.ecard li i{width:30px;height:30px;border-radius:50%;background:#FBE3EC;color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;font-style:normal;font-size:15px;font-weight:600}
+
+/* browser window */
+.bw{position:absolute;left:210px;top:186px;width:1500px;height:780px;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(60,20,60,.06),0 40px 90px rgba(80,30,80,.16);overflow:hidden;z-index:5}
+.bw.r{left:800px;top:130px;width:1040px;height:860px}
+.bw-bar{height:46px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #EFEDEB;background:#fff}
+.bw-bar .dots{position:absolute;left:20px;top:17px;display:flex;gap:8px}
+.bw-bar .dots i{width:12px;height:12px;border-radius:50%}
+.bw-bar .url{font:500 14px var(--f-ui);color:#3f3a44;background:#F3F1EE;border-radius:8px;padding:5px 82px}
+.bw-body{position:absolute;left:0;right:0;top:46px;bottom:0;overflow:hidden}
+
+/* twincafe app (rebuilt from staging) */
+.app{position:absolute;left:0;top:0;width:100%;height:100%;zoom:1.32;font-family:var(--f-ui);color:var(--ui-ink);background:#F7F7F8;display:flex}
+.sb{width:186px;flex:none;padding:12px 10px;font-size:12px;color:var(--ui-ink)}
+.sb .lg{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+.sb .lg svg{width:84px;color:var(--ui-ink)}
+.sb .srch{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--ui-line);border-radius:8px;padding:6px 8px;color:var(--ui-ink-3);margin-bottom:12px}
+.sb .it{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px}
+.sb .it.on{background:#ECEAF3}
+.sb .grp{color:var(--ui-ink-2);padding:7px 6px 3px}
+.sb .mi{width:16px;height:16px;border-radius:50%;color:#fff;font-size:7px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.main{flex:1;margin:8px 8px 8px 0;background:#fff;border-radius:12px;border:1px solid #ECECEE;position:relative;overflow:hidden}
+.app.solo .main{margin:0;border-radius:0;border:0}
+.mh{height:50px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:12px}
+.mh .bk{color:var(--ui-ink-2)}
+.mh b{display:block;font-size:13px;font-weight:600}
+.mh span{font-size:10.5px;color:var(--ui-ink-2)}
+.mh .sum{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:500;font-size:12px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--lav);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.av.sm{width:24px;height:24px;font-size:9px}
+.av.cl{background:#B4572B}
+.col{position:absolute;left:50%;transform:translateX(-50%);width:560px;top:56px}
+.card{border:1px solid var(--ui-line);border-radius:14px;padding:12px 14px;background:#fff;font-size:12px;line-height:1.55;margin-bottom:12px}
+.card .ey{font-size:10.5px;color:var(--ui-ink-2)}
+.card h6{font-size:13px;font-weight:600;margin:2px 0 6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0}
+.chk.todo{color:var(--ui-ink-3)}
+.chk .sp{width:12px;height:12px;border-radius:50%;border:1.5px solid #9CA3AF;border-top-color:transparent}
+.trow{display:flex;gap:10px;margin-bottom:12px;font-size:12px;line-height:1.55}
+.trow .nm{font-weight:600;font-size:12.5px;margin-bottom:2px}
+.mine{display:flex;justify-content:flex-end;margin-bottom:12px}
+.mine .bub{background:var(--ui-chip);border-radius:18px;padding:8px 14px;font-size:12.5px;max-width:420px}
+.fchip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ui-line);border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:500;margin-bottom:6px}
+.fchip .pdf{width:22px;height:26px;border-radius:4px;background:#E5383B;color:#fff;font-size:7px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.ans{display:inline-flex;align-items:center;gap:6px;background:var(--ui-chip);border-radius:999px;padding:4px 10px;font-size:11.5px}
+.ans a{color:var(--lav);font-weight:500}
+.kv{background:#F7F7F8;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:11.5px}
+.kv div{display:flex;gap:10px;padding:2px 0}
+.kv div span{width:90px;color:var(--ui-ink-2);flex:none}
+.tagai{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#6D28D9;background:#F1ECFE;border-radius:999px;padding:3px 9px}
+.flagl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.flagl span{font-size:10.5px;background:#FEF3E7;color:#9A3412;border-radius:6px;padding:3px 7px}
+.btn-p{display:inline-flex;align-items:center;gap:6px;background:var(--plum);color:#fff;font-size:11.5px;font-weight:600;border-radius:8px;padding:7px 12px}
+.btn-s{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;border:1px solid var(--ui-line);border-radius:8px;padding:6px 11px;background:#fff}
+.seg{display:flex;gap:6px;margin:6px 0 4px}
+.seg span{font-size:11px;font-weight:500;border:1px solid var(--ui-line);border-radius:8px;padding:5px 10px;background:#fff}
+.seg span.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.q{font-size:11.5px;font-weight:600;margin-top:8px}
+.ta{border:1px solid var(--ui-line);border-radius:8px;padding:7px 9px;font-size:11.5px;line-height:1.5;margin-top:4px;background:#fff}
+.ta del{color:#B91C1C}
+.ta ins{text-decoration:none;background:#E7F6EC;color:#14532D}
+.caret{display:inline-block;width:1.5px;height:13px;background:var(--ui-ink);vertical-align:-2px;margin-left:1px}
+.meta{font-size:11px;color:var(--ui-ink-2);display:flex;align-items:center;gap:6px;padding:1px 0}
+.meta.ok{color:#157F45}
+.comp{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:600px;border:1px solid var(--ui-line);border-radius:14px;padding:10px 12px 34px;font-size:12px;color:var(--ui-ink-3);background:#fff}
+.disc{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:9px;color:var(--ui-ink-3)}
+.pdfp{position:absolute;right:0;top:0;bottom:0;width:330px;border-left:1px solid var(--ui-line);background:#fff;padding:14px 16px;font-size:11px;line-height:1.55}
+.pdfp .ph{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:10px}
+.pdfp .pg{border:1px solid var(--ui-line);border-radius:8px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.pdfp h5{font-size:13px;font-weight:600;margin-bottom:6px}
+.pdfp .sig{margin-top:12px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--ui-line);padding-top:10px;font-size:10.5px;color:var(--ui-ink-2)}
+.pdfp .sig b{font:400 20px var(--f-head);font-style:italic;color:var(--ui-ink)}
+.scrim{position:absolute;inset:0;background:rgba(17,24,39,.42)}
+.pay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.25);font-size:12px}
+.pay .pt{background:linear-gradient(135deg,#2F5BEA,#1E40AF);color:#fff;padding:14px 16px}
+.pay .pt span{font-size:10.5px;opacity:.8}
+.pay .pt b{display:block;font-size:22px;font-weight:600;margin-top:2px}
+.pay .po{padding:12px 16px}
+.pay .po div{display:flex;justify-content:space-between;border:1px solid var(--ui-line);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.pay .go{margin:4px 16px 14px;background:#111827;color:#fff;border-radius:8px;text-align:center;padding:9px;font-weight:600}
+
+/* scene 3: twin card with agents */
+.tw-card{position:absolute;left:660px;top:330px;width:600px;height:420px;border-radius:32px;background:rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(80,30,80,.12)}
+.tw-id{position:absolute;left:0;right:0;top:44px;text-align:center}
+.tw-id .bigav{width:132px;height:132px;border-radius:50%;margin:0 auto;background:var(--lav);color:#fff;font:600 46px var(--f-ui);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(110,91,216,.14)}
+.tw-id b{display:block;font:400 44px var(--f-head);margin-top:20px}
+.tw-id span{font:500 20px var(--f-ui);color:#6b6570}
+.agent{position:absolute;display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 22px 16px 16px;box-shadow:0 14px 36px rgba(80,30,80,.12);font:600 22px var(--f-ui);color:var(--ink);z-index:6}
+.agent i{width:44px;height:44px;border-radius:12px;background:#F1ECFE;display:flex;align-items:center;justify-content:center;color:#6D28D9;font-style:normal}
+.agent small{display:block;font:500 16px var(--f-ui);color:#8b8592;margin-top:2px}
+.agent.add{background:rgba(255,255,255,.5);border:2px dashed rgba(59,9,100,.3);box-shadow:none;color:#5b5560}
+/* scene 10: use-case rail */
+.rail{position:absolute;left:1230px;top:200px;width:560px;z-index:6}
+.uc{background:#fff;border-radius:20px;box-shadow:0 14px 36px rgba(80,30,80,.12);padding:22px 26px;margin-bottom:18px;font-family:var(--f-ui)}
+.uc b{display:block;font-size:26px;font-weight:600;color:var(--ink)}
+.uc span{display:block;font-size:18px;color:#6b6570;margin-top:6px;line-height:1.4}
+.uc.dim{opacity:.55;transform:scale(.94);transform-origin:left center}
+.more-uc{font:400 34px/1.5 var(--f-head);color:rgba(22,20,26,.45);padding-left:8px;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+
+/* v2: Spaces chrome, readout panel, one-box status, redlined PDF */
+.av.sp{background:var(--plum);border-radius:8px}
+.tw-id .bigav.sq{border-radius:34px;background:var(--plum);box-shadow:0 0 0 8px rgba(59,9,100,.12)}
+.bl{margin:4px 0 0 16px;color:var(--ui-ink-2);font-size:12px;line-height:1.6}
+.pend{display:inline-flex;align-items:center;gap:6px;background:#FEF3C7;color:#92400E;font-weight:700;font-size:11px;border-radius:999px;padding:4px 10px}
+.pend i{width:7px;height:7px;border-radius:50%;background:#D97706}
+.pend.lg{font-size:12.5px;padding:6px 12px}
+.hr{border-top:1px solid var(--ui-line);margin:8px 0}
+.iss{border:1px solid var(--ui-line);border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:11px;line-height:1.5;background:#fff}
+.iss b{font-size:11.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.iss .sev{font-size:9.5px;font-weight:600;border-radius:5px;padding:2px 6px;background:#FEE2E2;color:#991B1B}
+.iss .sev.m{background:#FEF3C7;color:#92400E}
+.iss .pr{color:#14532D;margin-top:3px}
+.btn-s.hl{border-color:var(--plum);color:var(--plum);box-shadow:0 0 0 3px rgba(59,9,100,.12)}
+.pdfp.doc{width:430px;background:#F3F4F6}
+.pdfp.doc .pg{background:#fff;padding:16px 18px}
+.pdfp .lh{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ui-ink-2);border-bottom:2px solid var(--plum);padding-bottom:6px;margin-bottom:10px}
+.pdfp .lh b{color:var(--plum);font-size:10.5px}
+.pdfp .rl{font-size:10.5px;line-height:1.55;margin-top:3px}
+.pdfp .rl del{color:#B91C1C}
+.pdfp .rl ins{text-decoration:none;background:#E7F6EC;color:#14532D}
+/* v2.1: staging readout panel + Razorpay checkout recreation (from nda-full 1:24–1:38) */
+.rdp{position:absolute;right:0;top:0;bottom:0;width:470px;border-left:1px solid var(--ui-line);background:#FAFAFB;overflow:hidden}
+.rdp-h{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 16px;background:#fff;border-bottom:1px solid var(--ui-line)}
+.rdp-h b{display:block;font-size:13px;font-weight:600}
+.rdp-h span{font-size:10.5px;color:var(--ui-ink-2)}
+.rdp-h .ic{font-size:13px;color:var(--ui-ink-2)}
+.rdp-pg{margin:12px 14px;background:#fff;border:1px solid var(--ui-line);border-radius:10px;padding:18px 22px;box-shadow:0 2px 10px rgba(0,0,0,.04);font-size:11.5px;line-height:1.55}
+.rdp-pg h3{font-size:20px;font-weight:600;margin:2px 0 8px}
+.rdp-pg p{color:var(--ui-ink);margin-bottom:6px}
+.rdp-pg h4{font-size:12.5px;font-weight:600;margin:12px 0 4px}
+.kt{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:3px 0}
+.kt span{color:var(--ui-ink-2)}
+.rzp-dim{position:absolute;left:0;right:0;top:46px;bottom:0;background:rgba(17,24,39,.45);z-index:3}
+.rzp{position:absolute;left:770px;top:232px;width:380px;height:650px;border-radius:12px;overflow:hidden;background:#fff;z-index:8;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:var(--f-ui)}
+.rzp-h{height:60px;background:#0E2F75;display:flex;align-items:center;gap:12px;padding:0 16px;color:#fff;font-size:18px}
+.rzp-h .lt{width:36px;height:36px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center}
+.rzp-h b{font-weight:600;flex:1}
+.rzp-h .u{opacity:.6}
+.rzp-s{position:absolute;left:0;right:0;top:60px;bottom:0;text-align:center;opacity:0;background:#fff;animation:5s infinite}
+.rzp-s h5{font:600 22px var(--f-ui);color:#111;margin-top:46px}
+.rzp-s p{font-size:14px;color:#555;margin-top:10px}
+.proc{animation-name:rzProc}.conf{animation-name:rzConf}
+.succ{top:0;background:#08A04B;animation-name:rzSucc}
+.succ .rd{color:rgba(255,255,255,.78);font-size:13px;margin-top:40px}
+.succ h5{color:#fff;margin-top:6px}
+.coin{position:absolute;left:50%;top:250px;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFF3A6 0 10%,#FFD43B 32%,#F2B705 70%,#D99A00 100%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.28),inset -6px -8px 0 rgba(180,120,0,.25);animation:rzCoin .8s linear infinite;z-index:2}
+.coin.sm{top:230px}
+.streak{position:absolute;left:0;top:240px;width:196px;height:116px;background:linear-gradient(90deg,rgba(59,111,224,0) 0%,rgba(59,111,224,.35) 45%,#3B6FE0 100%);clip-path:polygon(0 0,100% 40%,100% 60%,0 100%);transform-origin:right center;animation:rzStreak 5s infinite}
+.cxl{position:absolute;left:20px;right:20px;bottom:20px;border:1px solid #E5E7EB;border-radius:6px;padding:12px;color:#2563EB;font-size:14px}
+.rzp .sec{position:absolute;left:0;right:0;bottom:18px;font-size:12px;color:#9CA3AF}
+.rzp .sec b{font-style:italic;color:#0E2F75;font-weight:700}
+.rzp .sec.w,.rzp .sec.w b{color:#fff}
+.badge{position:absolute;left:50%;top:190px;width:0;height:0}
+.ring{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 7px #8BF06C;display:flex;align-items:center;justify-content:center;animation:rzPop 5s infinite}
+.tick{stroke-dasharray:24;stroke-dashoffset:24;animation:rzTick 5s infinite}
+.ray{position:absolute;left:-2.5px;top:-8px;width:5px;height:16px;border-radius:3px;background:#C6F76B;opacity:0;animation:rzRay 5s infinite}
+.rcpt{position:absolute;left:18px;right:18px;bottom:52px;background:#EEF4FB;border-radius:10px;padding:14px 16px;text-align:left;font-size:12px;color:#6B7280;animation:rzRcpt 5s infinite}
+.rcpt .r1{display:flex;justify-content:space-between;color:#111;font-size:15px}
+.rcpt .r2{margin-top:6px}
+.rcpt .r3{margin-top:12px;text-align:center;font-size:11px}
+@keyframes rzProc{0%{opacity:1;transform:translateY(40px)}3%,9%{opacity:1;transform:none}11%,100%{opacity:0}}
+@keyframes rzConf{0%,9%{opacity:0}11%,33%{opacity:1}35%,100%{opacity:0}}
+@keyframes rzSucc{0%,33%{opacity:0}35%,100%{opacity:1}}
+@keyframes rzCoin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.18)}}
+@keyframes rzStreak{0%,18%{opacity:0;transform:scaleX(0)}24%,33%{opacity:1;transform:scaleX(1)}35%,100%{opacity:0}}
+@keyframes rzPop{0%,35%{transform:scale(.2);opacity:0}40%{transform:scale(1.15);opacity:1}44%,100%{transform:scale(1);opacity:1}}
+@keyframes rzTick{0%,40%{stroke-dashoffset:24}47%,100%{stroke-dashoffset:0}}
+@keyframes rzRay{0%,38%{opacity:0;transform:rotate(var(--a)) translateY(-58px)}42%{opacity:1}56%,100%{opacity:0;transform:rotate(var(--a)) translateY(-100px)}}
+@keyframes rzRcpt{0%,42%{transform:translateY(40px);opacity:0}50%,100%{transform:none;opacity:1}}
+/* v3: staging left nav (first entry), space header Agents button, breadth swaps + idea sweep */
+.app.nav .main{margin-top:30px}
+.app.nav .sb .it{padding:3.2px 6px;font-size:11.5px;white-space:nowrap}
+.sb .it svg{flex:none;color:var(--ui-ink-2)}
+.sb .it.sub{padding-left:14px}
+.sb .it.mut{color:var(--ui-ink-2)}
+.sb .it.on{color:#3B0964;font-weight:600}
+.sb .chev{margin-left:auto;color:var(--ui-ink-3);display:flex}
+.sb .udot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#5B21B6}
+.sb .stack{display:flex;align-items:center;padding:1px 0 4px 22px}
+.sb .stack span{width:15px;height:15px;border-radius:50%;margin-left:-4px;border:1.5px solid #F7F7F8}
+.sb .stack em{font-style:normal;background:#3B0964;color:#fff;font-size:7px;font-weight:600;padding:2px 4px;border-radius:999px;margin-left:-3px}
+.topr{position:absolute;right:12px;top:4px;display:flex;align-items:center;gap:12px;z-index:2}
+.topr .bell{position:relative;color:var(--ui-ink-2);display:flex}
+.topr .bell b{position:absolute;top:-5px;right:-8px;background:#5B21B6;color:#fff;font-size:7px;border-radius:999px;padding:1px 3px}
+.mh .agb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ui-line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--ui-ink);position:relative}
+.mh .agb i{position:absolute;top:-1px;right:-1px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dl{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:10.5px;font-weight:600;color:#B91C1C;background:#FEE2E2;border-radius:6px;padding:3px 8px}
+.uc.ag{display:flex;align-items:center;gap:16px}
+.uc.ag i{width:52px;height:52px;border-radius:14px;background:#F1ECFE;color:#6D28D9;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;flex:none}
+.uc.ag.dim{opacity:.55;transform:scale(.94);transform-origin:right center}
+.uc.ag.on{box-shadow:0 0 0 3px rgba(228,77,134,.35),0 18px 44px rgba(80,30,80,.18)}
+.glow-link{position:absolute;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(228,77,134,0),rgba(228,77,134,.8));z-index:6;filter:blur(1px)}
+.sweep{position:absolute;left:0;right:0;top:250px;z-index:7}
+.sweep .row{position:relative;height:122px}
+.sweep .lbl{position:absolute;left:40px;top:2px;z-index:2;font:600 13px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#6b6570;background:rgba(255,255,255,.8);border-radius:6px;padding:4px 8px}
+.trk{position:absolute;top:30px;left:0;display:flex;gap:18px;white-space:nowrap;animation:mq 18s linear infinite}
+.trk.r{animation-direction:reverse}
+.sweep .row:nth-child(2) .trk{animation-duration:22s}.sweep .row:nth-child(3) .trk{animation-duration:15s}.sweep .row:nth-child(4) .trk{animation-duration:25s}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pil{font:500 24px var(--f-ui);padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.82);border:1.5px solid rgba(59,9,100,.16);color:var(--ink)}
+.pil.st{background:rgba(255,255,255,.82);border-color:rgba(59,9,100,.16);color:var(--ink)}
+.pil.hot{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.1);margin:0 14px;box-shadow:0 10px 30px rgba(228,77,134,.35)}
+.fly{position:absolute;z-index:8;font:500 22px var(--f-ui);padding:12px 22px;border-radius:999px;background:#FBE3EC;color:#8A1C47;transform-origin:left center}
+.addag{position:absolute;left:1500px;top:900px;z-index:9;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:14px 18px 14px 14px;font:600 24px var(--f-ui);color:var(--ink);box-shadow:0 0 0 6px rgba(228,77,134,.18),0 18px 44px rgba(80,30,80,.2)}
+.addag .pl{width:38px;height:38px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.addag b{background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-size:18px}
+/* v3.1: real Space chrome (staging 1 Dec) + closed icon rail after first entry */
+.app.cl .main{margin:30px 8px 8px 0}
+.app.cl .main,.app.nav .main{background:#F6F6F7}
+.crail{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px;color:var(--ui-ink-2)}
+.crail span{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.crail span.on{background:#ECEAF3;color:#3B0964}
+.crail .gap{height:8px}
+.mh{background:#fff;border-bottom:1px solid #EFEFF1;height:56px}
+.mh .av.sp{width:34px;height:34px;border-radius:9px;font-size:12px}
+.mh span .sh{display:inline-flex;vertical-align:-2px;margin:0 2px 0 3px}
+.mh .sum{gap:8px}
+.mh .agb{padding:5px 12px;font-size:11.5px;gap:6px}
+.mh .kb{width:28px;height:28px;border:1px solid var(--ui-line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ui-ink-2);margin:0!important}
+.ddv{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:600;color:var(--ui-ink-2);margin:2px 0 12px}
+.ddv::before,.ddv::after{content:'';flex:1;border-top:1px solid #E5E5E8}
+.mine{justify-content:flex-start;padding-left:34px}
+.umsg{display:flex;gap:10px;margin-bottom:12px}
+.umsg .nm{font-weight:600;font-size:12.5px;margin-bottom:3px}
+.ubub{display:inline-block;background:#fff;border:1px solid var(--ui-line);border-radius:14px;padding:7px 12px;font-size:12.5px;line-height:1.5}
+.at{background:#ECE6FB;color:#5B21B6;border-radius:4px;padding:0 3px}
+.ubub .t,.rcard .t{font-size:9.5px;color:var(--ui-ink-3);margin-left:8px}
+.trow .av.sp{position:relative}
+.trow .av.sp::after{content:'';position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#5B21B6;border:2px solid #fff}
+.rcard{background:#fff;border:1px solid var(--ui-line);border-radius:14px;padding:9px 12px;font-size:12px;line-height:1.55}
+.chime{display:inline-flex;gap:5px;align-items:center;margin-top:6px;background:#F3F4F6;border-radius:999px;padding:3px 9px;font-size:10.5px;color:var(--ui-ink-2)}
+.comp.rc{padding:0;bottom:24px;overflow:hidden;color:var(--ui-ink-3)}
+.comp.rc .tb{display:flex;gap:16px;padding:5px 12px;background:#FAFAFA;border-bottom:1px solid var(--ui-line);font-size:11px;color:var(--ui-ink-2)}
+.comp.rc .ph{padding:8px 12px 4px;font-size:12px}
+.comp.rc .cr{display:flex;align-items:center;gap:8px;padding:2px 10px 7px;color:var(--ui-ink-2)}
+.pub{display:inline-flex;align-items:center;gap:4px;background:#ECEAF3;color:#3B0964;font-weight:600;font-size:10.5px;border-radius:999px;padding:3px 8px;position:relative}
+.pub i{position:absolute;top:-2px;right:-2px;width:5px;height:5px;border-radius:50%;background:#3B0964}
+.comp.rc .rt{margin-left:auto;display:flex;align-items:center;gap:8px}
+.snd{width:22px;height:22px;border-radius:50%;background:#F3F4F6;display:flex;align-items:center;justify-content:center}
+.discl{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:8.5px;color:var(--ui-ink-3)}
+.discl u{text-decoration:underline}
+
+/* composer: proportions matched to the real Space composer (1 Dec screenshot) */
+.comp.rc{bottom:28px;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.comp.rc .tb{gap:24px;padding:9px 18px;font-size:13px;background:#F5F5F6;color:#4B5563}
+.comp.rc .tb b{font-weight:700}.comp.rc .tb i{font-style:italic;font-weight:400}.comp.rc .tb u{text-underline-offset:2px}
+.comp.rc .ph{padding:14px 18px 20px;font-size:12.5px;color:#8B8F98}
+.comp.rc .cr{display:flex;align-items:center;gap:12px;padding:4px 12px 11px 16px;color:#4B5563;font-size:15px}
+.comp.rc .pub{gap:6px;padding:5px 12px;font-size:11.5px}
+.comp.rc .pub i{top:-3px;right:-3px;width:6px;height:6px}
+.comp.rc .pub svg:last-child{margin-left:2px}
+.comp.rc .rt{gap:16px}
+.comp.rc .snd{width:28px;height:28px;background:#F1F1F3;color:#4B5563}
+.discl{bottom:9px;font-size:9px}
+.tv{bottom:160px}
+/* viewpoint pill: whose screen is this? (top-left, mirrors the logo) */
+.pov{position:absolute;left:64px;top:38px;z-index:30;display:flex;align-items:center;gap:12px;white-space:nowrap;background:#fff;border-radius:999px;padding:8px 26px 8px 8px;box-shadow:0 10px 30px rgba(80,30,80,.12);font:500 25px var(--f-ui);color:var(--ink)}
+.pov .av{width:50px;height:50px;font-size:17px}
+.pov b{font-weight:600}
+.pov .rl{color:#6b6570}
+@media (max-width:1200px){.frames,.cols3,.cols2{grid-template-columns:1fr}.board{padding:40px 16px 80px}}
+
+/* ===== 9b · before / after with Twin Agents (2 Dec feedback) ===== */
+.ba-row{position:absolute;left:122px;top:262px;display:flex;gap:24px}
+.ba-card{width:316px;height:486px;border-radius:24px;background:#fff;box-shadow:0 18px 50px rgba(60,20,60,.12);padding:16px 16px 20px;display:flex;flex-direction:column;font-family:var(--f-ui);color:var(--ui-ink)}
+.ba-card.bf{background:rgba(250,249,251,.86);box-shadow:0 10px 30px rgba(40,30,60,.08)}
+.ba-vig{position:relative;height:300px;border-radius:16px;background:#F6F4F2;overflow:hidden;font-size:13px;line-height:1.35}
+.ba-card.bf .ba-vig{background:#EFEEF2;filter:saturate(.35)}
+.ba-step{margin-top:18px;font:600 12px/1 var(--f-ui);letter-spacing:.14em;color:#8b8592}
+.ba-t{margin-top:8px;font:600 25px/1.18 var(--f-ui);letter-spacing:-.01em;color:var(--ink)}
+.ba-pain{margin-top:auto;display:flex;align-items:center;gap:9px;font:400 24px/1.1 var(--f-head);font-style:italic;color:#7a3a52}
+.ba-pain i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #C4677F;color:#C4677F;font:700 13px/18px var(--f-ui);font-style:normal;text-align:center}
+.ba-good{margin-top:auto;display:flex;align-items:center;gap:9px;font:400 24px/1.1 var(--f-head);font-style:italic;color:var(--ink)}
+.ba-good i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/22px var(--f-ui);font-style:normal;text-align:center}
+.ba-when{position:absolute;right:10px;top:10px;font:600 12px/1 var(--f-ui);color:#5b5560;background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ba-pill{display:inline-block;font:600 12px/1 var(--f-ui);border-radius:999px;padding:6px 11px}
+.ba-pill.ag{background:var(--accent);color:#fff}
+.ba-pill.wh{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(22,20,26,.12)}
+.ba-who{position:absolute;left:10px;top:10px}
+/* vignette parts */
+.vg-pad{position:absolute;inset:40px 14px 14px}
+.vg-mail{display:flex;gap:8px;align-items:center;padding:8px 9px;border-radius:10px;background:#fff;margin-bottom:6px}
+.vg-mail .d{width:24px;height:24px;border-radius:50%;background:#D9D5DE;flex:none}
+.vg-mail .ln{flex:1;min-width:0}
+.vg-mail .ln b{display:block;font-size:12px;color:#374151}
+.vg-mail .ln span{display:block;font-size:11.5px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-bar{height:7px;border-radius:4px;background:#DDD9E0;margin:4px 0}
+.vg-badge{position:absolute;left:14px;top:12px;font:700 12px/1 var(--f-ui);color:#374151;display:flex;gap:6px;align-items:center}
+.vg-badge em{font-style:normal;background:#B4536E;color:#fff;border-radius:999px;padding:3px 7px;font-size:11px}
+.vg-bub{max-width:220px;margin-left:auto;background:#fff;border-radius:12px 12px 3px 12px;padding:8px 10px;color:#374151;font-size:12px;margin-bottom:4px}
+.vg-ts{text-align:right;font-size:10.5px;color:#9CA3AF;margin-bottom:8px}
+.vg-gap{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--f-ui);color:#7a3a52;margin:6px 0 10px}
+.vg-gap:before,.vg-gap:after{content:"";flex:1;height:1px;background:#CFC9D3}
+.vg-doc{position:absolute;left:30px;right:30px;top:44px;bottom:14px;background:#fff;border-radius:6px;padding:14px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.vg-doc .l{height:6px;border-radius:3px;background:#E3E0E6;margin:7px 0}
+.vg-doc .x{height:6px;border-radius:3px;background:#E3E0E6;margin:7px 0;position:relative}
+.vg-doc .x:after{content:"";position:absolute;left:-2px;right:-2px;top:2px;height:2px;background:#C0392B}
+.vg-doc .ins{height:6px;border-radius:3px;background:#E7A0A0;margin:7px 0}
+.vg-file{display:flex;align-items:center;gap:7px;background:#fff;border-radius:9px;padding:7px 9px;font-size:11.5px;color:#374151;margin-bottom:7px}
+.vg-file .ic{flex:none;font:700 9px/1 var(--f-ui);color:#fff;background:#2B579A;border-radius:3px;padding:4px 3px}
+.vg-file .ar{margin-left:auto;font-size:11px;color:#6B7280;white-space:nowrap}
+.vg-sig{font:400 44px/1 var(--f-head);font-style:italic;color:#1F2A6B;text-align:center;margin-top:6px}
+.vg-sigl{text-align:center;font-size:11px;color:#6B7280;border-top:1px solid #D1D5DB;margin:4px 30px 14px;padding-top:6px}
+.vg-inv{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:9px 10px;font-size:12px;color:#374151}
+.vg-inv b{color:#B4536E;font-size:11.5px}
+.vg-chat{display:flex;gap:8px;align-items:flex-start}
+.vg-chat .av{width:26px;height:26px;border-radius:50%;background:#C9B6E4 center/cover;flex:none}
+.vg-chat .bx{background:#fff;border-radius:3px 12px 12px 12px;padding:8px 10px;font-size:12px;color:#374151}
+.vg-chat .nm{font:600 11px/1 var(--f-ui);color:#111827;margin-bottom:4px}
+.vg-pdf{display:flex;align-items:center;gap:7px;margin-top:7px;background:#F3F4F6;border-radius:8px;padding:6px 8px;font-size:11px;color:#374151}
+.vg-pdf .ic{font:700 9px/1 var(--f-ui);color:#fff;background:#DC2626;border-radius:3px;padding:4px 3px}
+.vg-q{font-size:11.5px;color:#4B5563;margin:6px 0 4px}
+.vg-chip{display:inline-flex;gap:5px;align-items:center;font:600 11.5px/1 var(--f-ui);background:var(--plum);color:#fff;border-radius:999px;padding:6px 10px}
+.vg-chip.off{background:#fff;color:#4B5563;box-shadow:0 0 0 1px #E5E7EB}
+.vg-ok{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:7px;justify-content:center;font:600 12px/1 var(--f-ui);color:#047857;background:#ECFDF5;border-radius:9px;padding:8px}
+.vg-del{color:#B91C1C;text-decoration:line-through;font-size:11px}
+.vg-insT{color:#047857;font-size:11px;font-weight:600}
+.vg-ro{background:#fff;border-radius:12px;padding:10px 12px}
+.vg-ro h6{font:600 12.5px/1.2 var(--f-ui);color:#111827;display:flex;justify-content:space-between;align-items:center}
+.vg-ro h6 span{font:600 10px/1 var(--f-ui);color:var(--lav);background:#F1ECFE;border-radius:999px;padding:4px 7px}
+.vg-ro .it{display:flex;gap:7px;align-items:center;font-size:11.5px;color:#374151;margin-top:7px}
+.vg-ro .it:before{content:"";width:7px;height:7px;border-radius:50%;background:#F59E0B;flex:none}
+/* the agent band under steps 2–4 */
+.ba-band{position:absolute;top:790px;height:64px;border-radius:999px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font:500 24px/1 var(--f-ui);box-shadow:0 14px 36px rgba(228,77,134,.3)}
+.ba-band b{font-weight:600}
+.ba-side{position:absolute;top:790px;height:64px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--f-ui);color:#3f3a44}
+/* time bars */
+.ba-mini{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:14px}
+.ba-mini span{font:600 17px/1 var(--f-ui);border-radius:999px;padding:11px 16px;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ba-mini span.ag{background:var(--accent);color:#fff}
+.ba-bars{position:absolute;left:250px;right:250px;top:380px}
+.ba-cap{font:600 14px/1 var(--f-ui);letter-spacing:.14em;color:#6b6470;margin-bottom:26px}
+.ba-bl{display:grid;grid-template-columns:270px 1fr;align-items:center;gap:24px;margin-bottom:34px}
+.ba-bl .lb{font:500 30px/1.1 var(--f-ui);color:var(--ink)}
+.ba-bl .lb small{display:block;font-size:17px;color:#6b6470;margin-top:6px}
+.ba-track{position:relative;height:84px}
+.ba-fill{position:absolute;left:0;top:0;bottom:0;border-radius:18px;display:flex;align-items:center;padding:0 26px;font:400 46px/1 var(--f-head)}
+.ba-fill.bf{width:100%;background:rgba(22,20,26,.12);color:#3f3a44;justify-content:flex-end}
+.ba-fill.af{width:16%;background:var(--accent);color:#fff;box-shadow:0 14px 36px rgba(228,77,134,.35)}
+.ba-after{position:absolute;left:18%;top:0;bottom:0;display:flex;align-items:center;font:400 46px/1 var(--f-head);font-style:italic;color:var(--accent)}
+.ba-foot{position:absolute;left:0;right:0;top:760px;text-align:center;font:500 26px var(--f-ui);color:#3f3a44}
+.ba-foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tc-logo" viewBox="0 0 615.82 120">
+  <g transform="scale(0.254777) translate(-45 -45)"><defs><linearGradient id="knot" gradientUnits="userSpaceOnUse" x1="46" y1="516" x2="497" y2="52"><stop offset="0" stop-color="#e6855e"/><stop offset="0.5" stop-color="#e83e6a"/><stop offset="1" stop-color="#7a5dd6"/></linearGradient></defs><path fill="url(#knot)" fill-rule="evenodd" d="M209.1 515.4C199.0 512.7 190.9 508.0 183.5 500.5C164.9 481.9 160.9 456.3 172.7 432.0C175.6 426.2 178.5 422.5 185.3 415.6L194.2 406.8L204.4 416.9L214.5 427.0L207.3 433.8C198.2 442.3 194.7 449.2 194.7 458.9C194.6 473.3 204.2 484.8 219.0 488.0C223.7 489.0 225.6 489.0 231.0 487.6C234.6 486.7 238.9 484.9 240.6 483.7C242.3 482.5 260.7 464.9 281.4 444.5C302.1 424.1 319.4 407.4 319.9 407.2C320.3 407.1 324.8 411.4 329.8 416.8L338.9 426.7L298.2 467.2C254.0 511.3 253.7 511.5 238.4 515.4C230.7 517.4 216.4 517.4 209.1 515.4ZM326.0 514.6C321.9 513.4 316.5 511.3 314.0 510.1C309.2 507.6 291.0 490.5 291.0 488.4C291.0 487.8 295.5 483.1 301.0 478.0L311.1 468.7L318.8 476.2C329.5 486.6 331.4 487.5 343.0 487.5C351.5 487.5 353.0 487.2 357.1 484.8C366.6 479.2 371.1 471.8 371.8 460.8C372.7 446.3 370.7 443.9 311.1 383.7L290.5 363.0L300.3 353.2L310.1 343.5L350.1 383.9C388.2 422.4 390.2 424.6 394.0 432.4C402.8 450.1 403.1 467.6 395.0 484.2C382.3 510.2 353.5 522.9 326.0 514.6ZM213.7 413.2C190.8 390.3 172.0 371.0 172.0 370.4C172.0 369.8 176.3 365.1 181.6 360.0L191.1 350.6L233.8 393.4L276.5 436.2L266.6 445.6C261.1 450.8 256.4 455.0 256.1 455.0C255.8 455.0 236.7 436.2 213.7 413.2ZM89.5 398.6C80.4 396.4 71.6 391.6 64.4 384.7C44.7 366.2 39.9 339.4 51.8 315.0C54.6 309.3 57.7 305.1 64.9 297.7L74.4 287.9L84.7 298.2L95.0 308.5L87.5 316.0C78.0 325.6 75.0 331.7 75.0 341.5C75.1 353.1 80.7 362.1 91.5 367.8C95.7 370.0 97.9 370.4 104.6 370.5C117.9 370.5 118.4 370.2 161.9 326.8C182.6 306.0 200.1 289.0 200.6 289.0C201.1 289.0 205.8 293.3 211.0 298.5L220.5 308.0L179.5 349.1C142.1 386.5 137.9 390.4 131.5 393.5C127.7 395.4 121.8 397.7 118.5 398.5C111.5 400.3 96.6 400.3 89.5 398.6ZM447.8 398.4C437.2 395.9 428.5 390.6 418.1 380.5L408.5 371.1L418.8 360.8L429.0 350.5L436.1 357.8C445.4 367.5 451.6 370.5 462.0 370.4C467.8 370.4 470.5 369.9 473.8 368.1C489.5 360.0 495.6 343.7 488.6 328.5C486.2 323.3 481.2 317.8 449.5 286.0C429.5 265.9 412.2 248.3 411.1 246.9L409.1 244.3L419.1 234.4L429.1 224.5L447.8 243.5C505.4 301.8 509.5 306.2 513.3 314.1C515.3 318.2 517.7 324.2 518.5 327.5C520.5 335.2 520.4 348.6 518.4 356.4C513.2 376.5 495.8 393.8 475.9 398.5C468.1 400.3 455.4 400.3 447.8 398.4ZM237.6 383.1L227.7 373.1L270.3 330.3L313.0 287.5L322.5 297.5C327.7 302.9 332.0 307.7 332.0 308.0C332.0 308.3 313.0 327.5 289.7 350.8L247.5 393.0L237.6 383.1ZM363.2 383.7C358.2 378.6 354.0 374.0 354.0 373.5C354.1 372.9 373.0 353.4 396.0 330.0L438.0 287.5L447.6 297.2C452.9 302.5 457.0 307.3 456.8 307.9C456.4 309.0 373.7 393.0 373.0 393.0C372.7 393.0 368.3 388.8 363.2 383.7ZM96.4 296.8C57.9 258.1 55.0 255.0 51.6 248.0C42.9 230.1 43.1 213.4 52.1 195.1C59.3 180.4 73.0 169.2 89.4 164.5C94.0 163.1 97.9 162.9 106.9 163.2C120.1 163.8 125.9 165.5 135.8 172.0C142.4 176.2 157.0 189.6 157.0 191.4C157.0 192.0 152.6 196.8 147.3 202.2L137.7 211.9L129.9 204.5C119.3 194.6 114.8 192.5 104.5 192.6C98.2 192.6 95.6 193.1 92.2 194.8C85.7 198.2 80.4 203.6 77.4 209.6C75.0 214.5 74.8 215.9 75.2 223.4C75.5 230.2 76.1 232.6 78.5 236.6C80.2 239.6 96.1 256.4 119.3 279.7L157.3 317.9L147.4 328.0L137.5 338.1L96.4 296.8ZM332.3 294.1L290.1 251.5L300.1 241.5L310.1 231.5L352.0 273.6C375.1 296.8 394.0 316.4 394.0 317.2C394.0 318.5 376.0 337.1 375.0 336.9C374.7 336.8 355.5 317.6 332.3 294.1ZM213.6 287.4L171.7 244.9L179.1 237.4C183.2 233.2 187.7 229.0 189.1 228.0L191.6 226.1L233.9 268.4L276.2 310.7L266.8 320.4C261.6 325.7 256.9 330.0 256.4 330.0C255.9 330.0 236.6 310.8 213.6 287.4ZM118.5 265.0L108.6 255.0L129.5 234.0C141.1 222.4 158.6 204.7 168.5 194.6C178.4 184.5 188.2 174.8 190.3 173.0L194.0 169.8L197.3 172.7C199.0 174.3 203.5 178.7 207.2 182.6L213.9 189.6L171.2 232.3L128.5 275.0L118.5 265.0ZM244.1 264.6L234.6 255.1L250.0 239.3C288.0 200.4 304.1 184.3 311.8 177.3L320.2 169.7L329.8 179.3L339.4 188.9L297.5 231.2C274.4 254.5 255.1 273.6 254.5 273.8C253.9 273.9 249.3 269.8 244.1 264.6ZM481.2 264.6C476.1 259.5 472.0 254.9 472.0 254.4C472.0 253.9 475.1 250.2 479.0 246.2C488.2 236.5 491.4 229.8 491.3 221.1C491.2 212.9 488.6 206.6 483.1 201.1C476.4 194.4 471.8 192.5 462.0 192.5C447.1 192.5 447.3 192.3 404.0 235.5C383.3 256.1 366.0 273.0 365.4 273.0C364.8 273.0 360.4 268.9 355.6 264.0L346.7 255.0L351.0 250.2C362.8 237.1 426.1 174.5 430.3 171.8C438.9 166.3 447.3 163.8 459.2 163.2C468.2 162.8 470.9 163.1 477.2 165.0C492.1 169.5 502.7 177.4 510.8 189.9C517.5 200.2 519.5 207.5 519.5 221.5C519.5 235.1 517.7 241.8 511.3 251.9C508.2 256.9 492.4 274.0 491.0 274.0C490.6 274.0 486.2 269.8 481.2 264.6ZM216.7 178.8C195.4 157.2 176.9 137.9 175.6 135.9C174.3 134.0 172.1 129.7 170.7 126.4C161.1 103.6 166.8 77.6 185.2 60.6C203.1 43.9 228.2 40.5 250.8 51.6C256.2 54.2 260.7 57.6 267.6 64.3L277.1 73.5L267.1 83.4L257.1 93.3L249.6 86.2C240.7 78.0 235.2 75.0 227.2 74.3C218.3 73.5 210.9 76.0 204.5 82.1C197.6 88.6 194.6 95.3 194.7 104.0C194.7 116.1 194.9 116.3 237.8 159.2L276.5 198.0L266.5 208.0C261.0 213.5 256.3 218.0 256.0 218.0C255.7 218.0 238.0 200.3 216.7 178.8ZM333.0 168.5L290.5 126.0L300.7 115.8L310.8 105.7L350.3 145.6C372.0 167.5 390.9 186.9 392.3 188.6L394.9 191.7L385.2 201.3L375.5 211.0L333.0 168.5ZM238.1 145.6C230.2 137.6 228.9 136.0 229.8 134.4C230.4 133.3 248.3 115.2 269.7 94.0C312.1 51.8 313.3 50.9 328.6 47.0C342.3 43.5 355.7 44.9 368.8 51.2C377.9 55.5 389.6 67.1 394.3 76.6C407.3 102.5 401.0 130.2 377.2 151.5L372.9 155.3L365.4 147.9C361.2 143.8 357.0 139.3 355.9 137.7L353.9 135.0L361.0 127.1C365.5 122.1 368.8 117.3 370.1 114.1C377.0 95.8 365.3 76.4 346.1 74.4C338.8 73.6 331.7 75.2 326.0 79.0C323.6 80.6 305.2 98.3 285.1 118.4C264.9 138.5 248.2 155.0 247.9 155.0C247.7 155.0 243.3 150.8 238.1 145.6Z"/></g>
+  <path fill="currentColor" d="M186.438 94.987L176.548 94.987Q168.072 94.987 164.010 91.102Q159.948 87.216 159.948 78.975L159.948 78.975L159.948 41.299L150.764 41.299L150.764 32.587L159.948 32.587L159.948 17.988L169.838 17.988L169.838 32.587L186.438 32.587L186.438 41.299L169.838 41.299L169.838 78.739Q169.838 82.978 171.721 84.626Q173.605 86.275 177.490 86.275L177.490 86.275L186.438 86.275L186.438 94.987Z M223.290 94.987L210.927 94.987L191.619 32.587L202.450 32.587L217.050 84.626L231.884 32.587L242.481 32.587L257.315 84.626L272.032 32.587L282.864 32.587L263.555 94.987L251.075 94.987L237.182 47.539L223.290 94.987Z M303.350 94.987L293.460 94.987L293.460 32.587L303.350 32.587L303.350 94.987ZM303.585 22.815L293.225 22.815L293.225 11.277L303.585 11.277L303.585 22.815Z M330.665 94.987L320.775 94.987L320.775 32.587L329.841 32.587L330.076 43.772Q332.548 37.296 337.670 34.235Q342.792 31.174 349.267 31.174L349.267 31.174Q356.449 31.174 361.099 34.353Q365.750 37.532 368.046 42.889Q370.342 48.246 370.342 54.839L370.342 54.839L370.342 94.987L360.452 94.987L360.452 57.665Q360.452 48.952 357.332 44.419Q354.212 39.887 347.148 39.887L347.148 39.887Q339.966 39.887 335.315 44.419Q330.665 48.952 330.665 57.665L330.665 57.665L330.665 94.987Z M412.138 96.400L412.138 96.400Q403.425 96.400 397.009 92.397Q390.592 88.394 387.060 81.035Q383.528 73.677 383.528 63.787L383.528 63.787Q383.528 53.897 387.060 46.598Q390.592 39.298 397.009 35.236Q403.425 31.174 412.138 31.174L412.138 31.174Q422.970 31.174 430.034 36.767Q437.098 42.359 438.629 52.838L438.629 52.838L428.268 53.544Q427.208 47.304 422.852 43.948Q418.496 40.593 412.138 40.593L412.138 40.593Q403.543 40.593 398.716 46.774Q393.889 52.955 393.889 63.787L393.889 63.787Q393.889 74.619 398.716 80.800Q403.543 86.981 412.138 86.981L412.138 86.981Q418.496 86.981 422.852 83.449Q427.208 79.917 428.268 72.853L428.268 72.853L438.629 73.559Q437.098 83.920 430.034 90.160Q422.970 96.400 412.138 96.400Z M467.474 96.400L467.474 96.400Q457.819 96.400 452.109 91.926Q446.399 87.452 446.399 79.446L446.399 79.446Q446.399 71.440 451.109 66.848Q455.818 62.256 466.061 60.373L466.061 60.373L488.195 56.252Q488.195 40.593 473.361 40.593L473.361 40.593Q466.885 40.593 463.118 43.478Q459.350 46.362 457.937 51.778L457.937 51.778L447.459 50.954Q449.225 42.124 455.995 36.649Q462.764 31.174 473.361 31.174L473.361 31.174Q485.370 31.174 491.727 37.944Q498.085 44.714 498.085 56.605L498.085 56.605L498.085 82.389Q498.085 86.275 501.382 86.275L501.382 86.275L503.854 86.275L503.854 94.987Q502.441 95.222 500.087 95.222L500.087 95.222Q494.671 95.222 491.904 93.044Q489.137 90.866 488.431 85.921L488.431 85.921L488.313 85.333Q485.958 90.160 480.189 93.280Q474.420 96.400 467.474 96.400ZM468.416 87.687L468.416 87.687Q477.835 87.687 483.015 82.389Q488.195 77.091 488.195 69.321L488.195 69.321L488.195 64.847L467.945 68.614Q461.587 69.792 459.173 72.205Q456.760 74.619 456.760 78.504L456.760 78.504Q456.760 82.860 459.880 85.274Q463.000 87.687 468.416 87.687Z M530.109 94.987L520.219 94.987L520.219 41.299L511.742 41.299L511.742 32.587L520.219 32.587L520.219 26.936Q520.219 19.989 524.222 15.692Q528.225 11.395 536.702 11.395L536.702 11.395L546.592 11.395L546.592 20.107L537.409 20.107Q533.759 20.107 531.934 22.108Q530.109 24.110 530.109 27.642L530.109 27.642L530.109 32.587L545.768 32.587L545.768 41.299L530.109 41.299L530.109 94.987Z M583.561 96.400L583.561 96.400Q574.731 96.400 568.315 92.397Q561.898 88.394 558.425 81.035Q554.952 73.677 554.952 63.787L554.952 63.787Q554.952 53.897 558.425 46.598Q561.898 39.298 568.197 35.236Q574.496 31.174 583.090 31.174L583.090 31.174Q591.214 31.174 597.454 35.001Q603.694 38.827 607.167 46.127Q610.641 53.426 610.641 63.905L610.641 63.905L610.641 66.848L565.312 66.848Q565.901 76.856 570.669 81.918Q575.438 86.981 583.561 86.981L583.561 86.981Q589.684 86.981 593.628 84.096Q597.572 81.212 599.102 76.502L599.102 76.502L609.699 77.327Q607.226 85.686 600.339 91.043Q593.451 96.400 583.561 96.400ZM565.312 58.136L565.312 58.136L599.809 58.136Q599.102 49.070 594.570 44.832Q590.037 40.593 583.090 40.593L583.090 40.593Q575.909 40.593 571.258 45.008Q566.607 49.423 565.312 58.136Z"/>
+</symbol></svg>
+<div class="board">
+
+  <header class="board-head">
+    <div>
+      <h1>Agents in Spaces · <em>storyboard</em></h1>
+      <p>The "one more thing" reveal for the legal launch, with NDA review as the hero. It plays straight after the Spaces for Lawyers section. v2 applies the 1 Dec review with the client and the follow-up call with product. Click a frame to see it full size.</p>
+    </div>
+    <div class="meta">~1:17 · 15 frames · storyboard v3 · 1 Dec 2026<br>Narrator speaks to the lawyer as "you"<br>Orange tags = waiting on an input or a decision</div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-title">The story</div>
+    <div class="cols3">
+      <div class="note">
+        <h3>In one line</h3>
+        <p><b>Add agents to your space.</b> They take the client's request and the NDA, do the preliminary work and return a clearly labelled readout. The client pays you for a written review, and you review, refine and sign off before anything goes back.</p>
+        <p>NDA review carries the film. Power of attorney and "Do I have a case?" show it isn't a one-off.</p>
+      </div>
+      <div class="note">
+        <h3>The three things it lands</h3>
+        <ul>
+          <li><b>You're always in charge.</b> The agent does the preliminary work, and nothing goes back without your sign-off (beats 4–9).</li>
+          <li><b>You can make money with it.</b> The client pays your fee inside your space. This is the wow moment (beats 6b–7).</li>
+          <li><b>It does more.</b> NDA review is one of many agents (beat 10).</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>What we don't claim</h3>
+        <ul>
+          <li><b>No autonomous legal opinion.</b> The readout always says AI-generated and preliminary.</li>
+          <li><b>Payments shown inside Spaces only.</b> Charging through a public lawyer profile is a regulatory grey area in India, so it isn't shown. One on-screen line says agents work across TwinCafe.</li>
+          <li><b>No real people or firms.</b> The advocate and both companies are fictional.</li>
+          <li><b>Sign-offs don't train the twin</b>, and there are no live-payment claims (test mode, no banner).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Voiceover · read-through (~160 words, calm and confident)</div>
+    <div class="cols2">
+      <div class="note vo-read">
+        <p><small>1</small>And there's one more thing.</p>
+        <p><small>2</small>What if your practice could start working before you even open the file?</p>
+        <p><small>3</small>Introducing Twin Agents. You add agents to your space, and they put your approach to work, while you stay in charge.</p>
+        <p><small>4</small>Here's how it works. Your client shares their NDA in your space, and the agent asks the questions you would ask.</p>
+        <p><small>5</small>Then it reads the NDA, checks every clause under Indian law, and compares it with your own sample redlines.</p>
+        <p><small>6a</small>Your client gets a preliminary readout straight away, clearly labelled, with the key issues flagged.</p>
+        <p><small>6b</small>When they want your written review, they pay your fee, right there in the space.</p>
+        <p><small>7</small>The request lands with you, already captured and structured: the document, the key issues, and a draft review.</p>
+        <p><small>8</small>You review it, refine it, and sign it off.</p>
+        <p><small>9</small>Your signed review goes straight back to your client.</p>
+        <p><small>9b</small>Before, an NDA took days. Your client sends it over, you ask about scope, you redline it, and the redlines go back and forth before the final review.</p>
+        <p><small>9c</small>With Twin Agents, the questions and the first pass are done before it reaches you, and your client already knows the issues. You do the final review.</p>
+        <p><small>9d</small>The same expert review, in a fraction of the time.</p>
+        <p><small>10</small>NDA review is just the start. The same space can draft a power of attorney, or help a client see whether they have a case. And you can build any agent your practice needs next.</p>
+        <p><small>11</small>Twin Agents. Your approach, put to work. Your judgment, always yours.</p>
+      </div>
+      <div class="note">
+        <h3>What changed in v3</h3>
+        <ul>
+          <li><b>Adv. Neha</b> replaces Priya Sharma.</li>
+          <li><b>Left nav on first entry only</b> (frame 4), matched to the staging app: Home, Connections (two people), Asked you, two spaces with Spaces for Lawyers selected, and the bottom group. Every later frame keeps the closed icon rail.</li>
+          <li><b>Real Space chrome</b> from the staging Space screen: header with "38 members · You're a member" (Neha sees "You're an admin") and ∞ Agents; date divider; the client's messages open with an <b>@space</b> chip; space replies carry a group badge and <b>Chime in</b>; the composer has B I U, "Message everyone in Spaces for Lawyers, or @space", a Public chip and the AI disclaimer.</li>
+          <li><b>"+ Add agent" tease</b> in frame 3.</li>
+          <li><b>Breadth at two speeds</b>: 10a swaps card to screen for the two real agents; 10b sweeps the 25 ideas into + Add agent.</li>
+          <li><b>VO 10</b> now ends "And you can build any agent your practice needs next." <b>Voice</b>: Alok.</li>
+        </ul>
+        <h3 style="margin-top:22px">Point of view (2 Dec)</h3>
+        <ul>
+          <li><b>One rule</b>: the narrator only talks to the lawyer ("you"); the client is always "your client". VO 4 and 6a now say "your client"; the 6c headline is "On its way to you, <em>pending review</em>".</li>
+          <li><b>Viewpoint pill</b> top-left on every screen: "Rohan · your client" or "Adv. Neha · you". It flips when the window changes sides.</li>
+        </ul>
+        <h3 style="margin-top:22px">What changed in v2</h3>
+        <ul>
+          <li><b>Set in Spaces for Lawyers.</b> Only the chrome changes: the left nav shows Spaces with Spaces for Lawyers selected, and the top bar says Spaces for Lawyers. The client asks the space, and the space replies.</li>
+          <li><b>Name: "Twin Agents"</b> (2 Dec feedback: the longer name was a mouthful).</li>
+          <li><b>Fictional advocate</b>: Adv. Neha, space admin. It stands in for the staging test account. <span class="flag">confirm name</span></li>
+          <li><b>Real-sounding companies</b>: Veridian Freight Analytics and Northstar Logistics, from the staging sample NDA, replace Alpha/Beta.</li>
+          <li><b>New order</b>: the request is typed first, the NDA is uploaded below it, then "Reading · Checking clauses under Indian law · Checking what's missing".</li>
+          <li><b>Readout restyled to the staging screen</b>: "NDA readout ready", a key-terms card, and Open readout opening the NDA readout PDF beside the chat, scrolling down to the flagged issues (6a).</li>
+          <li><b>Paid-review card</b>: a bold title naming the advocate, three bullets, then 🔒 Pay ₹1,000.00 (6b).</li>
+          <li><b>Razorpay payment-success beat</b>: recreated from the recording, with processing, a spinning coin with a speed-streak, then the green tick and the receipt, compressed to 3.5s (6b+).</li>
+          <li><b>One box after payment</b>: the readout, "Paid · Sent to" and Pending review sit together (6c, 7).</li>
+          <li><b>Lawyer side</b>: "organised" becomes "captured and structured", Pending review is a bold call to action, and clauses 3, 5 and 7 are expanded.</li>
+          <li><b>Back to the client</b>: the actual redlined PDF on the right (9).</li>
+          <li><b>Breadth</b> comes from the launch ideas list (10).</li>
+        </ul>
+        <h3 style="margin-top:22px">Open items</h3>
+        <ul>
+          <li><b>Sample NDA</b>: the readout layout now matches staging. When the sample NDA arrives, swap its real clauses into 6a, 7 and 9. <span class="flag">waiting</span></li>
+          <li><b>NDA intake widget screen</b> from eng. Beat 4 is a stand-in. <span class="flag">waiting</span></li>
+          <li><b>Redline PDF</b> is still in development, so it's mocked for the video. If asked at the event, the team answers verbally.</li>
+          <li><b>On Pay</b>: decided. Use the Razorpay sequence (6b+). The test-mode banner and the card-entry steps stay out.</li>
+          <li><b>Voice</b>: Alok - Professional Bank Advisor. Needs a fresh ElevenLabs key in legal-agents/.env. <span class="flag">waiting</span></li>
+          <li><b>"And any agent your practice needs next"</b> (10b): the agent builder is still in review. Confirm the line with Shivaarti. <span class="flag">confirm</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Storyboard · key frames <button class="btn-replay" id="replay">Replay reveals</button></div>
+    <div class="frames">
+
+      <!-- 1 -->
+      <div class="frame-wrap">
+        <h4>1 · Hook <small>0:00–0:03.5</small></h4>
+        <p>Serif line on the gradient, revealed word by word (P1 label speed). No logo yet. It's a pause, not a product shot.</p>
+        <p class="vo"><b>VO</b>And there's one more thing.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <div class="big p1" data-p1 style="position:absolute;left:0;right:0;top:440px;text-align:center">
+            <span class="w">And</span> <span class="w">there's</span> <span class="w">one</span> <span class="w">more</span> <em><span class="w">thing.</span></em>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="frame-wrap">
+        <h4>2 · The question <small>0:03.5–0:09</small></h4>
+        <p>Line 1 dims as line 2 arrives (dim-trail). A closed file icon sits under the text and stays shut.</p>
+        <p class="vo"><b>VO</b>What if your practice could start working before you even open the file?</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <div class="big p1" data-p1 style="position:absolute;left:0;right:0;top:330px;text-align:center">
+            <span class="w" style="color:rgba(22,20,26,.35)">What</span> <span class="w" style="color:rgba(22,20,26,.35)">if</span> <span class="w" style="color:rgba(22,20,26,.35)">your</span> <span class="w" style="color:rgba(22,20,26,.35)">practice</span> <span class="w" style="color:rgba(22,20,26,.35)">could</span> <span class="w" style="color:rgba(22,20,26,.35)">start</span> <span class="w" style="color:rgba(22,20,26,.35)">working…</span><br>
+            <em><span class="w">before</span> <span class="w">you</span> <span class="w">open</span> <span class="w">the</span> <span class="w">file?</span></em>
+          </div>
+          <svg style="position:absolute;left:910px;top:640px" width="100" height="120" viewBox="0 0 100 120" fill="none"><path d="M8 20a8 8 0 0 1 8-8h26l10 12h32a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#fff" stroke="#16141A" stroke-opacity=".25" stroke-width="2"/><path d="M26 62h48M26 78h32" stroke="#16141A" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/></svg>
+        </div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="frame-wrap">
+        <h4>3 · Introducing Twin Agents <small>0:09–0:18</small></h4>
+        <p>The Spaces for Lawyers card pops in with its admin, then three agents clip onto it one at a time on "add agents to your space". The dashed "+ Add agent" slot sells the "add". Inside it, a dim placeholder cycles Lease review → Legal notice → Will → Moot partner (450ms each): a seed that pays off in 10b. The logo arrives top-right, and the cross-platform line sits underneath.</p>
+        <p class="vo"><b>VO</b>Introducing Twin Agents. You add agents to your space, and they put your approach to work, while you stay in charge.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Introducing <em>Twin Agents</em></div>
+          <svg width="1920" height="1080" style="position:absolute;inset:0;z-index:5"><g stroke="#C9B6E4" stroke-width="3" fill="none" stroke-dasharray="6 8">
+            <path d="M660 470 C 560 450, 500 420, 470 400"/><path d="M660 600 C 560 620, 520 650, 480 690"/><path d="M1260 470 C 1360 450, 1420 420, 1450 400"/><path d="M1260 600 C 1360 620, 1400 650, 1440 690"/></g></svg>
+          <div class="tw-card">
+            <div class="tw-id"><div class="bigav sq">LS</div><b>Spaces for Lawyers</b><span>Space admin · Adv. Neha</span></div>
+          </div>
+          <div class="agent" style="left:150px;top:330px"><i>§</i><div>NDA review<small>Indian law</small></div></div>
+          <div class="agent" style="left:110px;top:650px"><i>✎</i><div>Power of attorney<small>&amp; affidavit drafting</small></div></div>
+          <div class="agent" style="left:1450px;top:330px"><i>?</i><div>Do I have a case?<small>Client intake</small></div></div>
+          <div class="agent add" style="left:1440px;top:665px"><i style="background:transparent;color:#5b5560">+</i><div>Add agent<small style="opacity:.5">Lease review…</small></div></div>
+          <div style="position:absolute;left:0;right:0;top:840px;text-align:center;font:500 26px var(--f-ui);color:#3f3a44">Agents work across TwinCafe. <b style="color:var(--ink)">These are built for lawyers, in Spaces.</b></div>
+          <div class="ph-tag">CONFIRM · NAME "AGENTS IN SPACES FOR LAWYERS" · ADVOCATE NAME IS A PLACEHOLDER</div>
+        </div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="frame-wrap">
+        <h4>4 · The client asks, the agent captures the details <small>0:18–0:25</small></h4>
+        <p>Camera pushes into the space card and it dissolves into the twincafe.com window, inside Spaces for Lawyers. The TwinCafe left nav (matched to staging) shows Spaces → <b>Spaces for Lawyers</b> selected: this is the only frame with the nav. The cursor clicks it and the nav collapses into the closed icon rail that every later frame keeps, as the real app does. The request is typed first. The space replies with the intake questions, the chips get picked, and the NDA is uploaded at the bottom of the form.</p>
+        <p class="vo"><b>VO</b>Here's how it works. Your client shares their NDA in your space, and the agent asks the questions you would ask.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">The agent <em>gathers</em> the details</div>
+          <div class="bw" style="top:168px;height:886px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app nav">
+              <div class="topr" data-topr></div>
+              <div class="sb" data-sb></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col">
+                  <div class="ddv">1 December</div>
+                  <div class="umsg"><span class="av sm cl">RM</span><div><div class="nm">Rohan Mehta</div><div class="ubub"><span class="at">@space</span> I need my NDA reviewed under Indian law<span class="t">9:12</span></div></div></div>
+                  <div class="trow"><div class="av sm sp">LS</div><div style="flex:1">
+                    <div class="nm">Spaces for Lawyers' Twin</div>
+                    <div class="card" style="margin-top:4px">
+                      <div class="ey">NDA review (Indian jurisdiction) · A few quick questions</div>
+                      <div class="q">Which side are you on?</div>
+                      <div class="seg"><span>Disclosing</span><span class="on">Receiving</span><span>Both</span></div>
+                      <div class="q">Whose draft is it?</div>
+                      <div class="seg"><span>Ours</span><span class="on">The other side's</span></div>
+                      <div class="q">Anything worrying you?</div>
+                      <div class="ta">The penalty clause and the non-compete</div>
+                      <div class="q">Upload your NDA</div>
+                      <div class="fchip" style="margin:4px 0 0"><span class="pdf">PDF</span>Veridian_Northstar_Mutual_NDA.pdf <span style="color:#157F45">✓</span></div>
+                    </div>
+                  </div></div>
+                </div>
+                <div class="comp">Ask Spaces for Lawyers…</div>
+              </div>
+            </div></div>
+          </div>
+          <svg class="cursor" style="left:950px;top:752px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">UI STAND-IN · NDA INTAKE WIDGET SCREEN COMING FROM ENG</div>
+        </div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="frame-wrap">
+        <h4>5 · The agent does the groundwork <small>0:25–0:30.5</small></h4>
+        <p>The form collapses to "Your answers · 3 · NDA attached", and the checklist ticks through: reading the document, checking clauses under Indian law, checking what's missing. A card slides in at bottom left with what the advocate set up in the agent builder.</p>
+        <p class="vo"><b>VO</b>Then it reads the NDA, checks every clause under Indian law, and compares it with your own sample redlines.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Then it does the <em>groundwork</em></div>
+          <div class="bw"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col">
+                  <div class="umsg"><span class="av sm cl">RM</span><div><div class="nm">Rohan Mehta</div><div class="ubub"><span class="at">@space</span> I need my NDA reviewed under Indian law<span class="t">9:12</span></div></div></div>
+                  <div class="mine"><span class="ans">✓ Your answers · 3 · NDA attached · <a>View</a></span></div>
+                  <div class="card">
+                    <div class="ey">NDA review (Indian jurisdiction)</div>
+                    <h6>Reading your NDA</h6>
+                    <div class="chk">✓ Reading the document</div>
+                    <div class="chk">✓ Checking clauses under Indian law</div>
+                    <div class="chk"><span class="sp"></span> Checking what's missing</div>
+                  </div>
+                  <div class="trow"><div class="av sm sp">LS</div><div><div class="nm">Spaces for Lawyers' Twin</div><div class="rcard">Thanks, I have your answers and your NDA. I'm preparing your readout now.<span class="t">9:13</span><br><span class="chime">💬 Chime in</span></div></div></div>
+                </div>
+                <div class="comp">Ask Spaces for Lawyers…</div>
+              </div>
+            </div></div>
+          </div>
+          <div class="ecard" style="left:110px;top:640px;width:500px"><div class="eb">Set up by Adv. Neha</div>
+            <ul><li><i>1</i>Her brief and guardrails</li><li><i>2</i>A sample NDA with her redlines</li><li><i>3</i>Indian law, her fee, her turnaround</li></ul></div>
+        </div></div>
+      </div>
+
+      <!-- 6a -->
+      <div class="frame-wrap">
+        <h4>6a · Clearly marked preliminary <small>0:30.5–0:35</small></h4>
+        <p>Matches the staging screen. "NDA readout ready" appears, then the readout card with its key terms and an <b>AI-generated · Preliminary</b> tag (new). The cursor clicks <b>Open readout</b>, and the NDA readout PDF opens in the side panel. It scrolls from the key terms down to the flagged issues.</p>
+        <p class="vo"><b>VO</b>Your client gets a preliminary readout straight away, clearly labelled, with the key issues flagged.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Clearly marked <em>preliminary</em></div>
+          <div class="bw"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col" style="left:22px;transform:none;width:420px">
+                  <div class="meta" style="margin:2px 0 8px">ⓘ NDA readout ready</div>
+                  <div class="card" style="padding:14px 16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center"><div class="ey">NDA review (Indian jurisdiction)</div><span class="tagai">✦ AI-generated · Preliminary</span></div>
+                    <h6>Your NDA readout</h6>
+                    Mutual NDA for a supply-chain software partnership. You are the receiving side.
+                    <div class="kv" style="padding:8px 12px"><div><span>Document</span>Mutual Non-Disclosure Agreement</div><div><span>Parties</span>Veridian Freight Analytics Pvt. Ltd. and Northstar Logistics Systems Ltd.</div><div><span>Issues flagged</span>5, for your lawyer to review</div></div>
+                    <div style="text-align:right;margin-top:8px"><span class="btn-s hl" style="font-size:12px;padding:7px 13px">Open readout</span></div>
+                  </div>
+                </div>
+                <div class="rdp">
+                  <div class="rdp-h"><div><b>NDA readout.pdf</b><span>2 pages · 10 KB</span></div><div class="ic">⤓ &nbsp; ✕</div></div>
+                  <div class="rdp-pg">
+                    <div class="ey">NDA review (Indian jurisdiction) · Dec 1</div>
+                    <h3>NDA readout</h3>
+                    <p>Mutual NDA for a supply-chain software integration partnership, addressed to the receiving side.</p>
+                    <h4>Key terms</h4>
+                    <div class="kt"><span>Parties</span>Veridian Freight Analytics Pvt. Ltd. and Northstar Logistics Systems Ltd.</div>
+                    <div class="kt"><span>Receiving party</span>Northstar Logistics Systems Ltd.</div>
+                    <div class="kt"><span>Purpose</span>Evaluating a supply-chain software integration partnership</div>
+                    <div class="kt"><span>Confidential information</span>Route-optimisation algorithms, telemetry datasets, pricing models</div>
+                    <h4>Flagged for review · 5</h4>
+                    <div class="iss"><b>Clause 3 · Non-compete <span class="sev">High</span></b>Two-year restraint across India. Likely void under section 27.</div>
+                    <div class="iss"><b>Clause 5 · Governing law <span class="sev">High</span></b>English law and London courts.</div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <svg class="cursor" style="left:780px;top:686px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div class="ph-tag">LAYOUT FROM THE STAGING READOUT SCREEN · SWAP IN THE SAMPLE NDA'S REAL TERMS</div>
+        </div></div>
+      </div>
+
+      <!-- 6b -->
+      <div class="frame-wrap">
+        <h4>6b · Your opinion, paid for <small>0:35–0:38.5</small></h4>
+        <p>The panel closes. Under the readout comes the paid-review card, styled like staging: a bold title naming the advocate as space admin, three bullets that sell what the client gets, the reply time, and <b>🔒 Pay ₹1,000.00</b>. A card on the right shows the advocate sets the fee. The cursor clicks Pay.</p>
+        <p class="vo"><b>VO</b>When they want your written review, they pay your fee, right there in the space.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Your opinion, <em>paid for</em></div>
+          <div class="bw"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col">
+                  <div class="card" style="padding:14px 16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center"><div class="ey">NDA review (Indian jurisdiction)</div><span class="tagai">✦ AI-generated · Preliminary</span></div>
+                    <h6>Your NDA readout</h6>
+                    <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--ui-ink-2)">5 issues flagged for your lawyer</span><span class="btn-s">Open readout</span></div>
+                  </div>
+                  <div class="card" style="padding:14px 16px">
+                    <div class="ey">NDA review (Indian jurisdiction)</div>
+                    <h6 style="font-size:14px">Get a written review from Adv. Neha, space admin</h6>
+                    <ul class="bl" style="color:var(--ui-ink)"><li>A written review of your NDA</li><li>An answer to each suggested question</li><li>A PDF of the redlines to take to the other side</li></ul>
+                    <div style="font-size:11px;color:var(--ui-ink-2);margin-top:6px">Adv. Neha replies within 3 business days.</div>
+                    <div style="text-align:right;margin-top:8px"><span class="btn-p" style="font-size:12.5px;padding:8px 14px">🔒 Pay ₹1,000.00</span></div>
+                  </div>
+                </div>
+                <div class="comp">Ask Spaces for Lawyers…</div>
+              </div>
+            </div></div>
+          </div>
+          <div class="ecard" style="left:1420px;top:640px;width:420px"><div class="eb">Set by you</div>
+            <ul><li><i>1</i>Your fee</li><li><i>2</i>Your turnaround</li><li><i>3</i>Paid to you, in your space</li></ul></div>
+          <svg class="cursor" style="left:1300px;top:716px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div></div>
+      </div>
+
+      <!-- 6r -->
+      <div class="frame-wrap">
+        <h4>6b+ · Razorpay checkout, payment successful <small>0:38.5–0:42 · live loop</small></h4>
+        <p>Recreated from the staging recording (nda-full, 1:24–1:38) and compressed from about 12s to 3.5s. The checkout sheet rises over the dimmed space, shows <b>Processing your payment</b> (0.5s), then <b>Confirming Payment</b>: the gold coin spins and a blue speed-streak shoots in behind it (1.2s). It flips to the green <b>Payment Successful</b> sheet: the check badge pops, sparks burst out, and the TwinCafe ₹1,000 receipt slides up (1.8s). The card-entry and "Authenticating" steps are cut. This frame plays the loop.</p>
+        <p class="vo"><b>VO</b>(the VO line from 6b finishes over the coin; a music hit lands on the green)</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Your opinion, <em>paid for</em></div>
+          <div class="bw"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col">
+                  <div class="card"><div class="ey">NDA review (Indian jurisdiction)</div><h6>Your NDA readout</h6><span style="color:var(--ui-ink-2)">5 issues flagged for your lawyer</span></div>
+                  <div class="card"><div class="ey">NDA review (Indian jurisdiction)</div><h6 style="font-size:14px">Get a written review from Adv. Neha, space admin</h6><div style="text-align:right"><span class="btn-p">🔒 Pay ₹1,000.00</span></div></div>
+                </div>
+              </div>
+            </div></div>
+            <div class="rzp-dim"></div>
+          </div>
+          <div class="rzp">
+            <div class="rzp-h"><span>←</span><i class="lt"><svg viewBox="0 0 122 120" width="26" height="26"><use href="#tc-logo" width="615.82" height="120"/></svg></i><b>TwinCafe</b><span class="u">◉</span></div>
+            <div class="rzp-s proc">
+              <h5>Processing your payment</h5><p>This will only take a few seconds.</p>
+              <div class="coin sm"></div>
+              <div class="cxl">Cancel</div>
+            </div>
+            <div class="rzp-s conf">
+              <h5>Confirming Payment</h5><p>This will only take a few seconds.</p>
+              <div class="streak"></div><div class="coin"></div>
+              <div class="sec">Secured by <b>Razorpay</b></div>
+            </div>
+            <div class="rzp-s succ">
+              <p class="rd">You will be redirected in 5 seconds</p>
+              <h5>Payment Successful</h5>
+              <div class="badge"><div class="ray" style="--a:0deg"></div><div class="ray" style="--a:45deg"></div><div class="ray" style="--a:90deg"></div><div class="ray" style="--a:135deg"></div><div class="ray" style="--a:180deg"></div><div class="ray" style="--a:225deg"></div><div class="ray" style="--a:270deg"></div><div class="ray" style="--a:315deg"></div>
+                <div class="ring"><svg viewBox="0 0 24 24" width="44" height="44"><path class="tick" d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div class="rcpt"><div class="r1"><b>TwinCafe</b><b>₹1,000</b></div><div class="r2">Dec 1, 2026, 9:14 PM</div><div class="r2">Card &nbsp;|&nbsp; <span style="color:#111">pay_Q4xTk7mN2bLs9V ⧉</span></div><div class="r3">ⓘ Visit razorpay.com/support for queries</div></div>
+              <div class="sec w">Secured by <b>Razorpay</b></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 6c -->
+      <div class="frame-wrap">
+        <h4>6c · Paid, and waiting for the lawyer <small>0:42–0:44.5</small></h4>
+        <p>Everything folds into <b>one box</b>: the readout, "Paid ₹1,000 · Sent to Adv. Neha" and a bold <b>Pending review</b> status. No VO; the music hit from Pay carries it.</p>
+        <p class="vo"><b>VO</b>(music hit, no line)</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">On its way to you, <em>pending review</em></div>
+          <div class="bw"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col">
+                  <div class="mine"><span class="ans">✓ Your answers · 3 · NDA attached</span></div>
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center"><div class="ey">NDA review (Indian jurisdiction)</div><span class="pend lg"><i></i>Pending review</span></div>
+                    <h6>Your NDA readout</h6>
+                    Mutual NDA for a supply-chain software partnership. You are the receiving side.
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="ey">5 issues flagged</span><span class="btn-s">Open readout ›</span></div>
+                    <div class="hr"></div>
+                    <div class="meta" style="color:var(--ui-ink)">▭ <b style="font-weight:600">Paid ₹1,000</b> · Sent to Adv. Neha</div>
+                    <div class="meta">⏱ Her written review arrives within 3 days</div>
+                  </div>
+                </div>
+                <div class="comp">Ask Spaces for Lawyers…</div>
+              </div>
+            </div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 7 -->
+      <div class="frame-wrap">
+        <h4>7 · It lands with the lawyer, captured and structured <small>0:44.5–0:50.5</small></h4>
+        <p><b>Morph</b>: the window slides right and becomes the advocate's view; the headline moves to the left. One box: the client, Paid · Sent to you, a bold <b>Pending review</b> button, and the issues already expanded clause by clause. Three items tick in on the VO's nouns.</p>
+        <p class="vo"><b>VO</b>The request lands with you, already captured and structured: the document, the key issues, and a draft review.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="side-head" style="left:130px;top:250px">Everything captured,<br><em>structured</em></div>
+          <div class="ecard" style="left:130px;top:520px;width:520px"><div class="eb">Ready for your review</div>
+            <ul><li><i>✓</i>The document</li><li><i>✓</i>The key issues</li><li><i>✓</i>A draft review</li></ul></div>
+          <div class="bw r"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr="admin"></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="admin"></div>
+                <div class="col" style="width:560px;top:50px">
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <div class="trow" style="margin:0"><div class="av sm cl">RM</div><div><div class="nm" style="margin:0">NDA review (Indian jurisdiction)</div><div class="ey">Veridian_Northstar_Mutual_NDA.pdf</div></div></div>
+                      <span class="btn-p" style="background:#B45309;font-size:12.5px;padding:8px 14px">● Pending review · Start</span>
+                    </div>
+                    <div class="meta" style="margin-top:8px">▭ Paid ₹1,000 · Nov 30 · Sent to you &nbsp; ✎ Draft review written</div>
+                    <div class="hr"></div>
+                    <div class="ey" style="margin-bottom:6px">Issues identified · 5 &nbsp;·&nbsp; Client questions · 2</div>
+                    <div class="iss"><b>Clause 3 · Non-compete <span class="sev">High</span></b>Two-year restraint across India. Likely void under section 27.<div class="pr">Draft: delete the clause.</div></div>
+                    <div class="iss"><b>Clause 5 · Governing law <span class="sev">High</span></b>English law, London courts.<div class="pr">Draft: Indian law, courts at Mumbai.</div></div>
+                    <div class="iss" style="margin:0"><b>Clause 7 · Liquidated damages <span class="sev">High</span></b>₹50 lakh per breach, one-way.<div class="pr">Draft: mutual, actual losses only.</div></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="frame-wrap">
+        <h4>8 · You review. Refine. Sign off. <small>0:50.5–0:55.5</small></h4>
+        <p>Three words land on the left, one per beat. Each lights up as its action happens in the window: <b>Review</b> opens Clause 3, <b>Refine</b> types an edit into the proposed wording, and <b>Sign off</b> clicks Approve and send.</p>
+        <p class="vo"><b>VO</b>You review it, refine it, and sign it off.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="side-head" style="left:130px;top:300px;font-size:108px;line-height:1.15"><span class="dim">You review.</span><br><span class="dim">Refine.</span><br><em>Sign off.</em></div>
+          <div class="bw r"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr="admin"></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="admin"></div>
+                <div class="col" style="width:540px">
+                  <div class="card">
+                    <h6>Clause 3: Non-compete</h6>
+                    <div class="seg"><span class="on">Use redline</span><span>Fine as is</span><span>Note only</span></div>
+                    <div class="q">Original wording</div>
+                    <div class="ta" style="color:var(--ui-ink-2)">3. Non-compete. For a period of two years after termination, the Receiving Party shall not engage in any business that competes with the Disclosing Party anywhere in India.</div>
+                    <div class="q">Proposed wording</div>
+                    <div class="ta">3. Non-compete. <del>For a period of two years…</del> <ins>Deleted. Nothing in this Agreement restricts either party from carrying on its lawful business after termination, subject to clause 4 (confidentiality).</ins><span class="caret"></span></div>
+                  </div>
+                  <div class="card">
+                    <h6>Client questions</h6>
+                    <div class="q" style="margin-top:0">Does Clause 3 hold up in India?</div>
+                    <div style="color:var(--ui-ink-2)">Not as written. A post-termination non-compete is likely void under section 27 of the Indian Contract Act…</div>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><span class="btn-s">Hide</span><span class="btn-p">Approve and send</span></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <svg class="cursor" style="left:1592px;top:782px" viewBox="0 0 24 24"><path d="M4 2l15 8.5-6.5 1.8L9.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div></div>
+      </div>
+
+      <!-- 9 -->
+      <div class="frame-wrap">
+        <h4>9 · Back to the client, signed off <small>0:55.5–1:00.5</small></h4>
+        <p><b>Morph back</b>: the window centres on the client's chat in the space. The box turns green with <b>Reviewed by Adv. Neha</b>, and the actual PDF opens on the right: her letterhead, the redlines, her sign-off.</p>
+        <p class="vo"><b>VO</b>Your signed review goes straight back to your client.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Back to your client, <em>signed off</em></div>
+          <div class="bw"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col" style="left:28px;transform:none;width:370px">
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center"><div class="ey">NDA review (Indian jurisdiction)</div><span class="meta ok" style="font-weight:600">✓ Reviewed</span></div>
+                    <h6>My review of your NDA</h6>
+                    <div class="trow" style="margin-bottom:6px"><div class="av sm">N</div><div><div class="nm" style="margin:0">Adv. Neha</div><div class="ey">Space admin</div></div></div>
+                    Sign with changes. Clauses 3, 5 and 7 are the main issues for you under Indian law…
+                    <div class="hr"></div>
+                    <div class="meta">▭ Paid ₹1,000 · Sent to Adv. Neha</div>
+                    <div class="fchip" style="margin:6px 0 0"><span class="pdf">PDF</span>NDA_review_Veridian_Northstar.pdf</div>
+                  </div>
+                </div>
+                <div class="pdfp doc"><div class="ph"><span>NDA_review_Veridian_Northstar.pdf</span><span style="color:var(--ui-ink-3)">Page 1 of 3</span></div>
+                  <div class="pg">
+                    <div class="lh"><b>Adv. Neha</b><span>Spaces for Lawyers · 1 Dec 2026</span></div>
+                    <h5>Review: Mutual NDA, Veridian Freight Analytics and Northstar Logistics</h5>
+                    <div style="color:var(--ui-ink-2)">Recommendation: <b style="color:var(--ui-ink)">sign with changes.</b></div>
+                    <div class="q">Clause 3 · Non-compete</div>
+                    <div class="rl"><del>For two years after termination, the Receiving Party shall not engage in any competing business anywhere in India.</del> <ins>Deleted.</ins></div>
+                    <div class="q">Clause 5 · Governing law</div>
+                    <div class="rl">This Agreement is governed by the laws of <del>England</del> <ins>India</ins>, and the courts at <del>London</del> <ins>Mumbai</ins> have jurisdiction.</div>
+                    <div class="q">Clause 7 · Liquidated damages</div>
+                    <div class="rl"><del>₹50,00,000 per breach, payable by the Receiving Party.</del> <ins>Each party is liable for actual, proven losses.</ins></div>
+                    <div class="sig"><b>Neha</b><span>Reviewed and signed off by<br>Adv. Neha</span></div>
+                  </div></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="ph-tag">MOCKED · THE REDLINE PDF IS STILL IN DEVELOPMENT</div>
+        </div></div>
+      </div>
+
+      <!-- 9b · before -->
+      <div class="frame-wrap">
+        <h4>9b · Before: one NDA, days of work <small>new · ~6s</small></h4>
+        <p>The window shrinks away and five step cards deal in left to right, one per phrase of the VO (P1 pace, 90ms stagger inside each card). The cards sit in a cooler, desaturated tint (P20: the old way is a little grey). Each has a small moment of friction: the NDA buried under 47 unread, a scope question with "2 days later" and no reply, 2h 40m on a first pass, redlines on round 4, then an unpaid invoice. A day chip in each corner counts the time building up. Nothing moves once a card has landed.</p>
+        <p class="vo"><b>VO</b>Before, an NDA took days. Your client sends it over, you ask about scope, you redline it, and the redlines go back and forth before the final review.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Before: one NDA, <em>days of work</em></div>
+          <div class="ba-row">
+            <div class="ba-card bf">
+              <div class="ba-vig"><div class="vg-badge">Inbox <em>47</em></div><span class="ba-when">Day 1</span>
+                <div class="vg-pad">
+                  <div class="vg-mail"><div class="d"></div><div class="ln"><b>Accounts</b><span>Invoice reminder for October</span></div></div>
+                  <div class="vg-mail"><div class="d"></div><div class="ln"><b>Court registry</b><span>Listing for 4 Dec, Court 12</span></div></div>
+                  <div class="vg-mail" style="box-shadow:0 0 0 2px #C4677F"><div class="d" style="background:url(assets/people/avatar/rohan.jpg) center/cover"></div><div class="ln"><b>Rohan Mehta</b><span>📎 Fwd: NDA for review, urgent</span></div></div>
+                  <div class="vg-mail"><div class="d"></div><div class="ln"><b>Bar association</b><span>Annual dues and elections</span></div></div>
+                </div></div>
+              <div class="ba-step">STEP 1</div><div class="ba-t">Your client sends the NDA</div>
+              <div class="ba-pain"><i>!</i>Buried in your inbox</div>
+            </div>
+            <div class="ba-card bf">
+              <div class="ba-vig"><span class="ba-when">Day 1–3</span>
+                <div class="vg-pad" style="top:44px">
+                  <div class="vg-bub">Quick questions first: which side are you on, and what's the term?</div><div class="vg-ts">Mon 10:14</div>
+                  <div class="vg-gap">2 days later</div>
+                  <div class="vg-bub">Just following up on my questions about the NDA.</div><div class="vg-ts">Wed 18:02 · Seen</div>
+                </div></div>
+              <div class="ba-step">STEP 2</div><div class="ba-t">You ask about scope and follow up</div>
+              <div class="ba-pain"><i>!</i>Waiting on answers</div>
+            </div>
+            <div class="ba-card bf">
+              <div class="ba-vig"><span class="ba-when">⏱ 2h 40m</span>
+                <div class="vg-doc"><div class="l"></div><div class="x"></div><div class="ins" style="width:70%"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="x" style="width:90%"></div><div class="ins" style="width:55%"></div><div class="l"></div><div class="x"></div><div class="l" style="width:60%"></div><div class="ins" style="width:75%"></div><div class="l"></div><div class="x" style="width:70%"></div><div class="l" style="width:85%"></div></div></div>
+              <div class="ba-step">STEP 3</div><div class="ba-t">You redline it from scratch</div>
+              <div class="ba-pain"><i>!</i>Hours on a first pass</div>
+            </div>
+            <div class="ba-card bf">
+              <div class="ba-vig"><span class="ba-when">Day 4–6</span>
+                <div class="vg-pad" style="top:46px">
+                  <div class="vg-file"><span class="ic">DOC</span>NDA_redlines_v1<span class="ar">→ client</span></div>
+                  <div class="vg-file"><span class="ic">DOC</span>NDA_v2_comments<span class="ar">← client</span></div>
+                  <div class="vg-file"><span class="ic">DOC</span>NDA_redlines_v3<span class="ar">→ client</span></div>
+                  <div class="vg-file" style="box-shadow:0 0 0 2px #C4677F"><span class="ic">DOC</span>NDA_v4_FINAL(2)<span class="ar">← client</span></div>
+                  <div class="vg-gap" style="margin-top:10px">Round 4</div>
+                </div></div>
+              <div class="ba-step">STEP 4</div><div class="ba-t">The redlines go back and forth</div>
+              <div class="ba-pain"><i>!</i>Round after round</div>
+            </div>
+            <div class="ba-card bf">
+              <div class="ba-vig"><span class="ba-when">Day 6</span>
+                <div class="vg-pad" style="top:46px">
+                  <div class="vg-sig">Neha</div><div class="vg-sigl">Final review · Adv. Neha</div>
+                  <div class="vg-inv"><span>Invoice · ₹1,000</span><b>Unpaid · 14 days</b></div>
+                </div></div>
+              <div class="ba-step">STEP 5</div><div class="ba-t">Final review</div>
+              <div class="ba-pain"><i>!</i>Then chasing the fee</div>
+            </div>
+          </div>
+          <div class="ph-tag">ILLUSTRATIVE TIMINGS · CONFIRM DAY COUNTS WITH THE TEAM</div>
+        </div></div>
+      </div>
+
+      <!-- 9c · after -->
+      <div class="frame-wrap">
+        <h4>9c · With Twin Agents, the same five steps <small>new · ~6s</small></h4>
+        <p>On "With Twin Agents", each card flips on its vertical axis (P4, ~330ms, 90ms stagger) into the same layout, warm and in full colour. Steps 2–4 get a dark-pink <b>Agent</b> pill, and a pink band slides in under them: <b>Twin Agent · done before it reaches you</b>. Step 1 keeps a white <b>Client</b> pill and step 5 a white <b>You</b> pill, so the lawyer still owns the final review. The friction lines turn into the good lines.</p>
+        <p class="vo"><b>VO</b>With Twin Agents, the questions and the first pass are done before it reaches you, and your client already knows the issues. You do the final review.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Now, with <em>Twin Agents</em></div>
+          <div class="ba-row">
+            <div class="ba-card">
+              <div class="ba-vig"><span class="ba-who ba-pill wh">Client</span><span class="ba-when">Instant</span>
+                <div class="vg-pad" style="top:52px">
+                  <div class="vg-chat"><div class="av" style="background-image:url(assets/people/avatar/rohan.jpg)"></div><div class="bx"><div class="nm">Rohan Mehta</div>Can you review this NDA before we sign?<div class="vg-pdf"><span class="ic">PDF</span>NDA_Veridian_Northstar.pdf</div></div></div>
+                </div></div>
+              <div class="ba-step">STEP 1</div><div class="ba-t">Your client shares it in your space</div>
+              <div class="ba-good"><i>✓</i>Arrives where you work</div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-vig"><span class="ba-who ba-pill ag">Agent</span><span class="ba-when">Minutes</span>
+                <div class="vg-pad" style="top:46px">
+                  <div class="vg-q">Which side are you on?</div><span class="vg-chip">✓ Receiving party</span>
+                  <div class="vg-q">What's the term?</div><span class="vg-chip">✓ 2 years</span>
+                  <div class="vg-q">Anything you're unsure about?</div><span class="vg-chip">✓ The non-compete</span>
+                </div></div>
+              <div class="ba-step">STEP 2</div><div class="ba-t">The agent asks your questions</div>
+              <div class="ba-good"><i>✓</i>Answered in minutes</div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-vig"><span class="ba-who ba-pill ag">Agent</span>
+                <div class="vg-doc" style="top:48px;bottom:52px;font-size:11px;line-height:1.5;color:#374151">
+                  <b style="font-size:11px">Clause 3 · Non-compete</b><br><span class="vg-del">Two years, anywhere in India</span> <span class="vg-insT">Deleted</span><br>
+                  <b style="font-size:11px">Clause 5 · Governing law</b><br><span class="vg-del">England</span> <span class="vg-insT">India</span><br>
+                  <b style="font-size:11px">Clause 7 · Damages</b><br><span class="vg-del">₹50,00,000 per breach</span> <span class="vg-insT">Actual losses</span></div>
+                <div class="vg-ok">✓ Draft review ready</div></div>
+              <div class="ba-step">STEP 3</div><div class="ba-t">The first pass is drafted for you</div>
+              <div class="ba-good"><i>✓</i>From your own redlines</div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-vig"><span class="ba-who ba-pill ag">Agent</span>
+                <div class="vg-pad" style="top:52px">
+                  <div class="vg-ro"><h6>NDA readout <span>Preliminary</span></h6>
+                    <div class="it">Non-compete is too broad</div><div class="it">Governing law is England</div><div class="it">Damages are one-sided</div><div class="it" style="color:#6B7280">+2 more flagged</div></div>
+                </div></div>
+              <div class="ba-step">STEP 4</div><div class="ba-t">Your client already knows the issues</div>
+              <div class="ba-good"><i>✓</i>Fewer rounds</div>
+            </div>
+            <div class="ba-card">
+              <div class="ba-vig"><span class="ba-who ba-pill wh">You</span><span class="ba-when">Same day</span>
+                <div class="vg-pad" style="top:46px">
+                  <div class="vg-sig">Neha</div><div class="vg-sigl">Reviewed and signed off · Adv. Neha</div>
+                  <div class="vg-inv"><span>Fee · ₹1,000</span><b style="color:#047857">✓ Paid upfront</b></div>
+                </div></div>
+              <div class="ba-step">STEP 5</div><div class="ba-t">You do the final review</div>
+              <div class="ba-good"><i>✓</i>Your judgment, signed</div>
+            </div>
+          </div>
+          <div class="ba-band" style="left:462px;width:996px"><span><b>Twin Agent</b> · done before it reaches you</span></div>
+          <div class="ba-side" style="left:122px;width:316px">Your client</div>
+          <div class="ba-side" style="left:1482px;width:316px">You</div>
+          <div class="ph-tag">ILLUSTRATIVE TIMINGS · CONFIRM WITH THE TEAM</div>
+        </div></div>
+      </div>
+
+      <!-- 9d · time saved -->
+      <div class="frame-wrap">
+        <h4>9d · The net result: time saved <small>new · ~4s</small></h4>
+        <p>The cards fold down into a single row of step pills (2–4 in pink). Two bars appear (P22, a calm version): the grey <b>Before</b> bar draws across to <b>Days</b>, then the pink <b>With Twin Agents</b> bar draws only a short way and lands on <b>Hours</b>. The pink bar holds, saturated, against the grey. No invented figures: labels stay "Days" and "Hours" unless the team gives real numbers.</p>
+        <p class="vo"><b>VO</b>The same expert review, in a fraction of the time.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">Same review. <em>A fraction of the time.</em></div>
+          <div class="ba-mini"><span>Client shares</span><span class="ag">Agent asks</span><span class="ag">Agent drafts</span><span class="ag">Client informed</span><span>You sign off</span></div>
+          <div class="ba-bars">
+            <div class="ba-cap">ONE NDA, FROM SHARED TO SIGNED</div>
+            <div class="ba-bl"><div class="lb">Before<small>Email, rounds, invoices</small></div><div class="ba-track"><div class="ba-fill bf">Days</div></div></div>
+            <div class="ba-bl"><div class="lb">With Twin Agents<small>One review from you</small></div><div class="ba-track"><div class="ba-fill af"></div><div class="ba-after">Hours</div></div></div>
+          </div>
+          <div class="ba-foot">Your time goes on <b>the final review</b>.</div>
+          <div class="ph-tag">CONFIRM · ADD REAL NUMBERS IF THE TEAM HAS THEM</div>
+        </div></div>
+      </div>
+
+      <!-- 10a -->
+      <div class="frame-wrap">
+        <h4>10a · Just the beginning: the two real agents <small>1:00.5–1:06</small></h4>
+        <p>The window shrinks to the left. On "Power of attorney drafts", a card slides in on the right, a glow runs from it to the window, and the window swaps to the POA screen (the blanks counter counts 0 → 25). On "Do I have a case?", the POA card slides up and dims, the case card arrives, and the window swaps to the case screen: <b>Worth pursuing but act fast</b> fills, and a red deadline tag pops in. The frame shows the second swap.</p>
+        <p class="vo"><b>VO</b>NDA review is just the start. The same space can draft a power of attorney, or help a client see whether they have a case.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">NDA review is just the <em>start</em></div>
+          <div class="bw" style="left:110px;top:220px;width:1040px;height:700px"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col" style="width:560px">
+                  <div class="umsg"><span class="av sm cl">RM</span><div><div class="nm">Rohan Mehta</div><div class="ubub"><span class="at">@space</span> My landlord kept my ₹1.2 lakh deposit after I moved out. Do I have a case?<span class="t">10:05</span></div></div></div>
+                  <div class="trow"><div class="av sm sp">LS</div><div style="flex:1"><div class="nm">Spaces for Lawyers' Twin</div>
+                    <div class="card" style="margin-top:4px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ey">Do I have a case? (Indian jurisdiction)</div><span class="tagai">✦ AI-generated · Preliminary</span></div>
+                      <h6>Your first view</h6>Security deposit of ₹1,20,000 withheld after move-out, with no deductions listed.
+                      <div class="seg"><span>Worth pursuing</span><span class="on">Worth pursuing but act fast</span><span>Weak as it stands</span></div>
+                      <span class="dl">⏱ Send notice within 30 days</span>
+                    </div></div></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <div class="glow-link" style="left:1150px;top:560px;width:120px"></div>
+          <div class="rail" style="top:250px">
+            <div class="uc ag dim"><i>✎</i><div><b>Power of attorney</b><span>Agent · Collects the facts, drafts the deed</span></div></div>
+            <div class="uc ag on"><i>?</i><div><b>Do I have a case?</b><span>Agent · Turns the client's story into a case brief</span></div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 10b -->
+      <div class="frame-wrap">
+        <h4>10b · …and any agent your practice needs <small>1:06–1:11 · live loop</small></h4>
+        <p>The window and cards fade out completely. Four rows of idea pills from the launch ideas list sweep across the empty stage in alternating directions (no row labels). Starred ideas are filled; three of them slow and brighten as they cross the centre. Then the rows slow, every pill flies into <b>+ Add agent</b> in the space's Agents panel, the window returns to full, and the button pulses: <b>+25</b>. The frame plays the sweep and shows the button the pills fly into.</p>
+        <p class="vo"><b>VO</b>And you can build any agent your practice needs next.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <svg class="tc-corner" viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg>
+          <div class="head">And any agent <em>you need next</em></div>
+          <div class="bw" style="left:110px;top:220px;width:1040px;height:700px;opacity:0;transform:scale(.92)"><div class="bw-bar"><div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">twincafe.com</div></div>
+            <div class="bw-body"><div class="app cl">
+              <div class="topr" data-topr></div>
+              <div class="crail" data-rail></div>
+              <div class="main">
+                <div class="mh" data-mh="space"></div>
+                <div class="col" style="width:560px"><div class="card"><div class="ey">Do I have a case? (Indian jurisdiction)</div><h6>Your first view</h6></div></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="sweep">
+            <div class="row"><div class="trk l"><span class="pil ">Employment contract review</span><span class="pil ">Terms of service review</span><span class="pil hot">Rental and lease review</span><span class="pil ">Privacy policy (DPDP) review</span><span class="pil ">Contract review</span><span class="pil ">Term sheet review</span><span class="pil ">Offer letter and ESOP review</span><span class="pil ">Loan agreement review</span><span class="pil ">Employment contract review</span><span class="pil ">Terms of service review</span><span class="pil hot">Rental and lease review</span><span class="pil ">Privacy policy (DPDP) review</span><span class="pil ">Contract review</span><span class="pil ">Term sheet review</span><span class="pil ">Offer letter and ESOP review</span><span class="pil ">Loan agreement review</span></div></div>
+            <div class="row"><div class="trk r"><span class="pil hot">NDA drafting</span><span class="pil ">Legal notice drafting</span><span class="pil ">Privacy policy and ToS generator</span><span class="pil ">Reply to a legal notice</span><span class="pil ">Founders' agreement</span><span class="pil ">Will drafting</span><span class="pil hot">NDA drafting</span><span class="pil ">Legal notice drafting</span><span class="pil ">Privacy policy and ToS generator</span><span class="pil ">Reply to a legal notice</span><span class="pil ">Founders' agreement</span><span class="pil ">Will drafting</span></div></div>
+            <div class="row"><div class="trk l"><span class="pil ">Startup compliance check</span><span class="pil hot">Legal intake and triage</span><span class="pil ">Deadline and limitation calculator</span><span class="pil ">Consumer complaint helper</span><span class="pil ">Startup compliance check</span><span class="pil hot">Legal intake and triage</span><span class="pil ">Deadline and limitation calculator</span><span class="pil ">Consumer complaint helper</span><span class="pil ">Startup compliance check</span><span class="pil hot">Legal intake and triage</span><span class="pil ">Deadline and limitation calculator</span><span class="pil ">Consumer complaint helper</span><span class="pil ">Startup compliance check</span><span class="pil hot">Legal intake and triage</span><span class="pil ">Deadline and limitation calculator</span><span class="pil ">Consumer complaint helper</span></div></div>
+            <div class="row"><div class="trk r"><span class="pil ">Case law research</span><span class="pil ">Judgment summaries</span><span class="pil ">Due diligence red flags</span><span class="pil ">Contract comparison</span><span class="pil hot">Hearing prep partner</span><span class="pil ">Client update writer</span><span class="pil ">Junior associate trainer</span><span class="pil ">Case law research</span><span class="pil ">Judgment summaries</span><span class="pil ">Due diligence red flags</span><span class="pil ">Contract comparison</span><span class="pil hot">Hearing prep partner</span><span class="pil ">Client update writer</span><span class="pil ">Junior associate trainer</span></div></div>
+          </div>
+          <div class="fly" style="left:1240px;top:770px;transform:scale(.7)">Will drafting</div>
+          <div class="fly" style="left:1330px;top:830px;transform:scale(.5);opacity:.7">Case law research</div>
+          <div class="fly" style="left:1410px;top:875px;transform:scale(.32);opacity:.5">Legal notice</div>
+          <div class="addag"><span class="pl">+</span>Add agent<b>+25</b></div>
+          <div class="ph-tag">IDEAS ONLY · NONE OF THE 25 ARE BUILT · FRAMED AS "ADD AGENT" · CONFIRM THE LINE WITH SHIVAARTI</div>
+        </div></div>
+      </div>
+
+      <!-- 11 -->
+      <div class="frame-wrap">
+        <h4>11 · End card <small>1:11–1:17</small></h4>
+        <p>The window shrinks into the Spaces for Lawyers icon, which then fades. The name lands first, then the two lines (P1). The TwinCafe logo sits centred at the bottom, as the AAFT film closes.</p>
+        <p class="vo"><b>VO</b>Twin Agents. Your approach, put to work. Your judgment, always yours.</p>
+        <div class="frame"><div class="stage">
+          <div class="ground"></div>
+          <div class="big" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:112px"><em>Twin Agents</em></div>
+          <div class="big p1" data-p1 style="position:absolute;left:0;right:0;top:500px;text-align:center;font-size:72px">
+            <span class="w">Your</span> <span class="w">approach,</span> <span class="w">put</span> <span class="w">to</span> <span class="w">work.</span><br>
+            <span class="w">Your</span> <span class="w">judgment,</span> <em><span class="w">always</span> <span class="w">yours.</span></em>
+          </div>
+          <svg viewBox="0 0 615.82 120" style="position:absolute;left:835px;top:880px;width:250px;color:var(--ink)"><use href="#tc-logo"/></svg>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Flow · how scenes come and go</div>
+    <div class="cols3" style="margin-bottom:20px">
+      <div class="note"><h3>One space, start to end</h3><ul><li>The Spaces for Lawyers card is the <b>shared element</b>. It becomes the window (3→4), and the window shrinks back into its icon (10→11).</li><li>The gradient ground and the logo never cut.</li></ul></div>
+      <div class="note"><h3>Two sides, one move</h3><ul><li><b>Client side</b>: the window centred, with the headline on top. <b>Lawyer side</b>: the window on the right, with the headline on the left.</li><li>The same 700ms ease-out <b>morph</b> as AAFT marks the hand-off (6c→7) and the return (8→9), so the side switch reads without a caption.</li></ul></div>
+      <div class="note"><h3>Every change has a cause</h3><ul><li>Cursor clicks drive the product beats: chips, upload, Open readout, Pay, Use redline, Approve and send (P16 cursor journey).</li><li>Headlines swap with a dim-trail. The italic pink word carries the idea of each beat: <i>gathers, groundwork, preliminary, paid for, pending review, structured, sign off</i>.</li></ul></div>
+    </div>
+    <table class="tbl">
+      <tr><th>Cut</th><th>Out</th><th>In</th><th>Why it reads</th></tr>
+      <tr><td>1 → 2 · 0:03.5</td><td>"one more thing" fades up and out</td><td>The question builds; line 1 dims as line 2 lands; the closed-file icon fades in</td><td>Sets up "before you open the file"</td></tr>
+      <tr><td>2 → 3 · 0:09</td><td>The file icon morphs into the space icon</td><td>The space card builds; agents clip on one by one; the logo fades in top-right</td><td>Name first, then the object</td></tr>
+      <tr><td>3 → 4 · 0:18</td><td>Camera pushes into the card (scale 1→1.6)</td><td>The card dissolves into the twincafe.com window, inside Spaces for Lawyers</td><td>"We're inside the space now"</td></tr>
+      <tr><td>4 → 5 → 6a</td><td>—</td><td>The request types in, chips are picked, the NDA uploads, the checklist ticks, the readout streams in</td><td>Continuous use of the product, no cuts</td></tr>
+      <tr><td>6a · 0:33</td><td>Click Open readout</td><td>The side panel slides in with the flagged issues</td><td>The preliminary work, made visible</td></tr>
+      <tr><td>6a → 6b · 0:35</td><td>The panel slides out</td><td>The paid-review card rises under the readout; the "Set by you" card enters right</td><td>The offer follows the free readout</td></tr>
+      <tr><td>6b → 6b+ · 0:38.5</td><td>Click 🔒 Pay ₹1,000.00</td><td>The space dims; the Razorpay sheet rises: processing → coin spin + streak → green tick, sparks, receipt</td><td>The payment feels real and instant</td></tr>
+      <tr><td>6b+ → 6c · 0:42</td><td>The green sheet drops away</td><td>Both cards fold into one box: Paid · Sent to, Pending review</td><td>Cause and effect: pay, then routed</td></tr>
+      <tr><td>6c → 7 · 0:44.5</td><td><b>Morph</b>: the window slides right; the top headline fades</td><td>The advocate's view, with the headline and the three-item card on the left</td><td>The layout change says "now we're the lawyer"</td></tr>
+      <tr><td>7 → 8 · 0:50.5</td><td>Click Pending review · Start</td><td>The words land one per beat, synced to open clause, type edit, approve</td><td>The VO, the words and the clicks are one rhythm</td></tr>
+      <tr><td>8 → 9 · 0:55.5</td><td>Click Approve and send; <b>morph back</b></td><td>The client's box turns green (Reviewed), then the PDF slides in from the right</td><td>Sign-off is the only door back to the client</td></tr>
+      <tr><td>9 → 10a · 1:00.5</td><td>The window shrinks to the left</td><td>The POA card slides in on the right; a glow links it to the window, which swaps to the POA screen; then the case card does the same</td><td>Card causes screen: each agent is real</td></tr>
+      <tr><td>10a → 10b · 1:06</td><td>The window and cards step back and fade to 35%</td><td>Four rows of idea pills sweep across, then funnel into + Add agent, which pulses +25</td><td>Volume, then a destination: lawyers can add their own</td></tr>
+      <tr><td>10b → 11 · 1:11</td><td>The window shrinks into the space icon and fades</td><td>The name, then two lines (P1), then the logo</td><td>Bookend with beat 3</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Audio</div>
+    <div class="cols3">
+      <div class="note"><h3>One voice</h3><ul><li><b>NARR</b>: ElevenLabs <b>Alok - Professional Bank Advisor</b> (Indian English, male, middle-aged, conversational), picked 1 Dec. An earlier brief asked for a female voice to match the Spaces section, so flag it before the two are joined.</li><li>The narrator speaks to the lawyer as <b>"you"</b>.</li></ul></div>
+      <div class="note"><h3>One take</h3><ul><li>Record all the lines as a single take, then cut it per beat. As with AAFT, re-voicing one line later breaks the flow, so lock the copy first.</li><li>A captions-only version comes after the voiced cut.</li></ul></div>
+      <div class="note"><h3>Music and timing</h3><ul><li>Near silence under beats 1–2, with the bed entering on "Introducing". Hit points: the green Payment Successful (6b+), Approve and send (8), and the name on the end card.</li><li>The timings below are estimates at about 140 wpm. Final timing follows the VO clips.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">Storyboard · timeline (story, screen and voiceover beats)</div>
+    <table class="tbl">
+      <tr><th>#</th><th>Time</th><th>Story beat</th><th>On screen</th><th>Headline</th><th>Voiceover</th></tr>
+      <tr><td>1</td><td>0:00–0:03.5</td><td>Hook</td><td>Serif line on the gradient</td><td>And there's one more <em>thing.</em></td><td class="vo">And there's one more thing.</td></tr>
+      <tr><td>2</td><td>0:03.5–0:09</td><td>The question</td><td>Two-line question; closed-file icon</td><td>…<em>before you open the file?</em></td><td class="vo">What if your practice could start working before you even open the file?</td></tr>
+      <tr><td>3</td><td>0:09–0:18</td><td>Reveal: agents in your space</td><td>Spaces for Lawyers card with its admin; three agents clip on, plus an "Add agent" slot; the cross-platform line <span class="flag">confirm name</span></td><td>Introducing Agents in <em>Spaces for Lawyers</em></td><td class="vo">Introducing Twin Agents. You add agents to your space, and they put your approach to work, while you stay in charge.</td></tr>
+      <tr><td>4</td><td>0:18–0:25</td><td><b>Capture data</b></td><td>Space chat: request typed; intake questions; chips picked; NDA uploaded below <span class="flag">widget pending</span></td><td>The agent <em>gathers</em> the details</td><td class="vo">Here's how it works. Your client shares their NDA in your space, and the agent asks the questions you would ask.</td></tr>
+      <tr><td>5</td><td>0:25–0:30.5</td><td><b>Do the work</b></td><td>"Your answers · 3 · NDA attached"; reading, checking under Indian law, checking what's missing; the agent-builder setup card</td><td>Then it does the <em>groundwork</em></td><td class="vo">Then it reads the NDA, checks every clause under Indian law, and compares it with your own sample redlines.</td></tr>
+      <tr><td>6a</td><td>0:30.5–0:35</td><td>Preliminary, labelled</td><td>"NDA readout ready"; key-terms card with AI-generated · Preliminary tag; Open readout → NDA readout.pdf panel, key terms then flagged issues</td><td>Clearly marked <em>preliminary</em></td><td class="vo">Your client gets a preliminary readout straight away, clearly labelled, with the key issues flagged.</td></tr>
+      <tr><td>6b</td><td>0:35–0:38.5</td><td><b>Monetise</b></td><td>"Get a written review from Adv. Neha, space admin" with three bullets; "Set by you" card; click 🔒 Pay ₹1,000.00</td><td>Your opinion, <em>paid for</em></td><td class="vo">When they want your written review, they pay your fee, right there in the space.</td></tr>
+      <tr><td>6b+</td><td>0:38.5–0:42</td><td><b>Payment, felt</b></td><td>Razorpay sheet over the dimmed space: Processing → Confirming (coin spin + blue streak) → green Payment Successful, tick burst, TwinCafe ₹1,000 receipt</td><td>(holds) Your opinion, <em>paid for</em></td><td class="vo">(line finishes; music hit on the green)</td></tr>
+      <tr><td>6c</td><td>0:42–0:44.5</td><td>Routed</td><td>One box: readout, Paid ₹1,000 · Sent to Adv. Neha, bold Pending review</td><td>On its way to you, <em>pending review</em></td><td class="vo">(music hit)</td></tr>
+      <tr><td>7</td><td>0:44.5–0:50.5</td><td>Hand-off to the lawyer</td><td>Morph to the advocate's view: one box with Paid · Sent to you, bold Pending review button, clauses 3, 5 and 7 expanded</td><td>Everything captured, <em>structured</em></td><td class="vo">The request lands with you, already captured and structured: the document, the key issues, and a draft review.</td></tr>
+      <tr><td>8</td><td>0:50.5–0:55.5</td><td><b>Human in control</b></td><td>Clause 3: Use redline → type the proposed wording → Approve and send</td><td>You review. Refine. <em>Sign off.</em></td><td class="vo">You review it, refine it, and sign it off.</td></tr>
+      <tr><td>9</td><td>0:55.5–1:00.5</td><td>Delivered</td><td>Client's box turns green (Reviewed); the actual redlined PDF on the right with her sign-off <span class="flag">mocked</span></td><td>Back to your client, <em>signed off</em></td><td class="vo">Your signed review goes straight back to your client.</td></tr>
+      <tr><td>9b</td><td>new · ~6s</td><td>Before</td><td>Five step cards deal in, cool and desaturated, each with one moment of friction; day chips count up <span class="flag">illustrative</span></td><td>Before: one NDA, <em>days of work</em></td><td class="vo">Before, an NDA took days. Your client sends it over, you ask about scope, you redline it, and the redlines go back and forth before the final review.</td></tr>
+      <tr><td>9c</td><td>new · ~6s</td><td>With Twin Agents</td><td>Same five cards flip to warm; Agent pills on 2–4 and the pink band under them; Client / You stay on 1 and 5</td><td>Now, with <em>Twin Agents</em></td><td class="vo">With Twin Agents, the questions and the first pass are done before it reaches you, and your client already knows the issues. You do the final review.</td></tr>
+      <tr><td>9d</td><td>new · ~4s</td><td>Time saved</td><td>Cards fold into step pills; grey Before bar to Days, short pink bar to Hours <span class="flag">confirm numbers</span></td><td>Same review. <em>A fraction of the time.</em></td><td class="vo">The same expert review, in a fraction of the time.</td></tr>
+      <tr><td>10a</td><td>1:00.5–1:06</td><td>Breadth: the real agents</td><td>Window left; POA card → window swaps to POA (blanks 0 → 25); case card → window swaps to the case view, act fast + deadline tag</td><td>NDA review is just the <em>start</em></td><td class="vo">NDA review is just the start. The same space can draft a power of attorney, or help a client see whether they have a case.</td></tr>
+      <tr><td>10b</td><td>1:06–1:11</td><td>Breadth: everything else</td><td>Window steps back; four category rows of 25 idea pills sweep across; three starred ones slow; all fly into + Add agent (+25) <span class="flag">confirm line</span></td><td>And any agent <em>you need next</em></td><td class="vo">And you can build any agent your practice needs next.</td></tr>
+      <tr><td>11</td><td>1:11–1:17</td><td>Close</td><td>Name; two lines; TwinCafe logo</td><td><em>Twin Agents</em></td><td class="vo">Twin Agents. Your approach, put to work. Your judgment, always yours.</td></tr>
+    </table>
+  </section>
+</div>
+
+<div class="lightbox" id="lb"><div class="lb-frame" id="lbf"></div></div>
+
+<script>
+/* shared app chrome, filled before anything is cloned */
+const sv=(p,w=13)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={
+  home:sv('<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  users:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  grid:sv('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+  me:sv('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66"/>'),
+  cap:sv('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'),
+  compass:sv('<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>'),
+  cal:sv('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  shield:sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+  search:sv('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',11),
+  panel:sv('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>'),
+  bell:sv('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',14),
+  up:sv('<path d="M18 15l-6-6-6 6"/>',11), down:sv('<path d="M6 9l6 6 6-6"/>',11)};
+const mi=(t,c)=>`<span class="mi" style="background:${c}">${t}</span>`;
+document.querySelectorAll('[data-sb]').forEach(el=>{el.innerHTML=
+ `<div class="lg"><svg viewBox="0 0 615.82 120"><use href="#tc-logo"/></svg><span style="color:var(--ui-ink-3);display:flex">${IC.panel}</span></div>
+  <div class="srch"><span style="display:flex;align-items:center;gap:6px">${IC.search} Search</span><span>⌘K</span></div>
+  <div class="it">${IC.home} Home</div>
+  <div class="it">${IC.users} Connections<span class="chev">${IC.up}</span></div>
+  <div class="it sub mut">Engaged<span class="chev">${IC.up}</span></div>
+  <div class="it sub">${mi('N','#6E5BD8')} Adv. Neha</div>
+  <div class="it sub">${mi('AI','#0EA5E9')} Dr. Ananya Iyer</div>
+  <div class="it sub mut">See all</div>
+  <div class="it sub mut">Asked you<span class="chev">${IC.down}</span></div>
+  <div class="stack"><span style="background:#F59E0B"></span><span style="background:#0EA5E9"></span><span style="background:#10B981"></span><span style="background:#E44D86"></span><span style="background:#6366F1"></span><em>+12</em></div>
+  <div class="it">${IC.grid} Spaces<span class="chev">${IC.up}</span></div>
+  <div class="it sub on">${mi('LS','#3B0964')} Spaces for Lawyers<span class="udot"></span></div>
+  <div class="it sub">${mi('IP','#6366F1')} Interview Practice Lab<span class="udot"></span></div>
+  <div class="it" style="margin-top:6px">${IC.me} My Twin</div>
+  <div class="it">${IC.cap} Train</div>
+  <div class="it">${IC.compass} Explore</div>
+  <div class="it">${IC.cal} Calls</div>
+  <div class="it">${IC.shield} Rehearsal Labs</div>`});
+Object.assign(IC,{
+  mic:sv('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',12),
+  send:sv('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',11),
+  inf:sv('<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/>',13),
+  sh:sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',10),
+  chat:sv('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',11),
+  usersS:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',11)});
+document.querySelectorAll('[data-topr]').forEach(el=>{const a=el.dataset.topr==='admin';
+  el.innerHTML=`<span class="bell">${IC.bell}<b>19</b></span><span class="av sm${a?'':' cl'}">${a?'N':'RM'}</span>`});
+document.querySelectorAll('[data-rail]').forEach(el=>{el.innerHTML=
+  `<span>${IC.panel}</span><span class="gap"></span><span>${IC.search}</span><span class="gap"></span><span>${IC.home}</span><span>${IC.users}</span><span class="on">${IC.grid}</span><span>${IC.me}</span><span>${IC.cap}</span><span>${IC.compass}</span><span>${IC.cal}</span><span>${IC.shield}</span>`});
+const MH={
+  space:`<div class="av sp">LS</div><div><b>Spaces for Lawyers</b><span>38 members · You're a member</span></div>`,
+  admin:`<div class="av sp">LS</div><div><b>Spaces for Lawyers</b><span>38 members ·<span class="sh">${IC.sh}</span>You're an admin</span></div>`};
+document.querySelectorAll('[data-mh]').forEach(el=>{el.innerHTML=
+ `${MH[el.dataset.mh]}<span class="sum"><span class="agb">${IC.inf} Agents</span><span class="kb">⋮</span></span>`});
+document.querySelectorAll('.comp').forEach(el=>{el.classList.add('rc');el.innerHTML=
+ `<div class="tb"><b>B</b><i>I</i><u>U</u></div><div class="ph">Message everyone in Spaces for Lawyers, or @space</div>
+  <div class="cr"><span>+</span><span class="pub">${IC.usersS} Public ${IC.down}<i></i></span><span class="rt">${IC.mic}<span class="snd">${IC.send}</span></span></div>`;
+  el.insertAdjacentHTML('afterend',`<div class="discl">Spaces for Lawyers' twin is AI and may make mistakes. Please verify important information. <u>Terms</u> &amp; <u>Privacy</u></div>`)});
+
+let povC = false, povL = false;   // the pill appears twice only: the first client screen and the first lawyer screen
+document.querySelectorAll('.stage').forEach(st => { if (!st.querySelector('.bw')) return;
+  const law = !!st.querySelector('[data-mh="admin"],[data-topr="admin"]');
+  if (law ? povL : povC) return; if (law) povL = true; else povC = true;
+  st.insertAdjacentHTML('beforeend', law ? '<div class="pov"><span class="av">N</span><b>Adv. Neha</b><span class="rl">· you</span></div>'
+                                         : '<div class="pov"><span class="av cl">RM</span><b>Rohan</b><span class="rl">· your client</span></div>'); });
+function fit(){document.querySelectorAll('.frame').forEach(f=>{f.querySelector('.stage').style.transform='scale('+(f.clientWidth/1920)+')'})}
+addEventListener('resize',fit); fit(); document.fonts&&document.fonts.ready.then(fit);
+const lb=document.getElementById('lb'),lbf=document.getElementById('lbf');
+document.querySelectorAll('.frame').forEach(f=>f.addEventListener('click',()=>{
+  const k=Math.min(innerWidth*.96/1920,innerHeight*.96/1080);lbf.innerHTML='';const c=f.querySelector('.stage').cloneNode(true);
+  c.style.transform='scale('+k+')';lbf.style.width=1920*k+'px';lbf.style.height=1080*k+'px';lbf.appendChild(c);lb.classList.add('open');play(lbf)}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+function play(root){
+  root.querySelectorAll('[data-p1]').forEach(g=>{
+    const ws=[...g.querySelectorAll('.w')];ws.forEach(w=>w.classList.remove('on'));
+    ws.forEach((w,i)=>setTimeout(()=>w.classList.add('on'),300+i*180));
+  });
+}
+document.getElementById('replay').addEventListener('click',()=>play(document));
+const solo=location.hash.match(/^#frame-(\d+)$/);
+if(solo){
+  const st=document.querySelectorAll('.stage')[+solo[1]-1];
+  document.querySelector('.board').remove();document.body.style.cssText='margin:0;overflow:hidden';
+  st.style.transform='none';document.body.appendChild(st);
+  if(/still/.test(location.search))st.querySelectorAll('.w').forEach(e=>e.classList.add('on'));else play(document);
+}else play(document);
+</script>
+</body>
+</html>
