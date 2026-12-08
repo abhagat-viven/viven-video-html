@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>TwinCafe · Placement Spaces · thumbnail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* YouTube thumbnails for spaces-film/index.html. 1280×720, three concepts picked with ?v=a|b|c.
+   Ground, type, accent and people come from the film so the thumbnail and the video read as one piece. */
+:root{
+  --g-base:#F6E6E0;--g-peach:#EC9A64;--g-pink:#EE93B6;--g-peri:#A6A3EA;--g-rose:#F2A6BC;
+  --ink:#16141A;--ink-2:#4B5563;--accent:#E44D86;--plum:#3B0964;--lav:#6E5BD8;--green:#16A34A;
+  --f-head:'Instrument Serif',Georgia,serif;--f-ui:'Geist',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:var(--f-ui);color:var(--ink);-webkit-font-smoothing:antialiased}
+.thumb{position:relative;width:1280px;height:720px;overflow:hidden;background:
+  radial-gradient(62% 70% at 0% 0%,var(--g-peach) 0%,rgba(236,154,100,0) 72%),
+  radial-gradient(42% 62% at 100% 42%,var(--g-pink) 0%,rgba(238,147,182,0) 72%),
+  radial-gradient(58% 62% at 100% 100%,var(--g-peri) 0%,rgba(166,163,234,0) 76%),
+  radial-gradient(46% 56% at 0% 100%,var(--g-rose) 0%,rgba(242,166,188,0) 72%),
+  var(--g-base)}
+.thumb + .thumb{margin-top:24px}
+.logo{position:absolute;z-index:6;left:64px;top:54px;height:36px}
+.head{position:absolute;z-index:4;font:400 140px/.9 var(--f-head);letter-spacing:-.02em;color:var(--ink)}
+.head em{color:var(--accent)}
+.card{position:absolute;background:#fff;border-radius:24px;box-shadow:0 0 0 .5px rgba(22,20,26,.08),0 24px 60px rgba(59,9,100,.18)}
+.av{border-radius:50%;object-fit:cover;flex:none;display:block}
+.tag{flex:none;background:#EFEAFB;color:var(--lav);font-weight:600;font-size:17px;border-radius:999px;padding:4px 12px}
+
+/* Attempt rows: four dots per attempt, filled = criteria met. */
+.att{display:flex;align-items:center;gap:18px;padding:14px 20px;border-radius:16px;font-size:26px;font-weight:500;color:var(--ink-2)}
+.att .dd{display:flex;gap:8px;margin-left:auto}
+.att .dd i{width:20px;height:20px;border-radius:50%;background:var(--lav)}
+.att .dd i.o{background:#E5E1EE}
+.att b{font-size:30px;font-weight:700;color:var(--ink);width:56px;text-align:right}
+.att.top{background:#EEF9F1;color:var(--ink)}
+.att.top .dd i{background:var(--green)}
+.att.top b{color:var(--green)}
+
+/* A. Payoff: "Walk in ready." left, Kavya right, her attempts climbing 2/4 → 4/4 under the headline. */
+.a .head{left:60px;top:150px;font-size:168px}
+.a .portrait{position:absolute;z-index:2;right:56px;top:56px;width:500px;height:700px;border-radius:32px;overflow:hidden;
+  background:url(../spaces-film/assets/people/kavya.png) 50% 20%/720px auto no-repeat;box-shadow:0 30px 80px rgba(59,9,100,.28)}
+.a .score{left:64px;top:470px;width:560px;padding:14px;z-index:3}
+.a .score .att + .att{margin-top:4px}
+.a .badge{position:absolute;z-index:4;right:96px;top:96px;display:flex;align-items:center;gap:10px;padding:10px 20px 10px 14px;background:#fff;border-radius:999px;
+  font-size:24px;font-weight:600;box-shadow:0 14px 34px rgba(59,9,100,.22)}
+.a .badge .dt{width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(22,163,74,.18)}
+
+/* B. One place: headline over the Know · Learn · Ask · Practise strip, the Space Twin answering on the right,
+   the old mess (group chat, stale casebook) pushed behind it. */
+.b .head{left:60px;top:136px;font-size:124px}
+.b .chips{position:absolute;z-index:4;left:64px;top:420px;display:grid;grid-template-columns:auto auto;gap:14px 14px}
+.b .chip{display:flex;align-items:center;gap:12px;padding:12px 26px 12px 14px;background:#fff;border-radius:999px;font-size:30px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 10px 26px rgba(59,9,100,.14)}
+.b .chip i{width:36px;height:36px;border-radius:50%;background:var(--plum);color:#fff;font:600 18px/36px var(--f-ui);text-align:center;font-style:normal}
+.b .space{z-index:3;left:700px;top:300px;width:520px;padding:24px}
+.b .sh{display:flex;align-items:center;gap:14px}
+.b .sh b{font-size:26px;font-weight:600;flex:1}
+.b .q{margin:20px 0 0 auto;width:fit-content;max-width:380px;background:#EFEFF1;border-radius:20px 20px 6px 20px;padding:14px 20px;font-size:25px;font-weight:500}
+.b .ans{margin-top:16px;font-size:28px;line-height:1.3;font-weight:500}
+.b .ans b{font-weight:700}
+.b .src{display:inline-block;margin-top:14px;font-size:18px;font-weight:600;color:var(--ink-2);background:rgba(15,23,42,.05);border-radius:999px;padding:6px 14px}
+.b .mess{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-radius:16px;white-space:nowrap;
+  font-size:22px;font-weight:600;color:#6b6570;filter:saturate(.3);opacity:.78;box-shadow:0 10px 26px rgba(22,20,26,.12)}
+.b .mess .n{background:#E5484D;color:#fff;border-radius:999px;padding:2px 12px;font-size:20px}
+
+/* C. Practice: the mock interview mid-call, the interviewer's pushback as the caption, Kavya's tile in the corner. */
+.c .head{left:60px;top:160px;font-size:112px}
+.c .call{z-index:3;left:716px;top:110px;width:504px;height:520px;overflow:hidden;background:#FCFBFE}
+.c .call .top{display:flex;align-items:center;gap:12px;padding:22px 24px;font-size:21px;font-weight:600;border-bottom:1px solid #EEEAF3}
+.c .call .top .rec{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink-2)}
+.c .call .top .rec i{width:12px;height:12px;border-radius:50%;background:#E5484D}
+.c .orb{position:absolute;left:50%;top:200px;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;filter:blur(8px);
+  background:conic-gradient(from 160deg,rgba(75,29,117,.95),rgba(120,85,165,.7) 60deg,rgba(200,186,222,.35) 140deg,rgba(200,186,222,.3) 230deg,rgba(160,132,196,.6) 300deg,rgba(75,29,117,.95))}
+.c .orbc{position:absolute;left:50%;top:200px;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:#fff;box-shadow:0 2px 14px rgba(59,9,100,.12)}
+.c .line{position:absolute;left:32px;right:32px;top:340px;text-align:center;font-size:30px;line-height:1.28;font-weight:600;letter-spacing:-.01em}
+.c .tile{position:absolute;z-index:4;left:600px;top:470px;width:180px;height:180px;border-radius:24px;overflow:hidden;border:5px solid #fff;
+  background:url(../spaces-film/assets/people/kavya.png) 50% 22%/300px auto no-repeat;box-shadow:0 18px 44px rgba(59,9,100,.3)}
+.c .tile span{position:absolute;left:10px;bottom:10px;background:rgba(22,20,26,.6);color:#fff;font-size:16px;font-weight:600;border-radius:999px;padding:3px 10px}
+.c .built{position:absolute;z-index:4;left:64px;top:470px;display:flex;flex-direction:column;gap:12px}
+.c .built div{display:flex;align-items:center;gap:12px;width:fit-content;padding:10px 22px 10px 12px;background:#fff;border-radius:999px;font-size:25px;font-weight:600;box-shadow:0 10px 26px rgba(59,9,100,.14)}
+.c .built i{width:32px;height:32px;border-radius:50%;background:#EEF9F1;color:var(--green);font:700 18px/32px var(--f-ui);text-align:center;font-style:normal}
+</style>
+</head>
+<body>
+
+<section class="thumb a" id="a">
+  <img class="logo" src="../assets/twincafe/twincafe-logo.svg" alt="TwinCafe">
+  <h1 class="head">Walk in<br><em>ready.</em></h1>
+  <div class="portrait" role="img" aria-label="Kavya"></div>
+  <div class="badge"><span class="dt"></span>Interview today</div>
+  <div class="card score">
+    <div class="att"><span>Attempt 1</span><span class="dd"><i></i><i></i><i class="o"></i><i class="o"></i></span><b>2/4</b></div>
+    <div class="att"><span>Attempt 2</span><span class="dd"><i></i><i></i><i></i><i class="o"></i></span><b>3/4</b></div>
+    <div class="att top"><span>Attempt 3</span><span class="dd"><i></i><i></i><i></i><i></i></span><b>4/4</b></div>
+  </div>
+</section>
+
+<section class="thumb b" id="b">
+  <img class="logo" src="../assets/twincafe/twincafe-logo.svg" alt="TwinCafe">
+  <h1 class="head">Placement prep,<br><em>in one Space.</em></h1>
+  <div class="chips">
+    <div class="chip"><i>1</i>Know</div><div class="chip"><i>2</i>Learn</div>
+    <div class="chip"><i>3</i>Ask</div><div class="chip"><i>4</i>Practise</div>
+  </div>
+  <div class="mess" style="left:860px;top:150px;transform:rotate(4deg)">Batch group chat <span class="n">312</span></div>
+  <div class="mess" style="left:880px;top:226px;transform:rotate(-3deg)">▤ Casebook_2021_final(3).pdf</div>
+  <div class="card space">
+    <div class="sh"><img class="av" src="../spaces-film/assets/space/placements_256.jpg" width="52" height="52" alt=""><b>Placement Cohort 2026</b><span class="tag">Twin</span></div>
+    <div class="q">When is Corvane coming?</div>
+    <div class="ans">Talk on the <b>14th</b>.<br>Interviews on the <b>17th</b>.</div>
+    <span class="src">▤ 2 Sources</span>
+  </div>
+</section>
+
+<section class="thumb c" id="c">
+  <img class="logo" src="../assets/twincafe/twincafe-logo.svg" alt="TwinCafe">
+  <h1 class="head">Mock interviews<br>that <em>push back.</em></h1>
+  <div class="built">
+    <div><i>✓</i>Built from the job description</div>
+    <div><i>✓</i>And your CV</div>
+  </div>
+  <div class="card call">
+    <div class="top">Corvane Consulting · Case<span class="rec"><i></i>14:32</span></div>
+    <div class="orb"></div><div class="orbc"></div>
+    <p class="line">"Costs are up three points. What do you look at first?"</p>
+  </div>
+  <div class="tile"><span>Kavya</span></div>
+</section>
+
+<script>
+/* ?v=a|b|c shows one concept alone at 0,0 for the PNG export; no parameter stacks all three for review. */
+const v = new URLSearchParams(location.search).get('v');
+if (v) document.querySelectorAll('.thumb').forEach(t => { if (t.id !== v) t.remove(); });
+</script>
+</body>
+</html>
