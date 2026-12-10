@@ -10,6 +10,10 @@ ElevenLabs clips, timed from one JSON file. It is recorded in Screen Studio or s
 Everything here was learned on real rounds of feedback; follow it unless the user says otherwise.
 
 **Reference builds** (newest first; copy from the closest one, never start from blank):
+- `interview-prep-film/`: the abridged, interview-only cut of the Spaces film (Dec 2026, ~2:14).
+  The model for a **cut-down film**: it reuses most scenes and recorded clips, re-records only the
+  new narrator lines, and has the newest motion (GSAP-style eases, arcs, a card-to-window FLIP) and
+  cursor auto-hide (`curAuto()`). See "Cut-down films" below.
 - `spaces-film/`: Placement Spaces for students (Dec 2026, ~2:45). It is the latest engine:
   music bed, per-beat breath, start-gate options. It has the **spaces-next UI kit** (composer, private
   chat, practice-from-chat flow, call, attempt page with criteria); see `references/spaces-ui.md`.
@@ -37,6 +41,11 @@ Everything here was learned on real rounds of feedback; follow it unless the use
    `voices_master.wav`. Then republish the Artifact from the same file path, so the link survives.
 8. **Feedback round.** Apply each note everywhere it lands, in one pass: script, on-screen copy,
    labels, storyboard, captions, VO, timeline. A rename touches all of them. Then repeat 6–7.
+9. **Realism review.** Before the last build, review the storyboard as the viewer would live it and
+   suggest fixes unprompted: the words they really use, how their apps really look, what is
+   plausible. The user asked for this pass on the interview-prep film and took all seven notes
+   (see "Story and copy").
+10. **Upload package** (when asked): thumbnails, title and description; see "Sharing and deliverables".
 
 ## Folder layout
 
@@ -92,7 +101,24 @@ Everything here was learned on real rounds of feedback; follow it unless the use
   ticker reads `S.voice` to drive levels (orb rotation, the mic halo only while the student talks).
 - When one line replaces another (a new interviewer question), clear the old text first. Fading
   the old line back in for a moment reads as a glitch.
+- **Cursor only when needed:** `curShow`/`curTo`/`click`/`curHide` log each action as it is
+  scheduled, and `curAuto()` (pushed as the last scene) fades the cursor out after 1.4 s idle and
+  back in where it was just before its next action. Check it by sampling opacity across the
+  whole film with `seek()` every 0.25 s.
+- **Motion with GSAP's principles, on the film's own clock.** Don't load the GSAP runtime: it
+  breaks `seek()` replays. Use its vocabulary in WAAPI instead (`GS` in `interview-prep-film`):
+  power/expo/back eases as cubic-beziers, overlapping tweens instead of steps, 60–100 ms
+  staggers, **arcs** through a mid keyframe (`offset:.42`, a lift and a tilt), and a
+  **shared-element FLIP** when one thing becomes another (a card into the window): both travel
+  the same path on one ease, and the crossfade runs on its own short clock (~200 ms) so the old
+  element never ghosts over the new one. A new element is born where things converge, only once
+  they are small (no overlaps mid-flight).
 - Gotchas:
+  - `twinAnswer(t0, t1, …)` needs `t0 < t1`. When the narrator says "It answers…" right after
+    voicing the question, anchor the dots and the answer to the send (`t1 + 0.25`, `t1 + 0.75`),
+    not to the word, or the answer cue fires before the dots bubble exists and nothing streams.
+  - A word-anchored retime pass over storyboard tables (regex on `M:SS`) also rewrites rows you
+    then try to find by their old time: look them up after the pass, or before it.
   - Storyboard CSS reused in the film collided on generic class names (`.badge`, `.ring`,
     `.dim`, `.pub`). Prefix new classes.
   - `querySelector('.x span')` grabs the first span; give text targets their own class.
@@ -120,7 +146,23 @@ Everything here was learned on real rounds of feedback; follow it unless the use
   match the VO, the labels, the clocks and the results page. Check this before every publish.
 - Results and feedback screens: each attempt shows different content, scores add up, and the weak
   spots carry into the next scene.
-- End card: tagline, logo and link centred. No QR code unless a real link exists.
+- End card: tagline, logo and link centred. No QR code unless a real link exists. If students get
+  in through an invite, say how ("Use the invite link from your placement team") instead of a
+  URL. A three-step recap on the end card was tried and rejected as not needed.
+- **Keep the pain real, not dramatic.** "The batch chat is begging for prep material" was called a
+  stretch; "full of the same prep questions" landed. Show varied, everyday messages, not one plea
+  repeated, and modest counts (23 → 86 unread, not 312).
+- **Introduce the place before using it.** A cut that jumped straight into asking the Space got
+  "we're missing introducing the Space". Name it and say what its Twin knows (what the placement
+  team shared) before the first question, so the answer's sources make sense.
+- **Ask the question people really ask.** Pick it from where they ask it (the batch WhatsApp):
+  "How do I prepare for consulting case rounds?" beat a stiff "Is there any prep material…".
+- **Realism checklist** (interview-prep review, all accepted): students say "mock", not
+  "practice interview" (the chip keeps the product's wording); WhatsApp shows blue ticks and
+  "Read", not "Seen"; casebooks come from the consulting club; advice is what seniors really give
+  (case rounds test how you think out loud, not memorised frameworks); no perfect scores (end on
+  3/4 with the weak criteria up); show a public answer helping others (reactions), tagged to
+  confirm the product has them.
 - Audiences: write for who watches (the student), even when someone else (the college) shares it.
 
 **Layout and motion**
@@ -134,8 +176,8 @@ Everything here was learned on real rounds of feedback; follow it unless the use
   racing, and a whoosh. Never sped-up voices.
 - Give any list the viewer should read enough time on screen (~1 s per line, 3 s minimum).
   Reveal it on an earlier word if the VO moves on fast.
-- Opening: quick visual micro-dramas of the pain (a group chat begging for a file, an old
-  casebook, an unanswered DM), not cards of text.
+- Opening: quick visual micro-dramas of the pain (a group chat full of the same questions, an
+  old casebook, a DM left on read), not cards of text.
 - Never use one-sided coloured accent borders on cards.
 - Enterprise pace is calm (motion-grammar R2). Hold at least as long as the movement. Stagger
   siblings 60–100 ms.
@@ -163,6 +205,25 @@ Everything here was learned on real rounds of feedback; follow it unless the use
   `{stability:.55, similarity_boost:.75, style:.08, use_speaker_boost:true}` (AAFT and Spaces).
 - Student (female, Indian English): **Zara** `pPd9oF6dS3IEotr2Fmhq`, eleven_v3.
 
+## Cut-down films (a shorter cut of an existing film)
+
+From `interview-prep-film/` (the college said the first half could not be shown accurately; the
+interview half held up):
+- Start a new folder; copy the engine and the kept scenes from the source film. Copy the kept
+  clips into `assets/audio/` and their entries into `clips.json` (mark `take: '<source>/...'`).
+- The storyboard opens with a **keep · cut · rewrite table** against the source film, one row per
+  source beat, and says why. **Flag every cut beat clearly in chat**, not only in the table: the
+  user later asked why the "Every community, its own Twin" beat was gone and wanted it back.
+- Drop anything the feedback ruled out everywhere it hides (a firm-visit date survived in a reused
+  frame's answer text until a grep caught it).
+- Re-record only the new narrator lines, as one take. To re-record one line alone, run `onetake`
+  with `LINES` filtered to it, after renaming the previous take files (`v1_`, `v2_`…). Reusing a
+  source clip verbatim (`narr_02` → `narr_02s`) is fine, and shortening the next new line
+  avoids saying the same thing twice.
+- A colon-ended line (`"…just ask:"`) runs on into the next clip like a comma does (`voices.py`
+  treats both as run-on; give the next beat `breath: 0.3`).
+- `tools/export.py` must apply each beat's own `breath` and clamp captions so they never overlap.
+
 ## Checking work (always, before reporting)
 
 Serve the repo with the `twincafe` launch config (port 3457, repo root). Then:
@@ -171,6 +232,7 @@ Serve the repo with the `twincafe` launch config (port 3457, repo root). Then:
 node .claude/skills/narrated-film/scripts/play.cjs aaft-placements 96 24 400          # film folder, start t, frames, ms apart
 node .claude/skills/narrated-film/scripts/stills.cjs <film>/storyboard.html 3,4,5 /tmp/stills   # page, frame numbers, out dir
 node .claude/skills/narrated-film/scripts/shots.cjs spaces-film <scratch>/shots 14 81.4 122   # film stills at any times (seek, no playback)
+node .claude/skills/narrated-film/scripts/thumbs.cjs thumbnails/<film>_thumb.html thumbnails/<film>_thumb   # YouTube PNGs, one per ?v=
 ```
 
 `play.cjs` presses Space, captures real-time frames named with film time, and prints page errors.
@@ -193,6 +255,13 @@ Playwright comes from `PLAYWRIGHT_CORE` (default: the copy in `~/digitaltwin/nod
   the flash), and `voiceover_timestamps.md` (every line with start/end/length, plus how the voice
   was made and measured delivery: pace, pauses, stressed words, rising or falling endings).
 - **Recording:** Chrome full screen, zoom 100%, Screen Studio area snapped to the 16:9 stage.
+- **YouTube package:** `thumbnails/<film>_thumb.html` with three 1280×720 concepts in the film's
+  look (`?v=a|b|c` shows one), exported with `scripts/thumbs.cjs`. Use only lines and numbers the
+  film shows (after a payoff change, the thumbnail's 4/4 had to become 3/4). Keep headlines clear
+  of cards and 40 px+ off the frame edge. Put title options (≤100 characters), the description,
+  chapters (first at 0:00, each ≥10 s, from the laid-out beat starts) and upload settings in
+  `<film>/deliverables/youtube.md`, with a line saying the people, company and scores are
+  illustrative.
 
 ## Git (public repo)
 

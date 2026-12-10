@@ -1,0 +1,5 @@
+# customer screenshots and reference material stay local (public repo)
+reference/
+.env
+deliverables/*.wav
+__pycache__/
