@@ -1,0 +1,40 @@
+{
+ "_note": "Single source of truth for timing (same model as spaces-film). Each beat's first clip starts `lead` s in; clips inside a beat are `gap` s apart. A beat never starts its line before the previous line has ended plus `breath` (per-beat override for run-on lines); if a line runs long, later beats slide. Beats with no clips are visual-only. 10 Dec (storyboard v1.6): narrator take v2 for 1, 2a-2d, 8 and 15, take v3 for 2; 1e reuses spaces-film narr_02 (narr_02s); frames 9a-14 keep the full film's clips and spacing.",
+ "lead": 0.3,
+ "gap": 0.5,
+ "breath": 0.6,
+ "end": 134.0,
+ "beats": [
+  {"id": "1", "start": 0.0, "clips": ["narr_01"], "name": "The batch chat"},
+  {"id": "1d", "start": 9.0, "clips": [], "name": "The pull"},
+  {"id": "1e", "start": 10.0, "clips": ["narr_02s"], "name": "Every community, its own Twin"},
+  {"id": "2", "start": 18.6, "clips": ["narr_02"], "name": "What its Twin knows"},
+  {"id": "2a", "start": 22.1, "clips": ["narr_02a"], "name": "Skip the group chat"},
+  {"id": "2b", "start": 24.72, "clips": ["narr_02b"], "name": "Answered in seconds", "breath": 0.3},
+  {"id": "2c", "start": 31.3, "clips": ["narr_03a"], "name": "Switch to private"},
+  {"id": "2d", "start": 34.4, "clips": ["narr_03b"], "name": "Only you and the Twin"},
+  {"id": "8", "start": 38.8, "clips": ["narr_06a"], "name": "Ask for a mock"},
+  {"id": "9a", "start": 45.71, "clips": ["narr_06b"], "name": "Pick a role or upload", "breath": 0.3},
+  {"id": "9b", "start": 51.2, "clips": ["narr_06c"], "name": "How long", "breath": 0.3},
+  {"id": "10a", "start": 52.52, "clips": ["narr_06d"], "name": "Ready", "breath": 0.3},
+  {"id": "11a", "start": 60.98, "clips": ["int_11a", "kav_11a"], "name": "The case"},
+  {"id": "11b", "start": 74.67, "clips": ["int_11b", "kav_11b", "narr_07"], "name": "It pushes back"},
+  {"id": "11c", "start": 91.17, "clips": ["narr_07b"], "name": "Fast-forward"},
+  {"id": "11d", "start": 94.94, "clips": ["int_11d"], "name": "The end"},
+  {"id": "12", "start": 99.82, "clips": ["narr_08a"], "name": "Better every attempt"},
+  {"id": "13", "start": 108.52, "clips": ["narr_08b"], "name": "Ask what to work on"},
+  {"id": "14", "start": 119.41, "clips": ["narr_09"], "name": "Interview day"},
+  {"id": "15", "start": 126.58, "clips": ["narr_10"], "name": "End card"}
+ ],
+ "keys": {
+  "1": "1",
+  "2": "1e",
+  "3": "2c",
+  "4": "8",
+  "5": "11a",
+  "6": "12",
+  "7": "13",
+  "8": "14",
+  "9": "15"
+ }
+}
