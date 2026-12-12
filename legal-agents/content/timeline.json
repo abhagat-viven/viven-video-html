@@ -1,0 +1,165 @@
+{
+ "_note": "Single source of truth for timing (same model as aaft-placements). Each beat's first clip starts `lead` s in; clips inside a beat are `gap` s apart. Beats with no clips are visual-only (Razorpay, one box, enter). Starts are estimates until the real voice clips exist; retime by editing this file. Retimed 1 Dec for a calmer pace (R2 holds); 90s is not a hard limit.",
+ "lead": 0.3,
+ "gap": 0.5,
+ "end": 128.7,
+ "beats": [
+  {
+   "id": "1",
+   "start": 0,
+   "clips": [
+    "narr_01"
+   ],
+   "name": "Hook"
+  },
+  {
+   "id": "2",
+   "start": 3.5,
+   "clips": [
+    "narr_02"
+   ],
+   "name": "Question"
+  },
+  {
+   "id": "3",
+   "start": 10.0,
+   "clips": [
+    "narr_03"
+   ],
+   "name": "Reveal"
+  },
+  {
+   "id": "4e",
+   "start": 20.0,
+   "clips": [],
+   "name": "Enter the space"
+  },
+  {
+   "id": "4",
+   "start": 23.0,
+   "clips": [
+    "narr_04"
+   ],
+   "name": "Ask and intake"
+  },
+  {
+   "id": "5",
+   "start": 34.4,
+   "clips": [
+    "narr_05"
+   ],
+   "name": "Groundwork"
+  },
+  {
+   "id": "6a",
+   "start": 41.4,
+   "clips": [
+    "narr_06a"
+   ],
+   "name": "Readout"
+  },
+  {
+   "id": "6b",
+   "start": 48.6,
+   "clips": [
+    "narr_06b"
+   ],
+   "name": "Offer and pay"
+  },
+  {
+   "id": "6p",
+   "start": 54.2,
+   "clips": [],
+   "name": "Razorpay"
+  },
+  {
+   "id": "6c",
+   "start": 58.2,
+   "clips": [],
+   "name": "One box"
+  },
+  {
+   "id": "7",
+   "start": 61.4,
+   "clips": [
+    "narr_07"
+   ],
+   "name": "Lands with the lawyer"
+  },
+  {
+   "id": "8",
+   "start": 68.9,
+   "clips": [
+    "narr_08"
+   ],
+   "name": "Review, refine, sign off"
+  },
+  {
+   "id": "9",
+   "start": 74.2,
+   "clips": [
+    "narr_09"
+   ],
+   "name": "Back to the client"
+  },
+  {
+   "id": "9b",
+   "start": 81.7,
+   "clips": [
+    "narr_09b"
+   ],
+   "name": "Before: five steps, days of work"
+  },
+  {
+   "id": "9c",
+   "start": 92.0,
+   "clips": [
+    "narr_09c"
+   ],
+   "name": "With Twin Agents: the cards flip"
+  },
+  {
+   "id": "9d",
+   "start": 103.6,
+   "clips": [
+    "narr_09d"
+   ],
+   "name": "Time saved: days to hours"
+  },
+  {
+   "id": "10a",
+   "start": 110.0,
+   "clips": [
+    "narr_10a"
+   ],
+   "name": "Two real agents"
+  },
+  {
+   "id": "10b",
+   "start": 115.5,
+   "clips": [
+    "narr_10b"
+   ],
+   "name": "Idea sweep"
+  },
+  {
+   "id": "11",
+   "start": 121.3,
+   "clips": [
+    "narr_11"
+   ],
+   "name": "End card"
+  }
+ ],
+ "keys": {
+  "1": "1",
+  "2": "3",
+  "3": "4e",
+  "4": "6a",
+  "5": "6b",
+  "6": "7",
+  "7": "9",
+  "8": "10a",
+  "9": "11"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "role": "KAVYA",
+ "text": "I'd split it into revenue and cost per store, and see which one moved.\n\nLogistics. They opened forty stores but kept the same two warehouses.",
+ "takes": [
+  {
+   "n": 1,
+   "label": "zara_v3",
+   "voice_id": "pPd9oF6dS3IEotr2Fmhq",
+   "model": "eleven_v3",
+   "file": "1_zara_v3.mp3",
+   "secs": 10.16
+  },
+  {
+   "n": 2,
+   "label": "zara_v2",
+   "voice_id": "pPd9oF6dS3IEotr2Fmhq",
+   "model": "eleven_multilingual_v2",
+   "file": "2_zara_v2.mp3",
+   "secs": 9.288
+  },
+  {
+   "n": 3,
+   "label": "sreeja_v3",
+   "voice_id": "6ZZR4JY6rOriLSDtV54M",
+   "model": "eleven_v3",
+   "file": "3_sreeja_v3.mp3",
+   "secs": 11.76
+  },
+  {
+   "n": 4,
+   "label": "tara_v3",
+   "voice_id": "P7vsEyTOpZ6YUTulin8m",
+   "model": "eleven_v3",
+   "file": "4_tara_v3.mp3",
+   "secs": 10.0
+  },
+  {
+   "n": 5,
+   "label": "shriya_v3",
+   "voice_id": "0icWottL1L2MsAigrUBg",
+   "model": "eleven_v3",
+   "file": "5_shriya_v3.mp3",
+   "secs": 11.04
+  },
+  {
+   "n": 6,
+   "label": "meesha_v3",
+   "voice_id": "brHdTxI2cvSTiRe1fQlH",
+   "model": "eleven_v3",
+   "file": "6_meesha_v3.mp3",
+   "secs": 10.4
+  },
+  {
+   "n": 7,
+   "label": "monika_v3",
+   "voice_id": "EaBs7G1VibMrNAuz2Na7",
+   "model": "eleven_v3",
+   "file": "7_monika_v3.mp3",
+   "secs": 9.12
+  }
+ ]
+}
