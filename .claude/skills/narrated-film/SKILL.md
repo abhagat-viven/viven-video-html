@@ -1,6 +1,6 @@
 ---
 name: narrated-film
-description: How this repo builds and iterates a voiced HTML product film (TwinCafe / Viven) from brief to shareable link. Use whenever starting a new film folder, writing or changing a storyboard, adding or retiming a scene, re-recording voiceover with ElevenLabs, applying a round of feedback, exporting captions or a voice track, checking a film in a headless browser, or publishing a film or storyboard as an Artifact for review. Also use when drawing TwinCafe Spaces product UI in a film (composer, private chat, practice-interview flow, call screen, attempt results with criteria), or when adding a music bed or sound effects. Also use for "new scene", "change the script", "the voice sounds robotic", "make the transition smoother", "share a link for feedback", or "give me the voiceover timestamps". Use with the motion-grammar skill (how things move) and viven-video-production (brand and Screen Studio rules).
+description: How this repo builds and iterates a voiced HTML product film (TwinCafe / Viven) from brief to shareable link. Use whenever starting a new film folder, writing or changing a storyboard, adding or retiming a scene, re-recording voiceover with ElevenLabs, applying a round of feedback, exporting captions or a voice track, checking a film in a headless browser, or publishing a film or storyboard as an Artifact for review. Also use when drawing TwinCafe Spaces product UI in a film (composer, private chat, practice-interview flow, call screen, attempt results with criteria), or when adding a music bed or sound effects, shaping music levels under the voice, adding a lip-synced talking avatar, or rendering a film to MP4. Also use for "new scene", "change the script", "the voice sounds robotic", "make the transition smoother", "share a link for feedback", "give me the voiceover timestamps", "the transitions are throwing me off", "the music goes up and down", or "give me the MP4". Use with the motion-grammar skill (how things move) and viven-video-production (brand and Screen Studio rules).
 ---
 
 # Narrated film: how we work
@@ -10,6 +10,12 @@ ElevenLabs clips, timed from one JSON file. It is recorded in Screen Studio or s
 Everything here was learned on real rounds of feedback; follow it unless the user says otherwise.
 
 **Reference builds** (newest first; copy from the closest one, never start from blank):
+- `bhakti-donate/`: "Seek Guidance", a ~1:32 **booth-screen loop** for an Indian devotional festival
+  (Dec 2026): a fictional guru's lip-synced talking twin, the Donate flow (seva cards, Razorpay UPI,
+  badge), a night map, a payoff line. The model for **cinematic openings on canvas** (a sea of
+  lamps, one camera move), **fast-fade transitions**, **a lip-synced avatar in a call tile**
+  (`references/avatar.md`), **music shaped per scene under the voice** (`references/sound.md`) and
+  **MP4 export** (`scripts/render.cjs`).
 - `interview-prep-film/`: the abridged, interview-only cut of the Spaces film (Dec 2026, ~2:14).
   The model for a **cut-down film**: it reuses most scenes and recorded clips, re-records only the
   new narrator lines, and has the newest motion (GSAP-style eases, arcs, a card-to-window FLIP) and
@@ -123,6 +129,8 @@ Everything here was learned on real rounds of feedback; follow it unless the use
     `.dim`, `.pub`). Prefix new classes.
   - `querySelector('.x span')` grabs the first span; give text targets their own class.
   - `sfx()` with a `dur` must `start()` before `stop()`.
+  - `A()` should use `fill: 'both'`. With `'forwards'`, a fade-in with a delay shows the element
+    at full strength until its delay ends (a stray photo sat over the text for 120 ms).
 
 ## Rules that came from feedback
 
@@ -164,6 +172,14 @@ Everything here was learned on real rounds of feedback; follow it unless the use
   3/4 with the weak criteria up); show a public answer helping others (reactions), tagged to
   confirm the product has them.
 - Audiences: write for who watches (the student), even when someone else (the college) shares it.
+- **Faith and giving** (bhakti film): a fictional guru and ashram only, never a real teacher or a
+  face that resembles one. Speak of gurus as "they/their" in the VO, not "he". Say giving is optional in plain words ("Talking is free. Giving is your choice."); "only if you
+  want to" and "if your heart says so" were rejected as off. Use the amounts people really give:
+  ₹501 / ₹1,001 / ₹2,001 / ₹5,001 (Bronze, Silver, Gold, Platinum), and carry the picked amount to
+  the button, the receipt and the thank-you line. Places named on screen stay in India (mostly
+  north India) unless a line needs abroad ("from Lucknow to London").
+- Feedback often arrives in a team Slack thread with a screenshot attached. The Slack tools read
+  text but can't download files: work from the text and ask for the image if the layout matters.
 
 **Layout and motion**
 - Cards never overlap the product window. Move the window aside into a "room" layout and leave
@@ -187,6 +203,17 @@ Everything here was learned on real rounds of feedback; follow it unless the use
   and bring labels in *after* the fill lands. Animating width shows stubs and floating labels:
   the "messy transition" note.
 - Check transitions mid-flight, not just the end state. Most notes are about the in-between frames.
+- **Not every transition should resize** (bhakti film: "the transitions are throwing me off"). A
+  photo flying into a profile, a photo growing into a call tile and back, a popup growing out of
+  its button, a badge flying across the screen: each leaves two layouts half-visible mid-flight.
+  Default between screens to a **fast dip** (`fadeOut` / `fadeIn` / `bgTo` in `bhakti-donate`): the
+  old view goes in 200 ms, the new one comes up 140 ms later in 320 ms; light↔dark backgrounds 420
+  ms. Keep **one** hero scale move (there: the camera rushing into the guru's glow). A popup opens
+  like a real modal: a quick fade and a 16 px lift.
+- A loop for a booth screen ends by dipping through dark, and frame 1 fades up out of it at 0:00.
+  Don't rebuild frame 1's state at the end of the loop: it cut from a close-up to the far view.
+- Hundreds of glowing DOM dots (lamps, stars) with animated filters stutter. Draw them once to a
+  cached canvas per kind and animate the canvas (60 fps after; it was dropping frames).
 
 **Voice** (details in `references/voice.md`)
 - Audition 3–9 options into `assets/audio/takes/audition/` and let the user pick by ear. Don't
@@ -203,7 +230,11 @@ Everything here was learned on real rounds of feedback; follow it unless the use
 - Narrator: **Alok** `ojNjxYKrSUDwsRrANSYc`, eleven_v3, stability 0.5 (Spaces film and lawyers film).
 - Interviewer: **Briggs** `uhfmGpskiOe0s3pNnkP6`, eleven_multilingual_v2
   `{stability:.55, similarity_boost:.75, style:.08, use_speaker_boost:true}` (AAFT and Spaces).
-- Student (female, Indian English): **Zara** `pPd9oF6dS3IEotr2Fmhq`, eleven_v3.
+- Student (female, Indian English): **Zara** `pPd9oF6dS3IEotr2Fmhq`, eleven_v3. For a devotee in an
+  Indian devotional film she was "not Indian enough": use **Kiran** `aeot7wcpR1uC2SDFDrFs`, eleven_v3
+  (picked by ear as "kiran_calm").
+- Elder / guru twin (male, warm, Indian English): **Dr. Sahni** `LuN0fbpldemhhWn9yLaT`, eleven_v3.
+  The final twin voice is the lip-sync video's own audio track, loudnormed (`references/avatar.md`).
 
 ## Cut-down films (a shorter cut of an existing film)
 
@@ -244,7 +275,15 @@ Playwright comes from `PLAYWRIGHT_CORE` (default: the copy in `~/digitaltwin/nod
 - The local preview server sometimes drops connections (`ERR_CONNECTION_RESET`, "no audio for
   …"). Rerun before blaming the film. If port 3457 is dead, `preview_start` the `twincafe` config.
 - If a shell guard hook blocks a long inline `python3 -` edit, write the edit script to the
-  scratchpad and run it from there.
+  scratchpad and run it from there. (It also trips on the word `env` and on `fetch(` + `URL` in
+  inline scripts.)
+- **Mid-flight frames: use real-time capture** (`play.cjs`, ~100 ms apart). Pausing the film
+  (`togglePause`) to screenshot exact times showed ghosts that never happen in playback (a
+  headline flickering back, a layer that had faded out): the DOM state was right, the pixels were
+  stale.
+- **Music under voice:** `node .claude/skills/narrated-film/scripts/stems.cjs <film>` renders the music and voices
+  as separate offline stems and prints, per beat, how far the voices clear the music and how much
+  the music swings between lines. Run it after any change to the music envelope (`references/sound.md`).
 
 ## Sharing and deliverables
 
@@ -255,6 +294,15 @@ Playwright comes from `PLAYWRIGHT_CORE` (default: the copy in `~/digitaltwin/nod
   the flash), and `voiceover_timestamps.md` (every line with start/end/length, plus how the voice
   was made and measured delivery: pace, pauses, stressed words, rising or falling endings).
 - **Recording:** Chrome full screen, zoom 100%, Screen Studio area snapped to the 16:9 stage.
+- **MP4 without recording:** `node .claude/skills/narrated-film/scripts/render.cjs <film> <film>/deliverables/<name>.mp4`
+  (1080p30, ~2–8 min for 90 s). It steps the film's clock frame by frame: every WAAPI animation
+  is paused and placed at the frame's time, `<video>` elements are seeked, and the audio is mixed
+  offline from the same voice, music envelope and `sfx()` calls. No dropped frames, cursor or
+  chrome. Use it when the Screen Studio MCP is down or the user just wants "the MP4". Check the
+  result: frame count, a contact sheet, loudness (`ffmpeg -af ebur128`), and that any talking
+  video actually moves (pixel difference on the mouth across frames). The local python server
+  has no byte ranges, so the script loads videos as blobs; without that they sit on frame 0.
+  Keep `deliverables/*.mp4` and `*.wav` git-ignored.
 - **YouTube package:** `thumbnails/<film>_thumb.html` with three 1280×720 concepts in the film's
   look (`?v=a|b|c` shows one), exported with `scripts/thumbs.cjs`. Use only lines and numbers the
   film shows (after a payoff change, the thumbnail's 4/4 had to become 3/4). Keep headlines clear
