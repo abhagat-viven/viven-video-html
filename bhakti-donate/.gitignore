@@ -1,0 +1,12 @@
+.env
+reference/
+deliverables/*.wav
+__pycache__/
+deliverables/*.mp4
+# music: only the chosen bed (f), its raw take and the earlier bed (e) are kept in git; rejected options stay local
+assets/music/bed_[abcdgh].mp3
+assets/music/raw/*
+!assets/music/raw/bed_f_raw.mp3
+!assets/music/raw/bed_e_raw.mp3
+# the beat-3 twin clip was cut from the film
+assets/video/twin_03.*

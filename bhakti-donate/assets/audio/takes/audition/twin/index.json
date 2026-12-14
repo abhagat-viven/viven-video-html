@@ -1,0 +1,54 @@
+{
+ "role": "TWIN",
+ "text": "Come, sit. What is on your mind today?\n\nForgiveness is not a gift to them, beti. It is a stone you put down, so your hands are free to pray.",
+ "takes": [
+  {
+   "n": 1,
+   "label": "pavan_devotional",
+   "voice_id": "KjgIzPu1qtSxbFTYXC90",
+   "model": "eleven_v3",
+   "file": "1_pavan_devotional.mp3",
+   "secs": 14.32
+  },
+  {
+   "n": 2,
+   "label": "danish_soft",
+   "voice_id": "ybsn8GUgoNB8oDLyFqwG",
+   "model": "eleven_v3",
+   "file": "2_danish_soft.mp3",
+   "secs": 13.76
+  },
+  {
+   "n": 3,
+   "label": "dr_sahni",
+   "voice_id": "LuN0fbpldemhhWn9yLaT",
+   "model": "eleven_v3",
+   "file": "3_dr_sahni.mp3",
+   "secs": 11.92
+  },
+  {
+   "n": 4,
+   "label": "shayne_calm",
+   "voice_id": "vKnhz1CSirDNQVFqLbul",
+   "model": "eleven_v3",
+   "file": "4_shayne_calm.mp3",
+   "secs": 10.96
+  },
+  {
+   "n": 5,
+   "label": "nazir_senior",
+   "voice_id": "iLpGCYkFnnGoa4bBSlqm",
+   "model": "eleven_v3",
+   "file": "5_nazir_senior.mp3",
+   "secs": 12.96
+  },
+  {
+   "n": 6,
+   "label": "grandpa_danish",
+   "voice_id": "iBRcUZbbi4hxPMzDCm71",
+   "model": "eleven_v3",
+   "file": "6_grandpa_danish.mp3",
+   "secs": 13.84
+  }
+ ]
+}
