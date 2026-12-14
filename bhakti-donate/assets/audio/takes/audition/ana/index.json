@@ -1,0 +1,54 @@
+{
+ "role": "ANA",
+ "text": "Guruji, how do I forgive someone who hurt my family?",
+ "takes": [
+  {
+   "n": 1,
+   "label": "esha_warm",
+   "voice_id": "NxYGDTZngCTtbvawEZyg",
+   "model": "eleven_v3",
+   "file": "1_esha_warm.mp3",
+   "secs": 3.76
+  },
+  {
+   "n": 2,
+   "label": "priya_warm",
+   "voice_id": "cAH4YVTUer5jdQZqS1Pr",
+   "model": "eleven_v3",
+   "file": "2_priya_warm.mp3",
+   "secs": 4.24
+  },
+  {
+   "n": 3,
+   "label": "meenakshi",
+   "voice_id": "lyecpOZOEhQPx3iPunu7",
+   "model": "eleven_v3",
+   "file": "3_meenakshi.mp3",
+   "secs": 4.64
+  },
+  {
+   "n": 4,
+   "label": "jyothi",
+   "voice_id": "QCzL5yD6UcwZgNMhRj6G",
+   "model": "eleven_v3",
+   "file": "4_jyothi.mp3",
+   "secs": 3.84
+  },
+  {
+   "n": 5,
+   "label": "kiran_calm",
+   "voice_id": "aeot7wcpR1uC2SDFDrFs",
+   "model": "eleven_v3",
+   "file": "5_kiran_calm.mp3",
+   "secs": 4.4
+  },
+  {
+   "n": 6,
+   "label": "shanaya_hinglish",
+   "voice_id": "tW86gkLZCsTL5jRrTBBw",
+   "model": "eleven_v3",
+   "file": "6_shanaya_hinglish.mp3",
+   "secs": 3.52
+  }
+ ]
+}

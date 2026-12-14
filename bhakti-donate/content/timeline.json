@@ -1,0 +1,124 @@
+{
+ "_note": "Single source of truth for timing (same model as interview-prep-film). Each beat's first clip starts `lead` s in; clips inside a beat are `gap` s apart; a beat never starts its line before the previous line has ended plus `breath`, so long lines slide later beats. Beat 9 (Razorpay) is visual-only. Booth cut, storyboard v1.7 (12 Dec): the twin speaks first in beat 3, then the narrator; beat 6 is the narrator then the twin's 11 s answer. The film loops back to 0 after `end`. Round 1 (12 Dec): no twin voice in beat 3; beat 6 is narrator, Ananya (Zara) asking, then the twin; narr_05 trimmed to start at \"Find your guru\". Round 2: frame 4 (Kamla, Rohan, Keerthana) cut; frame 9 faster (~2.5 s); loop ~1:32.",
+ "lead": 0.3,
+ "gap": 0.5,
+ "breath": 0.6,
+ "end": 92.0,
+ "beats": [
+  {
+   "id": "1",
+   "start": 0.0,
+   "clips": [
+    "narr_01"
+   ],
+   "name": "The far seat"
+  },
+  {
+   "id": "2",
+   "start": 6.0,
+   "clips": [
+    "narr_02"
+   ],
+   "name": "From afar"
+  },
+  {
+   "id": "3",
+   "start": 10.5,
+   "clips": [
+    "narr_03"
+   ],
+   "name": "Your guru, any hour"
+  },
+  {
+   "id": "5",
+   "start": 18.4,
+   "clips": [
+    "narr_05"
+   ],
+   "name": "His profile"
+  },
+  {
+   "id": "6",
+   "start": 23.4,
+   "clips": [
+    "narr_06",
+    "ana_06",
+    "twin_06"
+   ],
+   "name": "Talk to twin"
+  },
+  {
+   "id": "7",
+   "start": 42.2,
+   "clips": [
+    "narr_07"
+   ],
+   "name": "Free, and optional"
+  },
+  {
+   "id": "8",
+   "start": 47.2,
+   "clips": [
+    "narr_08"
+   ],
+   "name": "Support Swami Haridhyan"
+  },
+  {
+   "id": "9",
+   "start": 56.4,
+   "clips": [],
+   "name": "Paid"
+  },
+  {
+   "id": "10",
+   "start": 58.9,
+   "clips": [
+    "narr_10"
+   ],
+   "name": "Thank you, Ananya"
+  },
+  {
+   "id": "11",
+   "start": 65.2,
+   "clips": [
+    "narr_11"
+   ],
+   "name": "It all comes home"
+  },
+  {
+   "id": "12",
+   "start": 73.0,
+   "clips": [
+    "narr_12"
+   ],
+   "name": "On her profile"
+  },
+  {
+   "id": "13",
+   "start": 77.9,
+   "clips": [
+    "narr_13"
+   ],
+   "name": "Seek, any hour"
+  },
+  {
+   "id": "14",
+   "start": 83.8,
+   "clips": [
+    "narr_14"
+   ],
+   "name": "End card"
+  }
+ ],
+ "keys": {
+  "1": "1",
+  "2": "3",
+  "3": "5",
+  "4": "6",
+  "5": "8",
+  "6": "10",
+  "7": "11",
+  "8": "13",
+  "9": "14"
+ }
+}
