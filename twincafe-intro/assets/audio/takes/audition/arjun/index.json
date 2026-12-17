@@ -1,0 +1,38 @@
+{
+ "role": "ARJUN",
+ "text": "So where do I even start with my three pilots?",
+ "takes": [
+  {
+   "n": 1,
+   "label": "nikhil",
+   "voice_id": "gX28yZeQHE9L4d5iYqPy",
+   "model": "eleven_v3",
+   "file": "1_nikhil.mp3",
+   "secs": 2.48
+  },
+  {
+   "n": 2,
+   "label": "yuvraj",
+   "voice_id": "6RtYPC5VeaKzYklxDdHH",
+   "model": "eleven_v3",
+   "file": "2_yuvraj.mp3",
+   "secs": 2.56
+  },
+  {
+   "n": 3,
+   "label": "shlok",
+   "voice_id": "2i7LhYjvw41fgbcqlf3Z",
+   "model": "eleven_v3",
+   "file": "3_shlok.mp3",
+   "secs": 2.4
+  },
+  {
+   "n": 4,
+   "label": "shivay",
+   "voice_id": "gzqn8LXDDRSbWvn19pDo",
+   "model": "eleven_v3",
+   "file": "4_shivay.mp3",
+   "secs": 2.96
+  }
+ ]
+}

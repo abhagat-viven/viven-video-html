@@ -1,0 +1,110 @@
+{
+ "_note": "Single source of truth for timing (bhakti-donate model). Each beat starts its first clip `lead` s in; clips in a beat are `gap` s apart; layoutVoice() slides later beats if a line runs long (`breath`). Storyboard v3.1 (17 Dec). Beat 7: narrator, then Meera's twin speaks in the full-screen call (meera_07 audio plays with the lip-sync video). Build (17 Dec): beat 7 at 50.2 so the chat in beat 6 can finish; beat 9 at 71.0 so the readout in beat 8 holds. Speed: narrator at 1.2x (tools/speed.py); beat starts = previous line end + its hold. 17 Dec: Arjun asks on the call (arjun_07); one bar (2.174 s) of the call breakdown repeated in every bed, later beats shifted by that bar.",
+ "lead": 0.3,
+ "gap": 0.5,
+ "breath": 0.6,
+ "end": 103.27,
+ "beats": [
+  {
+   "id": "1",
+   "start": 0.0,
+   "clips": [
+    "narr_01"
+   ],
+   "name": "Sixty years"
+  },
+  {
+   "id": "2",
+   "start": 4.13,
+   "clips": [
+    "narr_02"
+   ],
+   "name": "Every decade"
+  },
+  {
+   "id": "3",
+   "start": 10.11,
+   "clips": [
+    "narr_03"
+   ],
+   "name": "In demand"
+  },
+  {
+   "id": "4",
+   "start": 18.26,
+   "clips": [
+    "narr_04"
+   ],
+   "name": "Meet Meera's twin"
+  },
+  {
+   "id": "5",
+   "start": 28.04,
+   "clips": [
+    "narr_05"
+   ],
+   "name": "Built from what she knows"
+  },
+  {
+   "id": "6",
+   "start": 36.2,
+   "clips": [
+    "narr_06"
+   ],
+   "name": "Late one night"
+  },
+  {
+   "id": "7",
+   "start": 46.52,
+   "clips": [
+    "narr_07",
+    "arjun_07",
+    "meera_07"
+   ],
+   "name": "Face to face"
+  },
+  {
+   "id": "8",
+   "start": 60.654,
+   "clips": [
+    "narr_08"
+   ],
+   "name": "Her advice, as an agent"
+  },
+  {
+   "id": "8b",
+   "start": 69.894,
+   "clips": [
+    "narr_06b"
+   ],
+   "name": "While she slept"
+  },
+  {
+   "id": "9",
+   "start": 78.584,
+   "clips": [
+    "narr_09"
+   ],
+   "name": "Her time, where it matters"
+  },
+  {
+   "id": "10",
+   "start": 86.194,
+   "clips": [
+    "narr_10"
+   ],
+   "name": "Fellow alumni are here"
+  },
+  {
+   "id": "11",
+   "start": 94.344,
+   "clips": [
+    "narr_11"
+   ],
+   "name": "End card"
+  }
+ ],
+ "speed": 1.2,
+ "bpm": 110.39999999999998,
+ "stretch": 1.08696
+}

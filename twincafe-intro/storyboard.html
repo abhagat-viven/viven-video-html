@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinCafe intro film · storyboard</title>
+<meta name="claude:search" content="A video storyboard for a short TwinCafe introduction film, cut for an alumni day event. Eleven numbered 16:9 frames redraw the real TwinCafe product: a twin's public profile, training, a late-night chat, a talking-avatar call with a playable lip-synced clip, an agent's deck review and the expert's agent inbox, framed by alumni-event bookends in maroon. Each frame carries its voiceover line and motion notes, followed by a timing table and the swaps for a generic cut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* TwinCafe intro film, IIT Delhi Alumni Day cut. Storyboard v2, 17 Dec 2026.
+   v2: every product frame is redrawn from the live product and the design prototype (computed styles, Phosphor icons),
+   with an AI portrait for Meera and a lip-synced avatar clip (WaveSpeed Seedance, as in the Bhakti film). */
+:root{color-scheme:light dark;
+  --page:light-dark(#EEEAE6,#16141A);--card:light-dark(#fff,#211E25);--line:light-dark(#E4DFD9,#34303A);
+  --txt:light-dark(#16141A,#EEEAE6);--sub:light-dark(#5b5560,#B5AEB9);--mut:light-dark(#8a838f,#8f8896);
+  --maroon:#851010;--maroon-d:#5C0A0A;--gold:#E8B65A;--ink:#16141A;--accent:#E44D86;
+  --f-head:'Instrument Serif',Georgia,serif;--f-ui:'Geist',system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--page);color:var(--txt);font:16px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.board{max-width:1760px;margin:0 auto;padding:56px 40px 120px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:44px}
+header.top h1{font:400 52px/1.05 var(--f-head)}
+header.top p{color:var(--sub);max-width:900px;margin-top:10px}
+header.top .meta{font-size:13px;color:var(--sub);text-align:right;line-height:1.7}
+section{margin-bottom:64px}
+h2{font:400 34px/1.1 var(--f-head);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.note h3{font:400 26px/1.1 var(--f-head);margin-bottom:10px}
+.note p,.note li{font-size:15px;color:var(--sub);margin-bottom:8px}
+.note li{margin-left:18px}.note b{color:var(--txt);font-weight:600}
+.read{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 32px}
+.read p{font:400 23px/1.45 var(--f-head);margin-bottom:10px}
+.read p small{font:600 11px var(--f-ui);color:var(--mut);letter-spacing:.08em;margin-right:10px;vertical-align:3px}
+.read p.bk{color:#9B1C1C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .read p.bk{color:#F2A3A3}}
+:root[data-theme=dark] .read p.bk{color:#F2A3A3}
+.part{display:flex;align-items:center;gap:12px;margin:40px 0 20px;font-weight:600;font-size:14px;color:var(--sub)}
+.part i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,620px),1fr));gap:40px 44px}
+.fw h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.fw h4 small{color:var(--mut);font-weight:500;margin-left:6px}
+.fw p{font-size:14px;color:var(--sub);margin-bottom:6px}
+.fw p.vo{color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:15px}
+.fw p.vo b{font-size:11px;letter-spacing:.1em;color:var(--accent);margin-right:8px}
+.fw p.vo.bk b{color:#C2410C}
+.play{font:600 14px var(--f-ui);border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:10px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 36px rgba(0,0,0,.10);cursor:zoom-in;background:#F6EFE8}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:var(--ink);font-family:var(--f-ui)}
+.tag{position:absolute;left:28px;bottom:24px;z-index:60;font:600 15px/1 var(--f-ui);letter-spacing:.06em;color:#9a3412;background:#FFEDD5;border:1px solid #FDBA74;border-radius:7px;padding:9px 11px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.flag{display:inline-block;font-size:11px;font-weight:600;color:#9a3412;background:#FFEDD5;border-radius:4px;padding:2px 6px;margin-left:4px}
+.scroll{overflow-x:auto}
+.lb{position:fixed;inset:0;background:rgba(18,16,22,.88);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out}
+.lb.open{display:flex}.lb .lbf{position:relative;overflow:hidden;border-radius:6px}
+@media(max-width:600px){.board{padding:32px 16px 80px}header.top h1{font-size:38px}.read p{font-size:19px}}
+
+/* ===== film primitives (1920×1080) ===== */
+.grd{position:absolute;inset:0;background:radial-gradient(62% 70% at 0% 0%,#EC9A64 0%,rgba(236,154,100,0) 72%),radial-gradient(42% 62% at 100% 42%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(58% 62% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 76%),radial-gradient(46% 56% at 0% 100%,#F2A6BC 0%,rgba(242,166,188,0) 72%),#F6E6E0}
+.bkg{position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.07),rgba(0,0,0,0) 60%),linear-gradient(160deg,var(--maroon) 0%,var(--maroon-d) 100%)}
+.hd{position:absolute;left:0;right:0;top:64px;text-align:center;font:400 76px/1.04 var(--f-head);letter-spacing:-.005em;z-index:10;color:rgba(38,38,37,.95)}
+.hd em{font-style:italic;color:var(--accent)}
+.hd.w{color:#fff}.hd.w em{color:var(--gold)}
+.lbl{position:absolute;font:600 20px/1 var(--f-ui);color:#5F3DCC;background:#FFFEFC;border:1px solid rgba(95,61,204,.18);border-radius:999px;padding:12px 20px;box-shadow:0 8px 24px rgba(40,30,90,.10);z-index:30;display:flex;align-items:center;gap:10px}
+.sky{position:absolute;left:0;right:0;bottom:0;height:430px}
+.lights{position:absolute;left:0;right:0;top:300px;height:120px}
+.lights i{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFD98A;box-shadow:0 0 18px 6px rgba(255,200,110,.45)}
+.jub{position:absolute;left:0;right:0;top:250px;text-align:center;font:600 22px/1 var(--f-ui);letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.dec{position:absolute;width:250px;height:150px;border-radius:20px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:22px;color:#fff}
+.dec b{display:block;font:400 54px/1 var(--f-head);color:var(--gold)}
+.dec span{font:500 20px/1.3 var(--f-ui);color:rgba(255,255,255,.85)}
+
+/* ===== product kit (real CSS px, measured from twincafe.com and the design prototype; scaled as a whole window) ===== */
+.pw{position:absolute;transform-origin:0 0;border-radius:14px;overflow:hidden;background:#F4F1EE;box-shadow:0 1px 2px rgba(20,16,10,.06),0 30px 70px rgba(30,20,10,.16);font:400 14px/20px 'Geist',system-ui,sans-serif;color:rgba(38,38,37,.9)}
+.pw.bare{box-shadow:0 1px 2px rgba(20,16,10,.06),0 24px 60px rgba(30,20,10,.14)}
+.chrome{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#ECE8E3;border-bottom:1px solid rgba(38,38,37,.07)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#D9D3CC;display:block}
+.chrome .url{margin:0 auto;font:500 12px 'Geist';color:rgba(38,38,37,.6);background:#F7F5F2;border-radius:8px;padding:4px 40px}
+.shell{display:flex;height:calc(100% - 38px)}
+.side{width:212px;flex:none;padding:14px 10px;background:#F4F1EE}
+.logo{display:flex;align-items:center;gap:6px;font:600 16px 'Geist';letter-spacing:-.02em;color:rgba(38,38,37,.9);padding:2px 6px 14px}
+.logo b{width:16px;height:16px;border-radius:4px;background:conic-gradient(#E85C8B,#B36BD9,#6E7BEA,#E8A05C,#E85C8B);display:block}
+.srch{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:10px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.12);color:rgba(38,38,37,.55);font-size:13px;margin-bottom:12px}
+.srch span{margin-left:auto;font-size:11px}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;font-size:13.5px;color:rgba(38,38,37,.85)}
+.nav.on{background:rgba(38,38,37,.07);font-weight:500}
+.nav .bd{margin-left:auto;min-width:18px;height:18px;border-radius:9px;background:#5F3DCC;color:#fff;font:600 11px/18px 'Geist';text-align:center;padding:0 5px}
+.nav .live{margin-left:auto;font-size:11px;color:rgba(38,38,37,.6);display:flex;align-items:center;gap:4px}
+.nav .live:before{content:'';width:6px;height:6px;border-radius:50%;background:#16A34A}
+.mainp{flex:1;margin:8px 8px 8px 0;border-radius:20px;background:#F9F7F4;border:1px solid rgba(0,0,0,.06);padding:22px 26px;overflow:hidden;position:relative}
+.ph1{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph1 b{font:600 20px/28px 'Geist';color:rgba(38,38,37,.9)}
+.ph1 small{display:block;font-size:12px;color:rgba(38,38,37,.65);font-weight:400}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:#FFFEFC;box-shadow:0 0 0 1px rgba(38,38,37,.1);font:600 12.5px 'Geist';white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs span{height:28px;padding:0 11px;border-radius:999px;font:600 11.5px/28px 'Geist';background:rgba(38,38,37,.06)}
+.tabs span.on{background:#EDE8FB;color:#4B2FB0;box-shadow:inset 0 0 0 1px rgba(95,61,204,.35)}
+.card{background:#FDFBF9;border:1px solid rgba(38,38,37,.07);border-radius:12px}
+.btnp{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:#5F3DCC;color:#FFFEFC;font:600 14px/20px 'Geist';white-space:nowrap}
+.btns{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:rgba(38,38,37,.05);font:600 14px/20px 'Inter',sans-serif;letter-spacing:-.07px;white-space:nowrap}
+.btnc{width:36px;height:36px;border-radius:999px;background:rgba(38,38,37,.05);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.av{border-radius:9999px;overflow:hidden;flex:none;background:#E9E3DC center/cover no-repeat;position:relative}
+.dt{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#5F3DCC;box-shadow:0 0 0 2px #FFFEFC;display:flex;align-items:center;justify-content:center}
+.mut{color:rgba(38,38,37,.7)}
+.xs{font-size:12px;line-height:16px}
+.sm{font-size:14px;line-height:20px}
+.chip{display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:10px;font:600 12px/16px 'Geist';background:rgba(255,161,0,.08)}
+.chip.g{background:rgba(22,163,74,.10);color:#166534}
+.chip.v{background:rgba(95,61,204,.10);color:#4B2FB0}
+/* chat */
+.tbub{display:flow-root;padding:10px 16px;background:#FDFBF9;border-radius:20px;font:400 14px/20px 'Geist';color:#374151;box-shadow:inset 0 0 0 1px rgba(38,38,37,.05)}
+.ubub{display:flow-root;padding:12px 16px;background:rgba(38,38,37,.045);border-radius:20px;font:400 14px/20px 'Geist'}
+.tm{margin:4px 0 0 12px;font-size:12px;line-height:16px;color:rgba(38,38,37,.7)}
+.revpill{display:block;width:max-content;margin:0 auto 18px;font:500 12px/16px 'Geist';color:rgba(38,38,37,.7);background:rgba(38,38,37,.05);border-radius:999px;padding:5px 12px}
+.comp{border-radius:16px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.2);padding:12px 12px 8px}
+.comp .ph{font-size:14px;color:rgba(38,38,37,.5);padding:2px 4px 14px}
+.comp .row{display:flex;align-items:center;justify-content:space-between}
+.think{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(38,38,37,.7)}
+.think i{width:8px;height:8px;border-radius:50%;background:#8B5CF6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+/* files, status */
+.file{display:flex;align-items:center;gap:12px;border:1px solid rgba(38,38,37,.07);border-radius:8px;padding:0 4px 0 0;background:#FDFBF9}
+.file .in{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:rgba(38,38,37,.054);flex:1}
+.file b{display:block;font:600 14px/20px 'Geist';white-space:nowrap}
+.file small{display:block;font-size:14px;line-height:20px;color:rgba(38,38,37,.7);white-space:nowrap}
+.stat{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.stat .ic{width:32px;height:32px;border-radius:50%;background:rgba(38,38,37,.05);display:flex;align-items:center;justify-content:center;flex:none}
+.stat b{display:block;font:600 14px/20px 'Geist'}
+/* phone */
+.phone{position:absolute;width:420px;height:860px;border-radius:62px;background:#0F0F10;padding:14px;box-shadow:0 40px 90px rgba(30,20,40,.30)}
+.scr{width:100%;height:100%;border-radius:50px;overflow:hidden;position:relative;background:linear-gradient(180deg,#C9B8D8 0%,#E8C3B0 55%,#F2D8C4 100%)}
+.scr .clk{position:absolute;left:0;right:0;top:70px;text-align:center;color:#fff;font:300 92px/1 'Inter',sans-serif;letter-spacing:-2px;text-shadow:0 2px 20px rgba(0,0,0,.08)}
+.scr .dte{position:absolute;left:0;right:0;top:48px;text-align:center;color:rgba(255,255,255,.92);font:600 18px 'Inter',sans-serif}
+.ios{position:relative;margin:0 12px 8px;border-radius:22px;background:rgba(250,248,246,.72);backdrop-filter:blur(20px);padding:12px 14px 13px 54px;font-family:'Inter',sans-serif}
+.ios .ai{position:absolute;left:12px;top:13px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px 'Inter'}
+.ios .h{display:flex;justify-content:space-between;font:600 14px 'Inter';color:#111}
+.ios .h span{font-weight:400;color:rgba(0,0,0,.45);font-size:12.5px}
+.ios .m{font:400 14px/1.3 'Inter';color:rgba(0,0,0,.82);margin-top:1px}
+/* call */
+.call{position:absolute;width:480px;height:760px;transform-origin:0 0;border-radius:24px;overflow:hidden;background:#141316;box-shadow:0 30px 90px rgba(20,10,30,.35);font-family:'Geist',sans-serif}
+.call video,.call .poster{position:absolute;left:0;top:0;width:100%;height:600px;object-fit:cover;object-position:52% 30%;background:#ddd center/cover}
+.call .top{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between}
+.call .who{display:flex;align-items:center;gap:8px;background:rgba(255,254,252,.92);border-radius:999px;padding:4px 14px 4px 4px;font:600 13px/16px 'Geist';color:rgba(38,38,37,.9)}
+.call .who small{display:block;font:500 11px/14px 'Geist';color:#16A34A}
+.call .rt{display:flex;gap:6px}
+.call .rt span{height:30px;border-radius:999px;background:rgba(20,19,22,.45);color:#fff;font:600 12px/30px 'Geist';padding:0 12px;display:flex;align-items:center;gap:6px}
+.call .cap{position:absolute;left:24px;right:24px;top:476px;text-align:center;font:500 17px/24px 'Geist';color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.call .bar{position:absolute;left:0;right:0;top:600px;bottom:0;background:#141316;display:flex;justify-content:center;gap:38px;padding-top:26px}
+.call .bar div{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12px 'Geist';color:rgba(255,255,255,.75)}
+.call .bar span{width:52px;height:52px;border-radius:50%;background:#2A282E;display:flex;align-items:center;justify-content:center}
+.call .bar span.end{background:#E5484D}
+.call .disc{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 11px 'Geist';color:rgba(255,255,255,.45)}
+/* alumni page */
+.ap{position:absolute;left:150px;top:200px;width:1620px;height:800px;border-radius:26px;overflow:hidden;background:#FBF8F4;box-shadow:0 30px 80px rgba(40,10,10,.30);font-family:'Manrope',sans-serif}
+.ap .hero{height:430px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.07),rgba(0,0,0,0) 60%),linear-gradient(160deg,#851010,#5C0A0A);padding:56px 64px;color:#fff;position:relative}
+.ap .lock{display:flex;align-items:center;gap:14px;font:600 16px 'Manrope';color:rgba(255,255,255,.85)}
+.ap .lock i{display:block;width:168px;height:40px;border-radius:8px;background:rgba(255,255,255,.95)}
+.ap h6{font:400 66px/1.05 'Instrument Serif';max-width:880px;margin:26px 0 16px}
+.ap .sub{font:400 21px/1.45 'Manrope';color:rgba(255,255,255,.82);max-width:760px}
+.ap .cta{display:flex;gap:14px;margin-top:26px}
+.ap .cta span{height:52px;padding:0 26px;border-radius:999px;font:700 19px/52px 'Manrope'}
+.ap .photo{position:absolute;right:64px;top:46px;width:380px;height:440px;border-radius:22px;background:linear-gradient(180deg,#2A1640 0%,#7A3B3B 45%,#E8A36B 100%);overflow:hidden}
+.ap .row{display:flex;gap:26px;padding:46px 64px}
+.al{width:340px;background:#fff;border-radius:22px;box-shadow:0 2px 10px rgba(60,20,20,.08);padding:24px;text-align:center}
+.al .av{width:118px;height:118px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font:700 40px 'Manrope';color:#fff}
+.al b{display:block;font:700 23px 'Manrope'}
+.al small{display:block;font:500 17px 'Manrope';color:#8a838f;margin:4px 0 16px}
+.al .b2{display:inline-block;font:700 17px/44px 'Manrope';padding:0 22px;border-radius:999px;background:#851010;color:#fff}
+.al.add{box-shadow:inset 0 0 0 3px #E2C9C9;background:#FDF8F7}
+.al.add .av{background:#F3E4E4;color:#851010;font-size:58px}
+.al.add .b2{background:#fff;color:#851010;box-shadow:inset 0 0 0 2px #851010}
+.qr{position:absolute;width:230px;height:230px;background:#fff;border-radius:18px;padding:22px}
+.qr div{width:100%;height:100%;background:repeating-conic-gradient(#3a1010 0 25%,#fff 0 50%) 0 0/34px 34px;border-radius:4px}
+
+/* v3 additions: public header, knowledge page, floating items, photos, full-screen call, agent card */
+.pubh{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 26px;background:#FAF8F3;border-bottom:1px solid rgba(38,38,37,.06);font:500 13px 'Manrope',sans-serif;color:rgba(38,38,37,.9)}
+.pubh nav{display:flex;gap:26px}
+.laurel{display:inline-block;width:10px;height:20px;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20'%3E%3Cpath d='M8.5 19C4 16.5 1.6 12 2.2 4' stroke='%23262625' fill='none' stroke-width='.9'/%3E%3Cellipse cx='2.4' cy='5.5' rx='1.1' ry='2.2' transform='rotate(-20 2.4 5.5)' fill='%23262625'/%3E%3Cellipse cx='2.6' cy='10' rx='1.1' ry='2.2' transform='rotate(-35 2.6 10)' fill='%23262625'/%3E%3Cellipse cx='4.3' cy='14.2' rx='1.1' ry='2.2' transform='rotate(-55 4.3 14.2)' fill='%23262625'/%3E%3C/svg%3E") center/contain no-repeat}
+.laurel.r{transform:scaleX(-1)}
+.sec{display:block;font:600 13.5px 'Geist';margin-bottom:10px;color:rgba(38,38,37,.9)}
+.srcc{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 14px 24px}
+.srcc>div{display:flex;align-items:center;gap:8px;font:500 13.5px 'Geist'}
+.lg{width:16px;height:16px;border-radius:3px;color:#fff;font:700 10px/16px 'Inter',sans-serif;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.added{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(38,38,37,.15);font:500 11px 'Geist';color:rgba(38,38,37,.75)}
+.srchbox{display:flex;align-items:center;gap:8px;height:34px;border-radius:999px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.15);padding:0 14px;font-size:12.5px;color:rgba(38,38,37,.5)}
+.cat{display:flex;align-items:center;gap:10px;height:35px;font:400 13px 'Geist';color:rgba(38,38,37,.9)}
+.cat>span:last-child{margin-left:auto;color:rgba(38,38,37,.7);font-size:12.5px}
+.cat::after{content:'›';color:rgba(38,38,37,.55);font-size:16px;margin-left:10px}
+.flt{position:absolute;width:478px;background:#FDFBF9;border:1px solid rgba(38,38,37,.07);border-radius:20px;padding:20px 22px 22px;box-shadow:0 18px 50px rgba(30,20,10,.12);font-family:'Geist',sans-serif;color:rgba(38,38,37,.9)}
+.flt .ft{display:flex;align-items:center;gap:10px;font:600 20px 'Geist'}
+.flt .fi{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(38,38,37,.07);background:#fff;margin-top:12px}
+.flt .fi b{display:block;font:600 17px/22px 'Geist'}
+.flt .fi small{display:block;font:400 15px/20px 'Geist';color:rgba(38,38,37,.65)}
+.fav{width:30px;height:30px;border-radius:7px;background:#111;color:#fff;font:700 15px/30px Georgia,serif;text-align:center;flex:none}
+.rec{width:34px;height:34px;border-radius:50%;background:#E5484D;display:flex;align-items:center;justify-content:center;flex:none}
+.meter{display:flex;align-items:center;gap:3px;height:26px;margin-left:auto}
+.photo{position:absolute;border-radius:28px;background:#ccc center/cover no-repeat;box-shadow:0 24px 60px rgba(20,10,30,.22);overflow:hidden}
+.cap2{position:absolute;left:22px;bottom:22px;background:rgba(10,10,12,.55);backdrop-filter:blur(12px);color:#fff;font:600 22px 'Geist';padding:10px 18px;border-radius:999px}
+.thead{display:flex;align-items:center;gap:10px;padding:20px 20px 12px}
+.tb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px;border-radius:999px;font:400 12px 'Geist';color:rgba(38,38,37,.9)}
+.tbi{width:28px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:rgba(38,38,37,.7)}
+.fc-area{position:absolute;left:0;top:0;width:1920px;height:946px;overflow:hidden;border-radius:0 0 28px 28px;background:#111}
+.fc-blur{position:absolute;left:-80px;top:-80px;width:2080px;height:1106px;background:center/cover;filter:blur(48px) brightness(.62)}
+.fc-vid{position:absolute;left:119px;top:0;width:1682px;height:946px}
+.fc-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.fc-pill{position:absolute;display:flex;align-items:center;gap:12px;height:62px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(12px);color:#fff;font:400 18px 'Geist';z-index:5}
+.fc-pill b{display:block;font:600 18px/23px 'Geist'}
+.fc-pill small{display:block;font:400 15px/19px 'Geist';opacity:.85}
+.fc-cap{position:absolute;left:330px;right:330px;top:806px;text-align:center;font:500 32px/42px 'Geist';color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.fc-bar{position:absolute;left:0;right:0;top:960px;display:flex;justify-content:center;gap:48px}
+.fc-bar>div{display:flex;flex-direction:column;align-items:center;gap:7px;font:400 15px 'Geist';color:#fff}
+.fc-bar span{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff}
+.fc-bar span.end{background:#F75445}
+.fc-disc{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 12px 'Geist';color:rgba(255,255,255,.55)}
+.agic{width:36px;height:36px;border-radius:50%;background:#E9E4FB;color:#5F3DCC;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.fnd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.fx{padding:2px 0 4px}
+.chipw{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:6px 12px}
+.ap{top:172px;height:880px}
+.ap .hero{height:392px;padding:40px 64px}
+.ap h6{font-size:52px;margin:18px 0 10px;max-width:820px}
+.ap .sub{font-size:18px;max-width:720px}
+.ap .cta{margin-top:18px}
+.ap .row{padding:30px 40px;justify-content:center;gap:20px}
+.ap .row .al{width:284px;padding:20px}
+.ap .row .al b{font-size:20px;white-space:nowrap}
+.ap .row .al small{font-size:15px;white-space:nowrap}
+.ap .row .al .ph{height:226px}
+.ap .photo2{position:absolute;right:64px;top:36px;width:300px;height:320px;border-radius:22px;background:center 40%/cover;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.al .ph{width:100%;height:232px;border-radius:16px;background:50% 18%/cover no-repeat;margin-bottom:14px}
+.al .ph.plus{display:flex;align-items:center;justify-content:center;background:#F3E4E4;color:#851010;font:300 84px/1 'Manrope',sans-serif}
+</style>
+</head>
+<body>
+<div class="board">
+
+<header class="top">
+  <div>
+    <h1>TwinCafe intro film: storyboard</h1>
+    <p>A generic TwinCafe film (one expert's twin, one evening) with event bookends. This cut opens and closes on IIT Delhi's Diamond Jubilee Alumni Day; other events swap only the two bookends. Product frames are redrawn from the live product and the design prototype.</p>
+  </div>
+  <div class="meta">Storyboard v3.3 · 17 Dec 2026<br>About 1:32 · 12 frames<br>Script for approval</div>
+</header>
+
+<section>
+  <h2>What changed in v3.2–3.3: the wow</h2>
+  <div class="cols">
+    <div class="note"><h3>New 8b · While she slept</h3><p>The scale moment. After Arjun's night, we pull back: her twin answered <b>41 more alumni</b> overnight, from Bengaluru to London to San Francisco, each card with its city, local time and batch. A counter ticks up as they land. Frame 9's “answered overnight” list now carries the same 41.</p></div>
+    <div class="note"><h3>10 flows into 11</h3><p>No second card saying the same thing. On “Six decades”, the alumni page falls away and its five twin cards shrink into the row of faces; “Now you can ask them.” lands under them with the IITDAA × TwinCafe lockup. One continuous move, so the end card is the payoff of frame 10. (10b, a real answer from Chetan's twin, was tried and cut: it repeated 10 and 11.)</p></div>
+    <div class="note"><h3>Pace and punch</h3><p>Narration at 1.25×. Every cut lands on the beat of a new 120 BPM bed built to the film. A camera push into the “@Meera?” notification; Meera's twin fills the whole screen the moment she speaks; the end card is its own frame now, with the real twins gathered behind “Now you can ask them.”</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Voiceover read-through <span style="font:500 15px var(--f-ui);color:var(--sub)">· about 205 words · narrator Alok · maroon = event bookend</span></h2>
+  <div class="read">
+    <p class="bk"><small>A1</small>Six decades of IIT Delhi.</p>
+    <p class="bk"><small>A2</small>Founders, scientists, leaders, all with experience worth asking about.</p>
+    <p><small>N1</small>Experience like yours is in demand at work, and everywhere else. Everyone wants a few minutes of it, and there's one of you.</p>
+    <p><small>N2</small>Meera, from the 2005 batch, has weeks like this. So she made a digital twin on TwinCafe, an AI that answers from her experience.</p>
+    <p><small>N3</small>She trained it on what she's shared: her posts, docs, frameworks and blogs, and stories she told it out loud.</p>
+    <p><small>N4</small>Late one night, Arjun, a founder from the 2019 batch, asks her twin about pricing. It answers the way Meera would.</p>
+    <p><small>N5</small>He wants to talk it through, so he meets her twin face to face.</p>
+    <p><small>N6</small>Meera also built an agent on her twin that reviews pitch decks. So Arjun gets her advice on his, the same night.</p>
+    <p><small>N6b</small>And he's not alone. While Meera slept, her twin answered forty-one more alumni, from Bengaluru to London to San Francisco.</p>
+    <p><small>N7</small>Next morning, Meera reviews his deck herself. Her twin handled the rest, so her time goes where it matters.</p>
+    <p class="bk"><small>B1</small>Fellow alumni are already making their twins. Find your batchmates, and make your own.</p>
+    <p class="bk"><small>B2</small>Six decades of IIT Delhi. Now, just a question away.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Frames</h2>
+  <p style="color:var(--sub);margin-bottom:8px">Click any frame to see it full size. Big headlines carry the story so it still reads in a loud hall.</p>
+
+  <div class="part"><i style="background:#851010"></i>Opening bookend · IIT Delhi</div>
+  <div class="frames">
+    <div class="fw">
+      <h4>1 · Alumni Day <small>0:00–0:04</small></h4>
+      <p class="vo bk"><b>A1</b>“Six decades of IIT Delhi.”</p>
+      <p>Fade up from black on the campus at dusk, washed in the alumni page's maroon. Lights come on left to right (80 ms stagger), then “Six decades of IIT Delhi” rises 16 px and fades in on “Sixty”.</p>
+      <div class="frame"><div class="stage">
+        <div style="position:absolute;inset:-40px;background:url(assets/real/campus.jpg) 50% 60%/cover;filter:blur(3px) saturate(.9) brightness(.55)"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(92,10,10,.78) 0%,rgba(133,16,16,.55) 45%,rgba(60,6,6,.85) 100%)"></div>
+        <div class="lights" data-lights></div>
+        <div class="jub">IIT Delhi Alumni Day</div>
+        <div class="hd w" style="top:320px;font-size:118px">Six decades of<br><em>IIT Delhi</em></div>
+        <div class="tag">CAMPUS PHOTO FROM THE ALUMNI PAGE (LOW-RES: ASK FOR A LARGER ONE) · CONFIRM WHAT THE JUBILEE MARKS</div>
+      </div></div>
+    </div>
+    <div class="fw">
+      <h4>2 · Every decade, worth asking <small>0:04–0:10</small></h4>
+      <p class="vo bk"><b>A2</b>“Founders, scientists, leaders, all with experience worth asking about.”</p>
+      <p>Batch cards from '66 to '26 drift up, each role lighting on its word. Then a fast dip: maroon out in 200 ms, the warm product ground up in 320 ms.</p>
+      <div class="frame"><div class="stage">
+        <div class="bkg"></div>
+        <div data-decades></div>
+        <div class="hd w" style="top:780px;font-size:84px">Experience worth <em>asking about</em></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="part"><i style="background:#5F3DCC"></i>Generic core · Meera's twin (fictional)</div>
+  <div class="frames">
+
+    <div class="fw">
+      <h4>3 · In demand <small>0:10–0:17</small></h4>
+      <p class="vo"><b>N1</b>“Experience like yours is in demand at work, and everywhere else. Everyone wants a few minutes of it, and there's one of you.”</p>
+      <p>It never stops moving. On “at work” her week fills meeting by meeting, and new invites keep squeezing in. On “everywhere else” the phone lights up, and notifications keep sliding in from the top, pushing older ones down: LinkedIn asks, WhatsApps from juniors and batchmates, intros, deck reviews, a podcast invite. Each one lands with a soft “ting”, quiet under Alok. They speed up toward “there's one of you”. The batch group's “@Meera?” stays on screen for the push into frame 4.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd"></div>
+        <div class="phone" style="left:1330px;top:110px"><div class="scr">
+          <div class="dte">Tuesday 17 December</div><div class="clk">9:41</div>
+          <div style="position:absolute;left:0;right:0;top:210px">
+            <div class="ios"><div class="ai" style="background:#0A66C2">in</div><div class="h">Rohan Mehta<span>now</span></div><div class="m">Could I get 15 minutes of your time this week?</div></div>
+            <div class="ios"><div class="ai" style="background:#25D366"><svg width="18" height="18" viewBox="0 0 256 256" fill="#fff"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Z"/></svg></div><div class="h">Priya<span>2m</span></div><div class="m">Would love your view on my pricing deck before Friday</div></div>
+            <div class="ios"><div class="ai" style="background:#1A73E8"><svg width="18" height="18" viewBox="0 0 256 256" fill="#fff"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64Z"/></svg></div><div class="h">Karan · intro<span>9m</span></div><div class="m">Meet Arjun, founder, looking for pricing advice</div></div>
+            <div class="ios"><div class="ai" style="background:#25D366"><svg width="18" height="18" viewBox="0 0 256 256" fill="#fff"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Z"/></svg></div><div class="h">Batch group<span>14m</span></div><div class="m">Anyone know someone in B2B pricing? @Meera?</div></div>
+            <div class="ios"><div class="ai" style="background:#0A66C2">in</div><div class="h">Dev Kapoor<span>21m</span></div><div class="m">Quick call to pick your brain?</div></div>
+          </div>
+        </div></div>
+        <div class="hd" style="left:120px;right:700px;top:120px;text-align:left;font-size:82px">In demand at work.<br><em>And everywhere else.</em></div>
+        <div class="pw bare" style="left:120px;top:400px;width:700px;height:420px;transform:scale(1.48);background:#fff" data-week></div>
+      </div></div>
+    </div>
+
+    <div class="fw">
+      <h4>4 · Meet Meera's twin <small>0:17–0:25</small></h4>
+      <p class="vo"><b>N2</b>“Meera, from the 2005 batch, has weeks like this. So she made a digital twin on TwinCafe, an AI that answers from her experience.”</p>
+      <p>On “Meera” the batch-group mention (“@Meera?”) lifts off the phone and flies into her public profile (one shared-element move, 600 ms), so the week we just saw becomes hers. Her line under the name carries the batch: IIT Delhi '05. It's the live profile layout: site header, photo in the violet ring, serif name, Talk to twin and Book a call, and the twin's greeting over the ask box.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd"></div>
+        <div class="hd">Meet Meera's <em>digital twin</em></div>
+        <div class="pw" style="left:330px;top:184px;width:880px;height:600px;transform:scale(1.43);background:#FAF8F3;font-family:'Manrope',sans-serif">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/meera</div></div>
+          <div class="pubh"><img src="assets/brand/twincafe-logo.svg" alt="TwinCafe" style="height:17px"><div style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;gap:6px;font-size:13px"><span data-ic="share" data-s="14"></span>Share</span><span class="av" style="width:28px;height:28px;background-image:url(assets/people/avatar/arjun.jpg)"></span></div></div>
+          <div style="padding:26px 60px 0">
+            <div style="display:flex;gap:34px;align-items:flex-start">
+              <div style="position:relative;width:164px;height:204px;flex:none">
+                <div style="position:absolute;inset:-5px;border-radius:32px;background:conic-gradient(from 128deg,#5B21A8,#8B5CF6 15%,rgba(139,92,246,.35) 35%,rgba(139,92,246,.05) 50%,rgba(139,92,246,.35) 65%,#8B5CF6 85%,#5B21A8)"></div>
+                <div style="position:absolute;inset:-1px;border-radius:28px;background:#FAF8F3"></div>
+                <div style="position:absolute;inset:3px;border-radius:25px;background:url(assets/people/meera_720.jpg) 50% 22%/cover"></div>
+              </div>
+              <div style="padding-top:4px">
+                <div style="font:400 44px/44px 'Instrument Serif',serif;color:rgba(38,38,37,.92)">Meera<sup style="font:600 11px 'Geist';color:#5F3DCC;margin-left:3px;vertical-align:28px">DT</sup></div>
+                <div style="font:400 14px/20px 'Inter',sans-serif;margin-top:6px">Product leader · B2B pricing and growth · IIT Delhi '05</div>
+                <div class="mut" style="font-size:14px;margin-top:8px;display:flex;align-items:center;gap:6px"><span class="laurel"></span>Answered 1,200+ questions<span class="laurel r"></span></div>
+                <div style="display:flex;gap:8px;margin-top:16px"><span class="btnp"><span data-ic="video" data-s="16"></span>Talk to twin</span><span class="btns"><span data-ic="cal" data-s="16"></span>Book a call</span><span class="btnc"><span data-ic="bell" data-s="18"></span></span><span class="btnc"><span data-ic="dots" data-s="18"></span></span></div>
+              </div>
+            </div>
+            <div style="margin-top:28px">
+              <div style="padding:18px 20px;background:rgba(38,38,37,.05);border:1px solid rgba(38,38,37,.07);border-radius:16px 16px 0 0">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av" style="width:28px;height:28px;background-image:url(assets/people/avatar/meera.jpg)"><span style="position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 2px #FAF8F3"></span></span><b style="font:600 14px 'Manrope'">Meera's twin</b></div>
+                <div style="font-size:14px;line-height:20px;margin-top:12px">Hi! I've spent fifteen years pricing B2B products. Ask me about your first price, discounts or packaging.</div>
+              </div>
+              <div style="background:#FFFEFC;border:1px solid rgba(38,38,37,.2);border-top:0;border-radius:0 0 16px 16px;padding:14px 8px 8px">
+                <div class="mut" style="font-size:14px;padding:0 12px 16px">Search experts or ask a question</div>
+                <div style="display:flex;justify-content:space-between;padding:0 4px"><div style="display:flex;gap:4px"><span class="btnc" style="background:none"><span data-ic="lockopen" data-s="16" class="mut"></span></span><span class="btnc"><span data-ic="plus" data-s="20" class="mut"></span></span></div><span class="btnc"><span data-ic="mic" data-s="20" class="mut"></span></span></div>
+              </div>
+              <div class="xs" style="text-align:center;margin-top:10px;color:rgba(38,38,37,.68)">Meera's twin is AI and can make mistakes. Terms &amp; Privacy.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tag">FICTIONAL EXPERT · AI PORTRAIT · QUESTION COUNT ILLUSTRATIVE</div>
+      </div></div>
+    </div>
+
+    <div class="fw">
+      <h4>5 · Built from what she knows <small>0:25–0:32</small></h4>
+      <p class="vo"><b>N3</b>“She trained it on what she's shared: her posts, docs, frameworks and blogs, and stories she told it out loud.”</p>
+      <p>Her Train → My knowledge page fills as the VO names each source: LinkedIn, YouTube and the web added, the item count climbing to 214, categories ticking up. On the right, the actual items pop in on their words: her playbook and framework, her blog posts, a voice session.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd"></div>
+        <div class="hd">Built from <em>everything she knows</em></div>
+        <div class="pw" style="left:80px;top:196px;width:1000px;height:600px;transform:scale(1.25)">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/train</div></div>
+          <div class="shell">
+            <div class="side" data-side="prod-train"></div>
+            <div class="mainp">
+              <div class="ph1"><b>Train</b><span class="ghost"><span data-ic="eye" data-s="14"></span>Preview your twin</span></div>
+              <div class="tabs"><span>Train</span><span class="on">My knowledge</span><span>Instructions</span></div>
+              <b class="sec">Sources</b>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+                <div class="card srcc"><div><span class="lg" style="background:#0A66C2">in</span>LinkedIn</div><span class="added"><span data-ic="checkc" data-s="12"></span>Added</span></div>
+                <div class="card srcc"><div><span class="lg" style="background:#FF0000"><svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span>YouTube</div><span class="added"><span data-ic="checkc" data-s="12"></span>Added</span></div>
+                <div class="card srcc"><div><span data-ic="search" data-s="15"></span>Public sources</div><span class="added"><span data-ic="checkc" data-s="12"></span>Added</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="display:flex;align-items:center;gap:8px;font:600 13px 'Geist'"><span data-ic="stack" data-s="15"></span>My knowledge</span><span><b style="font:600 18px 'Geist'">214</b> <span class="xs mut">items added</span></span></div>
+              <div class="srchbox"><span data-ic="search" data-s="13"></span>Search knowledge…</div>
+              <b class="sec" style="margin-top:14px">Categories</b>
+              <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">
+                <div class="cat"><span class="lg" style="background:#0A66C2;width:15px;height:15px;font-size:9px">in</span>LinkedIn<span>64</span></div>
+                <div class="cat"><span data-ic="globe" data-s="15"></span>Websites<span>18</span></div>
+                <div class="cat"><span data-ic="search" data-s="15"></span>Public sources<span>12</span></div>
+                <div class="cat"><span data-ic="doc" data-s="15"></span>Documents<span>11</span></div>
+                <div class="cat"><span data-ic="pen" data-s="15"></span>Written<span>7</span></div>
+                <div class="cat"><span data-ic="chat" data-s="15"></span>Expert chime<span>31</span></div>
+                <div class="cat"><span data-ic="pen" data-s="15"></span>Expert edited response<span>9</span></div>
+                <div class="cat"><span data-ic="chat" data-s="15"></span>Stories &amp; Q&amp;A<span>22</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flt" style="left:1370px;top:196px"><div class="ft"><span data-ic="doc" data-s="18"></span>Her docs and frameworks</div>
+          <div class="fi"><span data-ic="pdf" data-s="22"></span><div><b>Pricing playbook v3.pdf</b><small>Document · 24 pages</small></div></div>
+          <div class="fi"><span data-ic="pdf" data-s="22"></span><div><b>Value-metric framework.pdf</b><small>Document · 6 pages</small></div></div></div>
+        <div class="flt" style="left:1370px;top:476px"><div class="ft"><span data-ic="globe" data-s="18"></span>Blogs she wrote</div>
+          <div class="fi"><span class="fav">M</span><div><b>The wedge: what to charge first</b><small>medium.com</small></div></div>
+          <div class="fi"><span class="fav" style="background:#FF6719;color:#fff">S</span><div><b>Discounts are a product decision</b><small>meera.substack.com</small></div></div></div>
+        <div class="flt" style="left:1370px;top:756px"><div class="ft"><span data-ic="mic" data-s="18"></span>Stories, told out loud</div>
+          <div class="fi"><span class="rec"><span data-ic="mic" data-s="14" style="color:#fff"></span></span><div><b>The hardest pricing call I made</b><small>Voice session · 6 min</small></div><div class="meter" data-meter2></div></div></div>
+        <div class="tag">COUNTS AND TITLES ILLUSTRATIVE · LAYOUT FROM THE LIVE MY KNOWLEDGE PAGE</div>
+      </div></div>
+    </div>
+
+    <div class="fw">
+      <h4>6 · Late one night <small>0:32–0:39</small></h4>
+      <p class="vo"><b>N4</b>“Late one night, Arjun, a founder from the 2019 batch, asks her twin about pricing. It answers the way Meera would.”</p>
+      <p>Arjun (the founder from the intro on Meera's phone in frame 3) at his desk at 11 pm. His question sends (grey bubble), the twin's turn starts with Thinking and the violet dot, then the answer writes itself in, anchored to “answers”. The product's own line sits on top: “Answers informed and reviewed by Meera”.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd" style="background:radial-gradient(60% 70% at 0% 100%,#2A2F4F 0%,rgba(42,47,79,0) 70%),radial-gradient(50% 60% at 100% 0%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(50% 60% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 74%),#F3E4E6"></div>
+        <div class="hd">Late one night, a fellow alum <em>asks</em></div>
+        <div class="photo" style="left:90px;top:200px;width:760px;height:800px;background-image:url(assets/people/arjun_night.jpg);background-position:62% 50%"><span class="cap2">Arjun, '19 · 11:04 PM</span></div>
+        <div class="pw" style="left:900px;top:200px;width:690px;height:614px;transform:scale(1.3)">
+          <div class="thead">
+            <span class="av" style="width:36px;height:36px;background-image:url(assets/people/avatar/meera.jpg)"><span class="dt"><span data-ic="users" data-s="9" style="color:#fff"></span></span></span>
+            <div style="flex:1"><div style="font:600 16px/24px 'Geist'">Meera's Twin</div><div class="xs mut">just now</div></div>
+            <span class="tb"><span data-ic="expand" data-s="14"></span>Full Page</span>
+            <span class="tb"><span data-ic="summ" data-s="14"></span>Summarize</span>
+            <span class="tbi"><span data-ic="dotsv" data-s="16"></span></span>
+            <span class="tbi"><span data-ic="x" data-s="16"></span></span>
+          </div>
+          <div style="padding:6px 24px 0">
+            <span class="revpill">Answers informed and reviewed by Meera</span>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:16px"><div style="max-width:78%"><div class="ubub">How should I price my first B2B product? We have three pilots running and no idea what to charge.</div><div class="tm" style="text-align:right;margin-right:8px">23:04</div></div></div>
+            <div style="display:flex;gap:10px">
+              <span class="av" style="width:28px;height:28px;background-image:url(assets/people/avatar/meera.jpg)"></span>
+              <div style="flex:1"><div style="font:600 14px/20px 'Geist'">Meera's Twin</div>
+                <div class="tbub" style="margin-top:4px">Start from what it's worth to one customer, not from your costs. Give your three pilots three different prices and watch who says yes fastest. That's your first real price. It's exactly how I priced our first analytics tier.</div>
+                <div class="tm">23:04</div></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin:14px 0 14px"><div style="max-width:70%"><div class="ubub">And if all three say yes straight away?</div><div class="tm" style="text-align:right;margin-right:8px">23:05</div></div></div>
+            <div style="display:flex;gap:10px">
+              <span class="av" style="width:28px;height:28px;background-image:url(assets/people/avatar/meera.jpg)"></span>
+              <div style="flex:1"><div style="font:600 14px/20px 'Geist'">Meera's Twin</div>
+                <div class="tbub" style="margin-top:4px">Then you're too cheap. Raise it for the next one.</div></div>
+            </div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:18px" class="comp"><div class="ph">Ask a follow-up question…</div><div class="row"><span class="btnc"><span data-ic="plus" data-s="18" class="mut"></span></span><div style="display:flex;gap:6px"><span class="btnc"><span data-ic="mic" data-s="18" class="mut"></span></span><span class="btnc" style="background:#5F3DCC"><span data-ic="up" data-s="16" style="color:#fff"></span></span></div></div></div>
+        </div>
+        <div class="tag">ANSWER COPY ILLUSTRATIVE · AI PHOTO OF A FICTIONAL FOUNDER</div>
+      </div></div>
+    </div>
+
+    <div class="fw">
+      <h4>7 · Face to face <small>0:39–0:46</small></h4>
+      <p class="vo"><b>N5</b>“He wants to talk it through, so he meets her twin face to face.” <span style="color:var(--sub)">Laid out like the donation film's ask: “Talk it through, face to face” and Arjun's card on the left (a SPEAKING waveform, his words appearing as he says “So where do I even start with my three pilots?”), the call window on the right with her twin's video, her reply appearing word by word under it. Built in the film; this drawing is the earlier full-screen version.</span></p>
+      <p>He taps Talk to twin and maximises the call: the live full-screen layout (the video over a blurred copy of itself, the speaker pill top-left, Auto and minimise top-right, Captions, Mute and End below). Her twin's reply plays with captions. Use the button under the frame for sound.</p>
+      <div class="frame"><div class="stage" style="background:#0B0B0C">
+        <div class="fc-area"><div class="fc-blur" style="background-image:url(assets/people/meera_wide.jpg)"></div>
+        <div class="fc-vid"><video id="v7" src="assets/video/meera_07.mp4" poster="assets/people/meera_wide.jpg" autoplay muted loop playsinline></video></div></div>
+        <div class="fc-pill" style="left:24px;top:24px;padding:8px 24px 8px 8px"><span class="av" style="width:48px;height:48px;background-image:url(assets/people/avatar/meera.jpg)"></span><div><b>Meera's Twin</b><small>Speaking</small></div></div>
+        <div style="position:absolute;right:24px;top:24px;display:flex;gap:12px"><div class="fc-pill" style="position:static;padding:0 20px;height:64px"><span data-ic="globe" data-s="20"></span>Auto<span data-ic="caret" data-s="14" style="transform:rotate(90deg)"></span></div><div class="fc-pill" style="position:static;width:64px;height:64px;justify-content:center;padding:0"><span data-ic="shrink" data-s="22"></span></div></div>
+        <div class="fc-cap">Price your three pilots differently. The fastest yes is your first real price.</div>
+        <div class="fc-bar"><div><span><span data-ic="cc" data-s="28"></span></span>Captions</div><div><span><span data-ic="mic" data-s="28"></span></span>Mute</div><div><span class="end"><span data-ic="hang" data-s="30"></span></span>End</div></div>
+        <div class="fc-disc">Meera's twin is AI and can make mistakes. Terms &amp; Privacy.</div>
+        <div class="tag">AI PORTRAIT + LIP-SYNC · TWIN VOICE IS A FIRST PICK (KIRAN), AUDITION BEFORE THE BUILD</div>
+      </div></div>
+      <button class="play" id="p7" type="button">Play Meera's twin with sound</button>
+    </div>
+
+    <div class="fw">
+      <h4>8 · Her advice, as an agent <small>0:46–0:54</small></h4>
+      <p class="vo"><b>N6</b>“Meera also built an agent on her twin that reviews pitch decks. So Arjun gets her advice on his, the same night.”</p>
+      <p>Left first, on “built an agent”: her Pitch deck review agent card (Live) slides in with a “Built by Meera” label. Then, on “Arjun gets her advice”, his chat: the deck lands as a file, the agent's readout arrives (three findings), and the status line ticks to “Sent to Meera for review”.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd"></div>
+        <div class="hd">Her advice, <em>built in as an agent</em></div>
+        <div class="lbl" style="left:110px;top:222px"><span class="av" style="width:30px;height:30px;background-image:url(assets/people/avatar/meera.jpg)"></span>Built by Meera on her twin</div>
+        <div class="pw" style="left:90px;top:300px;width:540px;height:292px;transform:scale(1.3);background:#F9F7F4;padding:20px 22px">
+          <div class="ph1" style="margin-bottom:14px"><div><b style="font-size:17px">Your agents</b><small>1 agent live</small></div><span class="ghost"><span data-ic="plus" data-s="14"></span>Add an agent</span></div>
+          <div class="card" style="padding:16px 18px;background:#FDFBF9">
+            <div style="display:flex;align-items:center;gap:12px"><span class="agic"><span data-ic="present" data-s="18"></span></span><b style="font:600 15px 'Geist';flex:1">Pitch deck review</b><b style="font:600 15px 'Geist'">₹2,500</b></div>
+            <div class="sm mut" style="margin:12px 0 14px">Reads a seed deck the way Meera would: the story, the pricing, the ask. Meera reviews before you get her notes.</div>
+            <div class="xs" style="display:flex;align-items:center;gap:10px"><span style="display:flex;align-items:center;gap:5px"><i class="dot" style="background:#16A34A"></i>Live</span><span class="mut">14 requests</span><span style="margin-left:auto;display:flex;align-items:center;gap:5px"><i class="dot" style="background:#F59E0B"></i>1 waiting</span></div>
+          </div>
+        </div>
+        <div class="pw" style="left:860px;top:196px;width:700px;height:604px;transform:scale(1.3);background:#F4F1EE">
+          <div style="padding:20px 22px">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><div class="file" style="width:290px"><div class="in"><span data-ic="pdf" data-s="24"></span><div><b>Arjun seed deck.pdf</b><small>12 pages</small></div></div></div></div>
+            <div style="display:flex;gap:8px">
+              <span class="av" style="width:32px;height:32px;background-image:url(assets/people/avatar/meera.jpg)"><span class="dt"><span data-ic="users" data-s="9" style="color:#fff"></span></span></span>
+              <div style="flex:1">
+                <div style="display:flex;align-items:baseline;gap:8px;padding-left:4px"><b style="font:600 14px/20px 'Geist'">Meera's Twin</b><span class="xs mut" style="display:flex;align-items:center;gap:4px"><span data-ic="lock" data-s="13"></span>Only you</span></div>
+                <div class="card" style="padding:20px;margin-top:6px;display:flex;flex-direction:column;gap:12px">
+                  <div class="xs mut" style="display:flex;align-items:center;gap:8px"><span data-ic="sparkle" data-s="18" style="color:rgba(38,38,37,.9)"></span>AI readout · Pitch deck review</div>
+                  <div class="sm">Twelve slides read, three stand out.</div>
+                  <div><div class="fnd"><span class="sm">Pilot story</span><span class="chip g">Strong</span></div><div class="xs mut fx">Three paying pilots is your best slide. Open with it.</div></div>
+                  <div><div class="fnd"><span class="sm">Pricing</span><span class="chip">Missing</span></div><div class="xs mut fx">No number yet: show what one pilot is worth to the customer.</div></div>
+                  <div><div class="fnd"><span class="sm">Market size</span><span class="chip">Watch</span></div><div class="xs mut fx">Four slides say one thing. Say it once.</div></div>
+                  <div class="file"><div class="in" style="background:none"><span data-ic="pdf" data-s="24"></span><div><b>Arjun seed deck, reviewed.pdf</b><small>Notes on 12 slides</small></div></div><span class="btnc" style="background:none;width:32px;height:32px"><span data-ic="dl" data-s="16" class="mut"></span></span></div>
+                </div>
+                <div class="card stat" style="margin-top:10px"><span class="ic"><span data-ic="clock" data-s="18" class="mut"></span></span><div><b>Sent to Meera for review</b><span class="xs mut">Replies by Thursday</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tag">AGENT CARD, READOUT AND STATUS FROM THE DESIGN PROTOTYPE · PRICE ILLUSTRATIVE</div>
+      </div></div>
+    </div>
+
+        <div class="fw">
+      <h4>8b · While she slept <small>1:01–1:08</small></h4>
+      <p class="vo"><b>N6b</b>“And he's not alone. While Meera slept, her twin answered forty-one more alumni, from Bengaluru to London to San Francisco.”</p>
+      <p>Hard cut to night on the beat. Meera's avatar sits in the centre with the violet ring; dashed lines draw out to six question cards that pop in one per beat (Bengaluru on “Bengaluru”, London on “London”, San Francisco on “San Francisco”), each with its city, local time and batch, then “Answered by Meera's twin”. The counter ticks from 1 to 41 under her, landing on “forty-one”.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd" style="background:radial-gradient(60% 70% at 50% 45%,#45173F 0%,rgba(69,23,63,0) 70%),#0F0A12"></div>
+        <div class="hd w" style="top:64px">While she slept, <em style="color:#F49AC1">41 more answers</em></div>
+        <svg style="position:absolute;inset:0" width="1920" height="1080" viewBox="0 0 1920 1080"><line x1="470" y1="308" x2="960" y2="520" stroke="rgba(244,154,193,.34)" stroke-width="2" stroke-dasharray="4 8"/><line x1="470" y1="578" x2="960" y2="520" stroke="rgba(244,154,193,.34)" stroke-width="2" stroke-dasharray="4 8"/><line x1="470" y1="848" x2="960" y2="520" stroke="rgba(244,154,193,.34)" stroke-width="2" stroke-dasharray="4 8"/><line x1="1450" y1="308" x2="960" y2="520" stroke="rgba(244,154,193,.34)" stroke-width="2" stroke-dasharray="4 8"/><line x1="1450" y1="578" x2="960" y2="520" stroke="rgba(244,154,193,.34)" stroke-width="2" stroke-dasharray="4 8"/><line x1="1450" y1="848" x2="960" y2="520" stroke="rgba(244,154,193,.34)" stroke-width="2" stroke-dasharray="4 8"/></svg>
+        <div style="position:absolute;left:110px;top:230px;width:360px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:Manrope,sans-serif"><div style="display:flex;justify-content:space-between;font:600 13px Manrope;color:rgba(255,255,255,.6)"><span>Bengaluru · 11:42 PM</span><span style="color:#E8B65A">'14</span></div><div style="font:600 17px/1.35 Manrope;margin:8px 0 10px">Usage-based or per-seat pricing for a dev tool?</div><div style="display:flex;align-items:center;gap:6px;font:600 13px Manrope;color:#7EE2A8"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Answered by Meera's twin</div></div><div style="position:absolute;left:110px;top:500px;width:360px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:Manrope,sans-serif"><div style="display:flex;justify-content:space-between;font:600 13px Manrope;color:rgba(255,255,255,.6)"><span>Gurugram · 12:30 AM</span><span style="color:#E8B65A">'08</span></div><div style="font:600 17px/1.35 Manrope;margin:8px 0 10px">How should I price a pilot for a bank?</div><div style="display:flex;align-items:center;gap:6px;font:600 13px Manrope;color:#7EE2A8"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Answered by Meera's twin</div></div><div style="position:absolute;left:110px;top:770px;width:360px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:Manrope,sans-serif"><div style="display:flex;justify-content:space-between;font:600 13px Manrope;color:rgba(255,255,255,.6)"><span>Pune · 1:20 AM</span><span style="color:#E8B65A">'22</span></div><div style="font:600 17px/1.35 Manrope;margin:8px 0 10px">First sales hire, or founder-led a bit longer?</div><div style="display:flex;align-items:center;gap:6px;font:600 13px Manrope;color:#7EE2A8"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Answered by Meera's twin</div></div><div style="position:absolute;left:1450px;top:230px;width:360px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:Manrope,sans-serif"><div style="display:flex;justify-content:space-between;font:600 13px Manrope;color:rgba(255,255,255,.6)"><span>London · 7:15 PM</span><span style="color:#E8B65A">'09</span></div><div style="font:600 17px/1.35 Manrope;margin:8px 0 10px">How do I raise prices on existing customers?</div><div style="display:flex;align-items:center;gap:6px;font:600 13px Manrope;color:#7EE2A8"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Answered by Meera's twin</div></div><div style="position:absolute;left:1450px;top:500px;width:360px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:Manrope,sans-serif"><div style="display:flex;justify-content:space-between;font:600 13px Manrope;color:rgba(255,255,255,.6)"><span>San Francisco · 10:05 AM</span><span style="color:#E8B65A">'11</span></div><div style="font:600 17px/1.35 Manrope;margin:8px 0 10px">Our enterprise deals stall at procurement. Ideas?</div><div style="display:flex;align-items:center;gap:6px;font:600 13px Manrope;color:#7EE2A8"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Answered by Meera's twin</div></div><div style="position:absolute;left:1450px;top:770px;width:360px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:Manrope,sans-serif"><div style="display:flex;justify-content:space-between;font:600 13px Manrope;color:rgba(255,255,255,.6)"><span>Singapore · 2:10 AM</span><span style="color:#E8B65A">'17</span></div><div style="font:600 17px/1.35 Manrope;margin:8px 0 10px">Is a freemium tier worth it for B2B?</div><div style="display:flex;align-items:center;gap:6px;font:600 13px Manrope;color:#7EE2A8"><svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Answered by Meera's twin</div></div>
+        <div style="position:absolute;left:885px;top:400px;width:150px;height:150px;border-radius:50%;background:conic-gradient(from 128deg,#5B21A8,#8B5CF6 15%,rgba(139,92,246,.35) 35%,rgba(139,92,246,.05) 50%,rgba(139,92,246,.35) 65%,#8B5CF6 85%,#5B21A8);padding:5px"><div style="width:100%;height:100%;border-radius:50%;background:url(assets/people/meera_720.jpg) 50% 22%/cover;box-shadow:0 0 0 4px #0D0B16"></div></div>
+        <div style="position:absolute;left:0;right:0;top:580px;text-align:center;color:#fff"><div style="font:400 120px/1 'Instrument Serif',serif">41</div><div style="font:600 20px Manrope;color:rgba(255,255,255,.7);margin-top:6px">questions answered tonight</div></div>
+        <div class="tag">COUNT, CITIES AND QUESTIONS ILLUSTRATIVE · FICTIONAL ALUMNI</div>
+      </div></div>
+    </div>
+
+    <div class="fw">
+      <h4>9 · The morning after <small>0:54–1:01</small></h4>
+      <p class="vo"><b>N7</b>“Next morning, Meera reviews his deck herself. Her twin handled the rest, so her time goes where it matters.”</p>
+      <p>Next morning, Meera at her kitchen table with chai (left). Her Agents page (right): Arjun's deck waits under “Waiting for you”, with the twin's readout attached; below it, the night's other questions her twin already answered. She clicks Review on “reviews his deck”; “Answered overnight” lights on “handled the rest”.</p>
+      <div class="frame"><div class="stage">
+        <div class="grd" style="background:radial-gradient(70% 80% at 10% 0%,#F7B98A 0%,rgba(247,185,138,0) 70%),radial-gradient(50% 60% at 100% 100%,#F2A6BC 0%,rgba(242,166,188,0) 72%),#F6E6E0"></div>
+        <div class="hd">Her time, where it <em>matters</em></div>
+        <div class="photo" style="left:90px;top:200px;width:700px;height:800px;background-image:url(assets/people/meera_morning.jpg);background-position:30% 50%"><span class="cap2">Meera · 7:40 AM</span></div>
+        <div class="pw" style="left:840px;top:200px;width:830px;height:668px;transform:scale(1.2)">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/agents</div></div>
+          <div class="shell">
+            <div class="side" data-side="proto-agents"></div>
+            <div class="mainp">
+              <div class="ph1"><div><b>Your agents</b><small>1 agent live</small></div><span class="ghost"><span data-ic="plus" data-s="14"></span>Add an agent</span></div>
+              <div class="tabs"><span class="on">Activity (3)</span><span>My agents</span></div>
+              <b class="sec">Waiting for you</b>
+              <div class="card" style="padding:16px 18px;margin-bottom:6px">
+                <div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:34px;height:34px;background-image:url(assets/people/avatar/arjun.jpg)"></span><div style="flex:1"><div style="font:600 14px/20px 'Geist'">Arjun</div><div class="xs mut">Pitch deck review</div></div><span class="agic" style="width:30px;height:30px"><span data-ic="present" data-s="15"></span></span></div>
+                <div class="sm" style="margin:10px 0 12px">Seed deck for our pricing tool. Three pilots, raising in March. Your twin's notes already helped.</div>
+                <div style="display:flex;gap:8px;margin-bottom:12px"><div class="file" style="flex:1"><div class="in" style="background:none;padding:9px 10px"><span data-ic="pdf" data-s="22"></span><div><b style="font-size:13px">Arjun seed deck.pdf</b><small style="font-size:12px">PDF</small></div></div></div><div class="file" style="flex:1"><div class="in" style="background:none;padding:9px 10px"><span data-ic="sparkle" data-s="20"></span><div><b style="font-size:13px">Twin's readout</b><small style="font-size:12px">3 findings</small></div></div></div></div>
+                <div style="display:flex;align-items:center;gap:8px"><span class="chip v">Ready for you</span><span class="xs mut">Due Thu</span><span class="btns" style="margin-left:auto;height:32px;font-size:13px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.15)">Review</span></div>
+              </div>
+              <b class="sec" style="margin-top:16px">Answered by your twin overnight · 41</b>
+              <div class="card stat" style="margin-bottom:8px"><span class="ic"><span data-ic="check" data-s="18" style="color:#16A34A"></span></span><div style="flex:1"><b>Rohan · first price for a pilot</b><span class="xs mut">4 messages · thanked your twin</span></div></div>
+              <div class="card stat"><span class="ic"><span data-ic="check" data-s="18" style="color:#16A34A"></span></span><div style="flex:1"><b>Priya · discount policy</b><span class="xs mut">6 messages · booked a call for Friday</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tag">AGENT INBOX FROM THE DESIGN PROTOTYPE · ROWS ILLUSTRATIVE · AI PHOTO</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="part"><i style="background:#851010"></i>Closing bookend · IIT Delhi</div>
+  <div class="frames">
+    <div class="fw">
+      <h4>10 · Fellow alumni are here <small>1:01–1:09</small></h4>
+      <p class="vo bk"><b>B1</b>“Fellow alumni are already making their twins. Find your batchmates, and make your own.”</p>
+      <p>Fast dip back to maroon. The alumni page (its real logo, hero copy, campus photo and buttons) slides up; five cards land in a row on “already here” (80 ms stagger): Ashutosh, Sandesh, Chetan Bhagat and the IITD Alumni Association's own twin, then the dashed “Your twin” card, which pulses on “make your own”.</p>
+      <div class="frame"><div class="stage">
+        <div class="bkg"></div>
+        <div class="hd w">Fellow alumni are <em>already here</em></div>
+        <div class="ap">
+          <div class="hero">
+            <div class="lock"><span class="chipw"><img src="assets/real/iitdaa-logo.png" alt="IIT Delhi Alumni Association" style="height:40px"></span><span style="display:flex;align-items:center;gap:10px">In partnership with <img src="assets/brand/twincafe-logo-white.svg" alt="TwinCafe" style="height:22px"></span></div>
+            <h6>Find your batchmates’ twins,<br>and make your own</h6>
+            <div class="sub">Alumni are creating digital twins, AI versions of themselves trained on their own experience. When it matters, the real person steps in.</div>
+            <div class="cta"><span style="background:#fff;color:#7A1212">Add my twin</span><span style="color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)">Meet alumni twins</span></div>
+            <div class="photo2" style="background-image:url(assets/real/campus.jpg)"></div>
+          </div>
+          <div class="row">
+            <div class="al"><div class="ph" style="background-image:url(assets/real/ashutosh.jpg)"></div><b>Ashutosh Garg</b><small>'97 · B.Tech, Electrical</small><span class="b2">Ask Ashutosh</span></div>
+            <div class="al"><div class="ph" style="background-image:url(assets/real/sandesh.jpg);background-position:50% 30%"></div><b>Sandesh Goel</b><small>'97 · B.Tech, Computer Science</small><span class="b2">Ask Sandesh</span></div>
+            <div class="al"><div class="ph" style="background-image:url(assets/real/chetan.jpg);background-position:50% 28%"></div><b>Chetan Bhagat</b><small>'95 · B.Tech, Mechanical</small><span class="b2">Ask Chetan</span></div>
+            <div class="al"><div class="ph" style="background:#fff url(assets/real/iitdaa.jpg) 50% 50%/62% no-repeat;box-shadow:inset 0 0 0 1px #eee"></div><b>IITD Alumni Association</b><small>The alumni office's twin</small><span class="b2">Ask IITDAA</span></div>
+            <div class="al add"><div class="ph plus">+</div><b>Your twin</b><small>Your batch, your story</small><span class="b2">Add my twin</span></div>
+            
+          </div>
+        </div>
+        <div class="tag">REAL PAGE, PHOTOS AND TWINS · OK FROM ALL THREE ALUMNI · FIX “BATCH NA” ON THE LIVE CARDS</div>
+      </div></div>
+    </div>
+        <div class="fw">
+      <h4>11 · End card <small>1:21–1:32</small></h4>
+      <p class="vo bk"><b>B2</b>“Six decades of IIT Delhi. Now, just a question away.”</p>
+      <p>Not a new card: frame 10 turns into it. On the cut the alumni page falls away (fade, 40 px drop) and its five cards travel and shrink into this row of circles (shared-element move, 700 ms, 60 ms stagger). No lights, no campus: those open the film. Then “Six decades of IIT Delhi.” on “Sixty”, “Now you can ask them.” on “Now”, then the IITDAA × TwinCafe lockup. Holds.</p>
+      <div class="frame"><div class="stage">
+        <div class="bkg"></div>
+        <div style="position:absolute;left:0;right:0;top:170px;display:flex;justify-content:center;gap:52px"><div style="width:170px;text-align:center;color:#fff"><div style="width:150px;height:150px;margin:0 auto 16px;border-radius:50%;background-size:cover;background-image:url(assets/real/ashutosh.jpg);background-position:50% 20%;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 14px 30px rgba(40,4,4,.45)"></div><b style="display:block;font:700 22px Manrope">Ashutosh</b><small style="display:block;font:500 16px Manrope;color:rgba(255,255,255,.66);margin-top:4px">'97</small></div><div style="width:170px;text-align:center;color:#fff"><div style="width:150px;height:150px;margin:0 auto 16px;border-radius:50%;background-size:cover;background-image:url(assets/real/sandesh.jpg);background-position:50% 28%;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 14px 30px rgba(40,4,4,.45)"></div><b style="display:block;font:700 22px Manrope">Sandesh</b><small style="display:block;font:500 16px Manrope;color:rgba(255,255,255,.66);margin-top:4px">'97</small></div><div style="width:170px;text-align:center;color:#fff"><div style="width:150px;height:150px;margin:0 auto 16px;border-radius:50%;background-size:cover;background-image:url(assets/real/chetan.jpg);background-position:50% 30%;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 14px 30px rgba(40,4,4,.45)"></div><b style="display:block;font:700 22px Manrope">Chetan</b><small style="display:block;font:500 16px Manrope;color:rgba(255,255,255,.66);margin-top:4px">'95</small></div><div style="width:170px;text-align:center;color:#fff"><div style="width:150px;height:150px;margin:0 auto 16px;border-radius:50%;background-size:cover;background:#fff url(assets/real/iitdaa.jpg) 50% 50%/70% no-repeat;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 14px 30px rgba(40,4,4,.45)"></div><b style="display:block;font:700 22px Manrope">IITDAA</b><small style="display:block;font:500 16px Manrope;color:rgba(255,255,255,.66);margin-top:4px">Alumni office</small></div><div style="width:170px;text-align:center;color:#fff"><div style="width:150px;height:150px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px rgba(232,182,90,.85);color:var(--gold);font:300 72px/1 Manrope">+</div><b style="display:block;font:700 22px Manrope">You</b><small style="display:block;font:500 16px Manrope;color:rgba(255,255,255,.66);margin-top:4px">Your batch</small></div></div>
+        <div class="hd w" style="top:520px;font-size:54px;color:rgba(255,255,255,.86)">Six decades of IIT Delhi.</div>
+        <div class="hd w" style="top:600px;font-size:128px"><em>Now, just a question away.</em></div>
+        <div style="position:absolute;left:0;right:0;top:868px;display:flex;justify-content:center;align-items:center;gap:22px"><span class="chipw" style="padding:10px 16px"><img src="assets/real/iitdaa-logo.png" alt="IIT Delhi Alumni Association" style="height:46px;display:block"></span><span style="font:300 34px var(--f-ui);color:rgba(255,255,255,.7)">×</span><img src="assets/brand/twincafe-logo-white.svg" alt="TwinCafe" style="height:36px"></div>
+        <div class="tag">LOGOS ONLY IF IITDAA AGREES</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Timing</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Frame</th><th>Time</th><th>Line</th><th>On screen</th><th>Sound</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>0:00–0:04</td><td>A1</td><td>Six decades of IIT Delhi</td><td>Bed: soft intro; sync flash at 0:00</td></tr>
+      <tr><td>2</td><td>0:04–0:09</td><td>A2</td><td>Experience worth asking about</td><td>Bed builds</td></tr>
+      <tr><td>3</td><td>0:09–0:17</td><td>N1</td><td>In demand at work (the week); and everywhere else (the phone)</td><td>Drums in on the cut; a pop per notification</td></tr>
+      <tr><td>4</td><td>0:17–0:26</td><td>N2</td><td>Push into “@Meera?”; it flies into her profile</td><td>Whoosh</td></tr>
+      <tr><td>5</td><td>0:26–0:33</td><td>N3</td><td>My knowledge fills; docs, blogs, a voice session</td><td>Pops as items add</td></tr>
+      <tr><td>6</td><td>0:33–0:43</td><td>N4</td><td>Arjun '19 at 11 PM; the answer streams in</td><td>Send</td></tr>
+      <tr><td>7</td><td>0:43–0:54</td><td>N5 + Meera's twin</td><td>The call; her twin fills the screen as she speaks</td><td>Connect; bed drops back under her</td></tr>
+      <tr><td>8</td><td>0:54–1:01</td><td>N6</td><td>Her deck-review agent; Arjun's readout</td><td>Upload, confirm</td></tr>
+      <tr><td>8b</td><td>1:01–1:08</td><td>N6b</td><td>While she slept: 41 answers across cities</td><td>A pop per card; counter ticks</td></tr>
+      <tr><td>9</td><td>1:08–1:15</td><td>N7</td><td>Meera's morning; she reviews his deck</td><td>Bed lifts</td></tr>
+      <tr><td>10</td><td>1:15–1:20</td><td>B1</td><td>The alumni page; five twins land</td><td>Bed: full</td></tr>
+            <tr><td>11</td><td>1:21–1:32</td><td>B2</td><td>Frame 10's cards shrink into the row of faces; IITDAA × TwinCafe</td><td>Final hit; bed rings out</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--sub);font-size:14px;margin-top:10px">Times are estimates: Alok at 1.25×, cuts snapped to the 120 BPM beat. The recorded clips set the final timing.</p>
+</section>
+
+<section>
+  <h2>Generic cut: what changes</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Frame</th><th>IIT Delhi cut</th><th>Generic cut</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Alumni Day, maroon, “Six decades of IIT Delhi…”</td><td>Warm ground: “Everyone you admire has experience worth asking about.”</td></tr>
+      <tr><td>3–9</td><td colspan="2">Same frames, same lines</td></tr>
+      <tr><td>10–11</td><td>Alumni page with real twins, then the partnership end card</td><td>Explore page of twins, end card “Scale your expertise with AI”, twincafe.com</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Open before the build</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Meera's twin voice<span class="flag">PICK BY EAR</span></td><td>Frame 7 uses Kiran as a first pick. I'll send 3–4 auditions; the clip is re-rendered (about $2.60) once you choose.</td></tr>
+      <tr><td>Sound at the venue<span class="flag">ASK</span></td><td>With sound: Alok narrates as written. Muted loop: the headlines carry it; captions on frame 7 get larger.</td></tr>
+      <tr><td>What the jubilee marks<span class="flag">CONFIRM</span></td><td>IIT Delhi was founded in 1961 and its first batch graduated in 1966; the lines say “six decades of IIT Delhi” to stay true either way, and frame 1 says “IIT Delhi Alumni Day” until the official name is confirmed. (Earlier: “sixty years of IIT Delhi alumni” to stay true either way.</td></tr>
+      <tr><td>Ashutosh, Sandesh, Chetan Bhagat, IITDAA<span class="flag">OK NEEDED</span></td><td>Their real photos (and the alumni association's twin and logo) appear in frame 10. Chetan Bhagat's twin is live at twincafe.com/chetan-bhagat; his card reads '95 · B.Tech, Mechanical. The live cards show “Batch NA” and should read '97 before Sunday.</td></tr>
+      <tr><td>Shipped vs prototype<span class="flag">CONFIRM</span></td><td>Frames 4–7 follow the live product. Frames 8 and 9 (agent card, readout, agent inbox) come from the design prototype; the release notes say agents are in a pilot on web. Confirm we can show them as available.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</div>
+
+<div class="lb" id="lb"><div class="lbf" id="lbf"></div></div>
+
+<script>
+{
+  /* Phosphor icons (regular, 256 viewBox): paths captured from twincafe.com and the design prototype */
+  const IC = {
+    share:'M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z',
+    checkc:'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+    stack:'M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z',
+    doc:'M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z',
+    pen:'M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z',
+    chat:'M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z',
+    present:'M216,40H136V24a8,8,0,0,0-16,0V40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H79.36L57.75,219a8,8,0,0,0,12.5,10l29.59-37h56.32l29.59,37a8,8,0,1,0,12.5-10l-21.61-27H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,136H40V56H216V176ZM104,120v24a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm32-16v40a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm32-16v56a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z',
+    shrink:'M144,104V64a8,8,0,0,1,16,0V84.69l42.34-42.35a8,8,0,0,1,11.32,11.32L171.31,96H192a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm-40,40H64a8,8,0,0,0,0,16H84.69L42.34,202.34a8,8,0,0,0,11.32,11.32L96,171.31V192a8,8,0,0,0,16,0V152A8,8,0,0,0,104,144Zm67.31,16H192a8,8,0,0,0,0-16H152a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V171.31l42.34,42.35a8,8,0,0,0,11.32-11.32ZM104,56a8,8,0,0,0-8,8V84.69L53.66,42.34A8,8,0,0,0,42.34,53.66L84.69,96H64a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V64A8,8,0,0,0,104,56Z',
+    caret:'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z',
+    video:'M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z',
+    cal:'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
+    bell:'M168,224a8,8,0,0,1-8,8H96a8,8,0,1,1,0-16h64A8,8,0,0,1,168,224Zm53.85-32A15.8,15.8,0,0,1,208,200H48a16,16,0,0,1-13.8-24.06C39.75,166.38,48,139.34,48,104a80,80,0,1,1,160,0c0,35.33,8.26,62.38,13.81,71.94A15.89,15.89,0,0,1,221.84,192ZM208,184c-7.73-13.27-16-43.95-16-80a64,64,0,1,0-128,0c0,36.06-8.28,66.74-16,80Z',
+    dots:'M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z',
+    dotsv:'M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z',
+    lockopen:'M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Z',
+    lock:'M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z',
+    plus:'M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z',
+    mic:'M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z',
+    sparkle:'M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z',
+    pdf:'M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z',
+    dl:'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',
+    x:'M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z',
+    expand:'M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z',
+    summ:'M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z',
+    users:'M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z',
+    up:'M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z',
+    check:'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+    clock:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z',
+    house:'M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z',
+    people:'M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z',
+    cap:'M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z',
+    tray:'M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z',
+    compass:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z',
+    search:'M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z',
+    eye:'M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z',
+    playc:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm36.44,110.66-48,32A8.05,8.05,0,0,1,112,168a8,8,0,0,1-8-8V96a8,8,0,0,1,12.44-6.66l48,32a8,8,0,0,1,0,13.32Z',
+    globe:'M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.62,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z',
+    cc:'M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-112-52a8,8,0,0,1-8,8H88a16,16,0,0,1-16-16V124a16,16,0,0,1,16-16h16a8,8,0,0,1,0,16H88v8h16A8,8,0,0,1,112,140Zm72,0a8,8,0,0,1-8,8H160a16,16,0,0,1-16-16V124a16,16,0,0,1,16-16h16a8,8,0,0,1,0,16H160v8h16A8,8,0,0,1,184,140Z',
+    hang:'M231.59,90.13C175.44,34,80.56,34,24.41,90.13c-20,20-21.92,49.49-4.69,71.73A16,16,0,0,0,32.35,168a15.8,15.8,0,0,0,5.75-1.08l49-17.37.29-.11a16,16,0,0,0,9.75-11.73l5.9-29.52a76.52,76.52,0,0,1,49.68-.11l6.21,29.75a16,16,0,0,0,9.72,11.59l.29.11,49,17.39a16,16,0,0,0,18.38-5.06C253.51,139.62,251.58,110.13,231.59,90.13Z',
+    laurel:'M64,32c0,60,24,104,72,128M40,56c8,8,24,8,32-8M44,96c10,4,26-2,30-18M60,132c10,0,24-10,24-28M84,160c8-4,18-18,14-34'
+  };
+  document.querySelectorAll('[data-ic]').forEach(e => {
+    const s = e.dataset.s || 16, p = IC[e.dataset.ic] || '';
+    const stroke = e.dataset.ic === 'laurel';
+    e.style.display = 'inline-flex'; e.style.flex = 'none';
+    e.innerHTML = stroke
+      ? `<svg width="${s}" height="${s*1.6}" viewBox="0 0 120 192" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"><path d="${p}"/></svg>`
+      : `<svg width="${s}" height="${s}" viewBox="0 0 256 256" fill="currentColor"><path d="${p}"/></svg>`;
+  });
+
+  /* app sidebar, as on twincafe.com / the design prototype */
+  const LOGO = '<div class="logo" style="padding:4px 6px 14px"><img src="assets/brand/twincafe-logo.svg" alt="TwinCafe" style="height:18px;display:block"></div>';
+  const SRCH = '<div class="srch"><span data-ic2="search"></span>Search<span>⌘K</span></div>';
+  const NAVS = {
+    'prod-train': [['house','Home'],['people','Connections'],['cap','Train','on'],['compass','Explore'],['cal','Calls'],['chat','Rehearsal Labs']],
+    'proto-agents': [['house','Home'],['people','Connections'],['users','My Twin','','live'],['cap','Train your twin'],['tray','Agents','on','1'],['compass','Explore'],['cal','Meetings']]
+  };
+  const SIDE = k => LOGO + SRCH + (NAVS[k]||[]).map(([i,t,on,x])=>`<div class="nav${on?' on':''}"><span data-ic2="${i}"></span>${t}${x==='live'?'<span class="live">Live</span>':x?`<span class="bd">${x}</span>`:''}</div>`).join('');
+  document.querySelectorAll('[data-side]').forEach(s => s.innerHTML = SIDE(s.dataset.side));
+  document.querySelectorAll('[data-ic2]').forEach(e => { e.style.display='inline-flex'; e.innerHTML = `<svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="${IC[e.dataset.ic2]}"/></svg>` });
+
+  document.querySelectorAll('[data-meter2]').forEach(m => m.innerHTML = [8,14,20,12,24,16,10,18,22,13,8,16,11].map(h=>`<i style="display:block;width:3px;height:${h}px;border-radius:2px;background:#E5484D;opacity:.85"></i>`).join(''));
+  /* level meter */
+  document.querySelectorAll('[data-meter]').forEach(m => m.innerHTML = [6,12,18,10,20,14,8,16,22,12,7,15].map(h=>`<i style="display:block;width:3px;height:${h}px;border-radius:2px;background:#E5484D;opacity:.85"></i>`).join(''));
+
+  /* a full week, Google-Calendar style: uneven, hand-placed meetings (start hour, length in hours, title, colour) */
+  const WEEK = {
+    'Mon 16': [[9,.5,'Standup','#7986CB'],[9.5,1,'Coffee: Rohan, pricing','#33B679'],[11,.5,'Intro: Karan → Arjun','#F6BF26'],[11.5,1.5,'Q1 roadmap review','#616161'],[13.5,.5,'Pick your brain: Dev','#8E24AA'],[14.25,.75,'Mentoring: Priya','#E67C73'],[15.25,.75,'Deck review: Neha','#039BE5']],
+    'Tue 17': [[9,1.5,'Board prep','#616161'],[10.5,.5,'Quick call: Ankit','#039BE5'],[11.25,.75,'Advice call: Sana','#E67C73'],[12,1,'Lunch with batchmates','#33B679'],[13.25,.5,'Intro: VC partner','#F6BF26'],[14,1.25,'Pricing workshop','#7986CB'],[15.5,.5,'Call: Ishaan','#8E24AA']],
+    'Wed 18': [[9.5,.5,'1:1 Tara','#7986CB'],[10,1,'Founder office hours','#F4511E'],[11,.5,'Chat: Meghna','#8E24AA'],[12,.5,'Deck review: Kabir','#039BE5'],[12.5,1,'Interview loop','#616161'],[14,.5,'Coffee: Vikram','#33B679'],[14.5,1,'Advice call: Rhea','#E67C73'],[15.5,.5,'Intro: angels','#F6BF26']],
+    'Thu 19': [[9,.75,'Customer call','#039BE5'],[10,2,'Offsite planning','#616161'],[12.25,.5,'Quick call: Aman','#7986CB'],[13,1,'Mentoring: IITD juniors','#E67C73'],[14,.5,'Pick your brain: Zoya','#8E24AA'],[14.5,.5,'Deck review: Arnav','#039BE5'],[15.25,.75,'Advice call: Nikhil','#33B679']],
+    'Fri 20': [[9,1,'All-hands','#616161'],[10.25,.5,'Coffee: Sid','#33B679'],[11,1.5,'Pricing deep-dive','#F4511E'],[13,.5,'Intro: founder','#F6BF26'],[13.5,1,'Advice call: Pooja','#E67C73'],[15,1,'Podcast recording','#7986CB']]
+  };
+  document.querySelectorAll('[data-week]').forEach(w => {
+    const H0 = 9, HN = 7, top = 36, ph = (420 - top - 6) / HN;
+    let h = `<div style="position:relative;height:100%;font-family:Inter,sans-serif;color:#3c4043">`;
+    h += `<div style="position:absolute;left:46px;right:0;top:0;height:${top}px;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #dadce0">` + Object.keys(WEEK).map(d=>`<div style="text-align:center;font:500 12px/${top}px Inter">${d}</div>`).join('') + '</div>';
+    for (let r = 0; r < HN; r++) h += `<div style="position:absolute;left:0;width:42px;top:${top + r*ph - 6}px;text-align:right;font-size:10px;color:#70757a">${H0+r}:00</div><div style="position:absolute;left:46px;right:0;top:${top + r*ph}px;border-top:1px solid #f0f0f0"></div>`;
+    Object.values(WEEK).forEach((evs, d) => {
+      const colW = `(100% - 46px)/5`;
+      evs.forEach(([st, len, t, c]) => {
+        const y = top + (st - H0) * ph + 1, hh = len * ph - 3;
+        h += `<div style="position:absolute;left:calc(46px + ${colW}*${d} + 2px);width:calc(${colW} - 5px);top:${y}px;height:${hh}px;border-radius:5px;background:${c};opacity:.86;color:#fff;padding:3px 6px;font:500 10.5px/1.25 Inter;overflow:hidden">${t}</div>`;
+      });
+      h += `<div style="position:absolute;left:calc(46px + ${colW}*${d});top:${top}px;bottom:0;border-left:1px solid #eee"></div>`;
+    });
+    w.innerHTML = h + '</div>';
+  });
+
+  /* bookends */
+  const sky = '<path d="M0 430V300h90v-40h70v40h60v-70h120v70h40v-50h80v50h70V230h40v-40h30v40h40v70h110v-90h160v-36h60v36h150v90h60v-60h110v60h80v-40h90v40h70v-80h140v80h90v-50h120v50h70v130z" fill="#3A0606" opacity=".9"/>'
+    + Array.from({length:14},(_,i)=>`<circle cx="${60+i*138}" cy="${330-(i%3)*12}" r="${40+(i*7)%22}" fill="#2C0505"/>`).join('') + '<path d="M0 430V380h1920v50z" fill="#250404"/>';
+  document.querySelectorAll('[data-sky]').forEach(s => s.innerHTML = sky);
+  document.querySelectorAll('[data-lights]').forEach(l => l.innerHTML = Array.from({length:30},(_,i)=>`<i style="left:${40+i*64}px;top:${40-Math.sin(i/29*Math.PI)*30+(i%2)*6}px"></i>`).join(''));
+  const DEC = [["'66","First batch"],["'74","Scientist"],["'83","Civil servant"],["'91","Professor"],["'97","Founder"],["'04","CEO"],["'12","Investor"],["'19","Designer"],["'26","Just graduated"]];
+  const POS = [[170,190],[500,150],[830,200],[1160,150],[1490,190],[330,450],[680,490],[1030,450],[1380,490]];
+  document.querySelectorAll('[data-decades]').forEach(d => d.innerHTML = DEC.map(([y,r],i)=>`<div class="dec" style="left:${POS[i][0]}px;top:${POS[i][1]}px"><b>${y}</b><span>${r}</span></div>`).join(''));
+
+  /* frame 7: play the twin clip with sound (a click is needed for audio) */
+  const v7 = document.getElementById('v7'), p7 = document.getElementById('p7');
+  p7.addEventListener('click', () => { v7.muted = false; v7.loop = false; v7.currentTime = 0; v7.play().catch(()=>{}); p7.textContent = 'Playing…';
+    v7.onended = () => { p7.textContent = "Play Meera's twin with sound"; v7.muted = true; v7.loop = true; v7.play().catch(()=>{}) } });
+
+  /* scale frames; lightbox */
+  const fit = () => document.querySelectorAll('.frame').forEach(f => f.querySelector('.stage').style.transform = `scale(${f.clientWidth/1920})`);
+  addEventListener('resize', fit); fit(); document.fonts && document.fonts.ready.then(fit);
+  const lb = document.getElementById('lb'), lbf = document.getElementById('lbf');
+  document.querySelectorAll('.frame').forEach(f => f.addEventListener('click', () => {
+    const k = Math.min(innerWidth*.96/1920, innerHeight*.96/1080);
+    lbf.innerHTML = ''; const c = f.querySelector('.stage').cloneNode(true);
+    c.style.transform = `scale(${k})`; lbf.style.width = 1920*k+'px'; lbf.style.height = 1080*k+'px';
+    lbf.appendChild(c); lb.classList.add('open'); c.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(()=>{}) });
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open') });
+}
+</script>
+</body>
+</html>
