@@ -501,7 +501,7 @@ body.bars-white{background:#fff}
         <div class="c9chat">
           <div class="h"><span class="av" style="background-image:url(assets/real/chetan.jpg);background-position:50% 30%"></span><div><b>Chetan's twin</b><small>twincafe.com/chetan-bhagat</small></div><span class="rv">Answers informed and reviewed by Chetan</span></div>
           <div class="q"><div>What would you tell your first-year self at IIT Delhi?</div><small>An alum</small></div>
-          <div class="a"><span class="av" style="background-image:url(assets/real/chetan.jpg);background-position:50% 30%"></span><div style="flex:1"><b>Chetan's twin</b><div class="think"><i class="ldot"></i>Thinking…</div><p>I’d tell my first-year self: getting into IIT is not the finish line; it is simply a new starting point. … Study seriously, but keep building the parts of you that make you alive—writing, plays, friends, curiosity, ideas.</p></div></div>
+          <div class="a"><span class="av" style="background-image:url(assets/real/chetan.jpg);background-position:50% 30%"></span><div style="flex:1"><b>Chetan's twin</b><div class="think"><i class="ldot"></i>Thinking…</div><p>I’d tell my first-year self: getting into IIT is not the finish line; it is simply a new starting point.</p></div></div>
           <div class="comp9">Ask a follow-up question…</div>
         </div>
       </template>
@@ -1239,7 +1239,7 @@ scene(() => {
     const tq = W(id, 'Ask') - .05;
     cue(tq, () => rise(q, 360, 0, 12)); sfx('send_1', tq, {gain:.28});
     cue(tq + .7, () => { rise(a, 320, 0, 8); A(th, [{opacity:0},{opacity:1}], 200); });
-    const ta = Math.max(VE(id) + .2, tq + 1.6), dur = 3.2;
+    const ta = Math.max(VE(id) + .15, tq + 1.4), dur = 1.4;
     cue(ta, () => { A(th, [{opacity:1},{opacity:0}], 160); th.style.display = 'none'; A(p, [{opacity:0},{opacity:1}], 160); });
     sp.forEach((w, i) => cue(ta + i * (dur / sp.length), () => A(w, [{opacity:0},{opacity:1}], 140)));
   });

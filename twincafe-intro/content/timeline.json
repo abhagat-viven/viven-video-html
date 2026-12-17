@@ -1,9 +1,9 @@
 {
- "_note": "Single source of truth for timing (bhakti-donate model). Each beat starts its first clip `lead` s in; clips in a beat are `gap` s apart; layoutVoice() slides later beats if a line runs long (`breath`). Storyboard v3.1 (17 Dec). Beat 7: narrator, then Meera's twin speaks in the full-screen call (meera_07 audio plays with the lip-sync video). Build (17 Dec): beat 7 at 50.2 so the chat in beat 6 can finish; beat 9 at 71.0 so the readout in beat 8 holds. Speed: narrator at 1.15x (tools/speed.py); beat starts = previous line end + its hold.",
+ "_note": "Single source of truth for timing (bhakti-donate model). Each beat starts its first clip `lead` s in; clips in a beat are `gap` s apart; layoutVoice() slides later beats if a line runs long (`breath`). Storyboard v3.1 (17 Dec). Beat 7: narrator, then Meera's twin speaks in the full-screen call (meera_07 audio plays with the lip-sync video). Build (17 Dec): beat 7 at 50.2 so the chat in beat 6 can finish; beat 9 at 71.0 so the readout in beat 8 holds. Speed: narrator at 1.15x (tools/speed.py); beat starts = previous line end + its hold. The Electronic bed is the earlier one (user preferred it) with four bars of its alumni section repeated; 9b, 10 and 11 tightened around its end hit.",
  "lead": 0.3,
  "gap": 0.5,
  "breath": 0.6,
- "end": 118.49,
+ "end": 111.0,
  "beats": [
   {
    "id": "1",
@@ -97,7 +97,7 @@
   },
   {
    "id": "10",
-   "start": 103.58,
+   "start": 100.843,
    "clips": [
     "narr_10"
    ],
@@ -105,7 +105,7 @@
   },
   {
    "id": "11",
-   "start": 109.56,
+   "start": 105.214,
    "clips": [
     "narr_11"
    ],

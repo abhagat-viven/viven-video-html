@@ -63,3 +63,4 @@ Decisions that override the storyboard (`storyboard.html`, v3.1). The storyboard
   batchmates, and make your own."; headline "Now, your turn"). Whole narration re-recorded as one take, at 1.15x.
   The Electronic bed was regenerated to this timeline (`tools/music.py electro`, generated at 120 BPM then slowed by the
   timeline's stretch); the other beds no longer fit and are off the start gate. Film 1:58.5.
+- 18 Dec, later: back to the earlier Electronic bed (user preferred it), +4 alumni bars; 9b shows only his first sentence; 10 and 11 tightened (no lingering). Film 1:51.

@@ -15,7 +15,7 @@ BASE = AUD / 'takes' / 'clips_1x'
 
 # Seconds each beat holds after its last line ends, before the next beat (visual needs, from the build).
 HOLD = {'9b': 4.0, '1': 1.8, '2': 0.6, '3': 0.5, '4': 0.6, '5': 0.6, '6': 2.4, '7': 0.6, '8': 1.8, '8b': 1.0, '9': 0.6, '10': 0.9}
-END_HOLD = 4.0
+END_HOLD = 1.8
 BAR = 0.5 * 1.25 / 1.15   # one beat of the beds as slowed to 110.4 BPM (17 Dec): fallback grid when --keep can't hold a start
 CUT = 0.3      # scenes cut in this long before their beat start (cue at B(id) - .3)
 
@@ -56,7 +56,7 @@ def main(f):
         t = start + tl['lead'] + line + HOLD.get(b['id'], 0)
         print(f"beat {b['id']:>2} {b['start']:6.2f}  cut at {b['start'] - CUT:6.2f}s  line {line:5.2f}s")
     tl['end'] = round(math.ceil((t + END_HOLD) / BAR) * BAR, 1)
-    if keep: tl['end'] = max(tl['end'], 118.49)   # 18 Dec: with 9b
+    if keep: tl['end'] = max(tl['end'], 111.0)   # 18 Dec: 9b, then 10 and 11 tightened
     tl['bpm'] = 60 / BAR
     tl['speed'] = f
     tl['_note'] = tl['_note'].split(' Speed:')[0] + f' Speed: narrator at {f}x (tools/speed.py); beat starts = previous line end + its hold.'
