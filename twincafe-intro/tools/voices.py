@@ -42,7 +42,8 @@ LINES = [   # storyboard v3.1 (17 Dec)
     ('narr_08', 'NARR', 'Meera also built an agent on her twin that reviews pitch decks. So Arjun gets her advice on his, the same night.'),
     ('narr_06b', 'NARR', "And he's not alone. While Meera slept, her twin answered forty-one more alumni, from Bengaluru to London to San Francisco."),   # v3.2, recorded alone
     ('narr_09', 'NARR', 'Next morning, Meera reviews his deck herself. Her twin handled the rest, so her time goes where it matters.'),
-    ('narr_10', 'NARR', 'Fellow alumni are already making their twins. Find your batchmates, and make your own.'),   # 17 Dec: "talk to any alum" promised too much
+    ('narr_09b', 'NARR', "I-I-T Delhi alumni are already making their twins, too. Chetan Bhagat, bestselling author and class of ninety-five, is one. Ask his twin what he'd tell his first-year self."),   # 18 Dec: frame 9b, a real twin
+    ('narr_10', 'NARR', 'Find your batchmates, and make your own.'),   # 17 Dec: "talk to any alum" promised too much
     ('narr_11', 'NARR', 'Six decades of I-I-T Delhi. Now, just a question away.'),
     ('arjun_07', 'ARJUN', 'So where do I even start with my three pilots?'),   # 17 Dec: Arjun asks on the call, then her twin answers
     ('meera_07', 'MEERA', 'Price your three pilots differently. The fastest yes is your first real price.'),

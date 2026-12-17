@@ -35,15 +35,17 @@ SECTIONS = [
     ('the call', '7', ['breakdown: drums drop to a soft pulse', 'intimate and airy, leave room for a speaking voice', 'builds back in the last bar']),
     ('the night', '8', ['full groove returns', 'wider and bigger', 'shimmering high textures']),
     ('morning', '9', ['lighter, warm and hopeful', 'softer groove']),
-    ('alumni', '10', ['biggest section', 'full, proud and emotional lift']),
+    ('real alumni', '9b', ['the anthem begins: warm, proud and emotional lift', 'steady groove under a speaking voice', 'builds through the section']),
+    ('your turn', '10', ['biggest section', 'full and celebratory']),
     ('end', '11', ['one final big hit on the first downbeat', 'then a sustained resolving chord that rings out', 'no drums after the hit']),
 ]
 
 
 def plan():
     tl = json.loads((ROOT / 'content' / 'timeline.json').read_text())
-    cut = {b['id']: (0.0 if b['start'] == 0 else b['start'] - CUT) for b in tl['beats']}
-    starts = [cut[i] for _, i, _ in SECTIONS] + [tl['end']]
+    R = tl.get('stretch', 1.0)   # the timeline is stretched (slower) after the music is made: generate at 120 BPM in the unstretched domain
+    cut = {b['id']: (0.0 if b['start'] == 0 else (b['start'] - CUT) / R) for b in tl['beats']}
+    starts = [cut[i] for _, i, _ in SECTIONS] + [tl['end'] / R]
     secs = []
     for n, (name, _, styles) in enumerate(SECTIONS):
         ms = int(round((starts[n + 1] - starts[n]) * 1000))
@@ -63,7 +65,8 @@ def main(style):
     (raw / f'{name}.mp3').write_bytes(audio)
     (raw / f'{name}.plan.json').write_text(json.dumps(body['composition_plan'], indent=1))
     out = ROOT / 'assets' / 'music' / f'{name}.mp3'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw / f'{name}.mp3'), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+    R = json.loads((ROOT / 'content' / 'timeline.json').read_text()).get('stretch', 1.0)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw / f'{name}.mp3'), '-af', f'atempo={1 / R:.6f},loudnorm=I=-16:TP=-1.5:LRA=11,aformat=sample_fmts=s16p',
                     '-ar', '44100', '-b:a', '192k', str(out)], check=True)
     print('saved', out.relative_to(ROOT), V.duration(out), 's')
 

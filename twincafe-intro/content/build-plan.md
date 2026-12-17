@@ -57,3 +57,9 @@ Decisions that override the storyboard (`storyboard.html`, v3.1). The storyboard
 - 18 Dec: card order is Chetan, Ashutosh, Sandesh, IITDAA, Your twin (frame 10 and the end card). Frame 10 holds one more
   bar for a real chat with Chetan's twin (question asked from the user's account; the reply is excerpted in his words,
   full text in `reference/chetan_answer.md`, git-ignored). Beds before that bar: `assets/music/pre_chetan/`.
+- 18 Dec, v3.4: new frame 9b. Chetan Bhagat's real twin, before the alumni page: "IIT Delhi alumni are already making
+  their twins, too. Chetan Bhagat, bestselling author and class of '95, is one. Ask his twin what he'd tell his
+  first-year self." (asker labelled "An alum": we asked from our account). Frame 10 is only the ask ("Find your
+  batchmates, and make your own."; headline "Now, your turn"). Whole narration re-recorded as one take, at 1.15x.
+  The Electronic bed was regenerated to this timeline (`tools/music.py electro`, generated at 120 BPM then slowed by the
+  timeline's stretch); the other beds no longer fit and are off the start gate. Film 1:58.5.
