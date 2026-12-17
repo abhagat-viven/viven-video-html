@@ -1,9 +1,9 @@
 {
- "_note": "Single source of truth for timing (bhakti-donate model). Each beat starts its first clip `lead` s in; clips in a beat are `gap` s apart; layoutVoice() slides later beats if a line runs long (`breath`). Storyboard v3.1 (17 Dec). Beat 7: narrator, then Meera's twin speaks in the full-screen call (meera_07 audio plays with the lip-sync video). Build (17 Dec): beat 7 at 50.2 so the chat in beat 6 can finish; beat 9 at 71.0 so the readout in beat 8 holds. Speed: narrator at 1.2x (tools/speed.py); beat starts = previous line end + its hold. 17 Dec: Arjun asks on the call (arjun_07); one bar (2.174 s) of the call breakdown repeated in every bed, later beats shifted by that bar.",
+ "_note": "Single source of truth for timing (bhakti-donate model). Each beat starts its first clip `lead` s in; clips in a beat are `gap` s apart; layoutVoice() slides later beats if a line runs long (`breath`). Storyboard v3.1 (17 Dec). Beat 7: narrator, then Meera's twin speaks in the full-screen call (meera_07 audio plays with the lip-sync video). Build (17 Dec): beat 7 at 50.2 so the chat in beat 6 can finish; beat 9 at 71.0 so the readout in beat 8 holds. Speed: narrator at 1.2x (tools/speed.py); beat starts = previous line end + its hold. 17 Dec: Arjun asks on the call (arjun_07); one bar (2.174 s) of the call breakdown repeated in every bed, later beats shifted by that bar. 18 Dec: frame 10 holds one more bar (2.174 s, repeated in every bed) for the real chat with Chetan's twin.",
  "lead": 0.3,
  "gap": 0.5,
  "breath": 0.6,
- "end": 103.27,
+ "end": 105.44,
  "beats": [
   {
    "id": "1",
@@ -97,7 +97,7 @@
   },
   {
    "id": "11",
-   "start": 94.344,
+   "start": 96.518,
    "clips": [
     "narr_11"
    ],

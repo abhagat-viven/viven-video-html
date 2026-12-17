@@ -56,7 +56,7 @@ def main(f):
         t = start + tl['lead'] + line + HOLD.get(b['id'], 0)
         print(f"beat {b['id']:>2} {b['start']:6.2f}  cut at {b['start'] - CUT:6.2f}s  line {line:5.2f}s")
     tl['end'] = round(math.ceil((t + END_HOLD) / BAR) * BAR, 1)
-    if keep: tl['end'] = max(tl['end'], 103.27)   # 101.09 + the bar added under the call for Arjun
+    if keep: tl['end'] = max(tl['end'], 105.44)   # 101.09 + a bar for Arjun's question + a bar for the Chetan chat
     tl['bpm'] = 60 / BAR
     tl['speed'] = f
     tl['_note'] = tl['_note'].split(' Speed:')[0] + f' Speed: narrator at {f}x (tools/speed.py); beat starts = previous line end + its hold.'

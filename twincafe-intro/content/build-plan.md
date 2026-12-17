@@ -54,3 +54,6 @@ Decisions that override the storyboard (`storyboard.html`, v3.1). The storyboard
   `assets/audio/takes/audition/arjun/` (Shlok, picked by ear on 17 Dec). One bar of the call's
   breakdown repeated in every bed (`assets/music/pre_arjun/` has the beds before), later beats shifted by that bar.
 - Frame 8: the chat panel stays hidden until just before Arjun uploads the deck.
+- 18 Dec: card order is Chetan, Ashutosh, Sandesh, IITDAA, Your twin (frame 10 and the end card). Frame 10 holds one more
+  bar for a real chat with Chetan's twin (question asked from the user's account; the reply is excerpted in his words,
+  full text in `reference/chetan_answer.md`, git-ignored). Beds before that bar: `assets/music/pre_chetan/`.

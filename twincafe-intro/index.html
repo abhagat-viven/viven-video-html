@@ -210,6 +210,17 @@ body.bars-white{background:#fff}
 .f7spk .sp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px var(--f-ui);letter-spacing:.12em}
 .f7spk .sp i{display:inline-flex;gap:3px}.f7spk .sp i u{width:3px;height:14px;background:#fff;border-radius:2px;text-decoration:none;transform-origin:50% 50%}
 .f7spk p{font:500 30px/1.35 var(--f-ui);color:#16141A;margin-top:16px}
+.f10c{position:absolute;left:990px;top:196px;width:760px;border-radius:22px;background:#F4F1EE;box-shadow:0 30px 70px rgba(40,4,4,.38);overflow:hidden;font-family:var(--f-ui);color:rgba(38,38,37,.92);z-index:5}
+.f10c .h{display:flex;align-items:center;gap:12px;padding:16px 22px;background:#FDFBF9;border-bottom:1px solid rgba(38,38,37,.07)}
+.f10c .h .av{width:40px;height:40px}.f10c .h b{display:block;font:600 18px var(--f-ui)}.f10c .h small{font-size:13px;color:rgba(38,38,37,.6)}
+.f10c .h .rv{margin-left:auto;font:500 12px var(--f-ui);color:rgba(38,38,37,.66);background:rgba(38,38,37,.06);border-radius:999px;padding:5px 12px}
+.f10c .q{display:flex;flex-direction:column;align-items:flex-end;padding:16px 22px 0}
+.f10c .q div{max-width:80%;padding:12px 18px;border-radius:20px;background:rgba(38,38,37,.06);font:400 18px/1.4 var(--f-ui)}
+.f10c .q small{font-size:13px;color:rgba(38,38,37,.55);margin:6px 6px 0}
+.f10c .a{display:flex;gap:12px;padding:10px 22px 22px}.f10c .a .av{width:32px;height:32px;margin-top:2px}
+.f10c .a b{display:block;font:600 15px var(--f-ui);margin-bottom:6px}
+.f10c .a p{padding:14px 18px;border-radius:20px;background:#FDFBF9;font:400 18px/1.5 var(--f-ui);color:#374151;min-height:60px}
+.f10c .a p span{opacity:0}
 .fc-area{position:absolute;left:0;top:0;width:1920px;height:946px;overflow:hidden;border-radius:0 0 28px 28px;background:#111}
 .fc-blur{position:absolute;left:-80px;top:-80px;width:2080px;height:1106px;background:center/cover;filter:blur(48px) brightness(.62)}
 .fc-vid{position:absolute;left:119px;top:0;width:1682px;height:946px}
@@ -494,6 +505,12 @@ body.bars-white{background:#fff}
             <div class="al add"><div class="ph plus">+</div><b>Your twin</b><small>Your batch, your story</small><span class="b2">Add my twin</span></div>
             
           </div>
+        </div>
+      
+        <div class="f10c">
+          <div class="h"><span class="av" style="background-image:url(assets/real/chetan.jpg);background-position:50% 30%"></span><div><b>Chetan's twin</b><small>twincafe.com/chetan-bhagat</small></div><span class="rv">Answers informed and reviewed by Chetan</span></div>
+          <div class="q"><div>What would you tell your first-year self at IIT Delhi?</div><small>A fellow alum · first year</small></div>
+          <div class="a"><span class="av" style="background-image:url(assets/real/chetan.jpg);background-position:50% 30%"></span><div style="flex:1"><b>Chetan's twin</b><p>I’d tell my first-year self: getting into IIT is not the finish line; it is simply a new starting point. … Study seriously, but keep building the parts of you that make you alive—writing, plays, friends, curiosity, ideas.</p></div></div>
         </div>
       </template>
 <template id="t11">
@@ -1187,7 +1204,8 @@ scene(() => {
   click(tr - .02, rev, () => { const c = U.f9.querySelector('.chip.v'); if (c) c.textContent = 'In review'; }, .4);
 });
 
-/* 10 · Fellow alumni are here: the alumni page; five cards land on "already here"; "Your twin" pulses on "add your own" */
+/* 10 · Fellow alumni are here: the alumni page; five cards land on "already"; Chetan's card lights and a real chat with his twin
+   opens over the hero and streams his answer; "Your twin" pulses on "make your own"; the chat closes before the end card */
 scene(() => {
   const t = B('10') - .3;
   retire('f9', t);
@@ -1199,6 +1217,19 @@ scene(() => {
     const tc = W('narr_10', 'already') - .15;
     cue(tc, () => cards.forEach((c, i) => rise(c, 500, i*80, 26)));
     cards.forEach((_, i) => sfx('pop', tc + i*.08, {gain:.12}));
+    // a real exchange with Chetan's twin (captured 18 Dec from twincafe.com/chetan-bhagat; his words, excerpted)
+    const chat = r.querySelector('.f10c'), q = chat.querySelector('.q'), ans = chat.querySelector('.a'), cp = ans.querySelector('p');
+    const aw = cp.textContent.trim().split(/\s+/); cp.innerHTML = aw.map(w => `<span>${w}</span>`).join(' ');
+    const asp = [...cp.querySelectorAll('span')]; hide(chat, q, ans);
+    const to = tc + 1.0, te = B('11') - .75;
+    cue(to, () => { A(chat, [{opacity:0, transform:'translateY(26px) scale(.97)'},{opacity:1, transform:'none'}], 520, {ease:GS.p3o});
+      A(cards[0], [{boxShadow:'0 2px 10px rgba(60,20,20,.08)'},{boxShadow:'0 0 0 4px #E8B65A, 0 18px 40px rgba(60,20,20,.25)'}], 420, {ease:GS.p3o}); });
+    sfx('send_1', to + .35, {gain:.22});
+    cue(to + .35, () => rise(q, 340, 0, 10));
+    cue(to + 1.0, () => rise(ans, 340, 0, 8));
+    asp.forEach((w, i) => cue(to + 1.3 + i * (3.4 / asp.length), () => A(w, [{opacity:0},{opacity:1}], 140)));
+    cue(te, () => { A(chat, [{opacity:1},{opacity:0, transform:'translateY(-10px)'}], 320, {ease:EI});
+      A(cards[0], [{boxShadow:'0 0 0 4px #E8B65A, 0 18px 40px rgba(60,20,20,.25)'},{boxShadow:'0 2px 10px rgba(60,20,20,.08)'}], 320); });
     const add = r.querySelector('.al.add'), ring = '0 0 0 0 rgba(232,182,90,0)', glow = '0 0 0 12px rgba(232,182,90,.45)';
     cue(W('narr_10', 'make') - .05, () => A(add, [{boxShadow:`inset 0 0 0 3px #E2C9C9, ${ring}`, scale:'1'},
       {boxShadow:`inset 0 0 0 3px #851010, ${glow}`, scale:'1.035', offset:.3},{boxShadow:`inset 0 0 0 3px #E2C9C9, ${ring}`, scale:'1', offset:.55},
