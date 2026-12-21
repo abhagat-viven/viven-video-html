@@ -1,0 +1,118 @@
+{
+ "positive_global_styles": [
+  "upbeat bright electronic pop",
+  "plucky arpeggiated synths",
+  "clean punchy drums",
+  "warm round bass",
+  "major key",
+  "optimistic and playful",
+  "crisp short staccato notes",
+  "instrumental",
+  "128 BPM steady four-on-the-floor"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "lyrics",
+  "tempo changes",
+  "dark mood",
+  "epic orchestral",
+  "heavy distortion",
+  "dubstep wobble",
+  "long reverb wash"
+ ],
+ "sections": [
+  {
+   "section_name": "intro",
+   "positive_local_styles": [
+    "Sparse and soft",
+    "A single plucked synth motif with light pad, no drums",
+    "Quiet and curious"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "problem",
+   "positive_local_styles": [
+    "Soft kick and shaker join, filtered and held back, building anticipation",
+    "Small riser in the last bar"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "lift",
+   "positive_local_styles": [
+    "Full groove arrives on the first beat: punchy drums, warm bass, bright plucked arpeggios",
+    "Confident and optimistic"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "ask",
+   "positive_local_styles": [
+    "Same groove, steady, playful melodic variation"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "private",
+   "positive_local_styles": [
+    "Breakdown: drums drop to light percussion, bass and plucks continue softly",
+    "Intimate"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "practise",
+   "positive_local_styles": [
+    "Build: drums return gradually, rising energy, snare roll and riser through the last bar into the drop"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "payoff",
+   "positive_local_styles": [
+    "The drop: biggest, brightest moment of the track, full energy, main hook"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "end",
+   "positive_local_styles": [
+    "Resolving outro: hook once more, then one clean final hit on bar 31 beat 1 and a short ring-out to silence"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "role": "ETHAN",
+ "text": "I'm a backend engineer, five years in. I want to move into product. Can you help me?",
+ "takes": [
+  {
+   "n": 1,
+   "label": "eric",
+   "voice_id": "fFTWtnfNJV661LpjMrzv",
+   "model": "eleven_multilingual_v2",
+   "file": "1_eric.mp3",
+   "secs": 4.737
+  },
+  {
+   "n": 2,
+   "label": "micah",
+   "voice_id": "hiprxSq58Ak2ya40kHTN",
+   "model": "eleven_multilingual_v2",
+   "file": "2_micah.mp3",
+   "secs": 3.715
+  },
+  {
+   "n": 3,
+   "label": "mark",
+   "voice_id": "kQtWvTDFsaa3rvevi1cB",
+   "model": "eleven_multilingual_v2",
+   "file": "3_mark.mp3",
+   "secs": 3.855
+  }
+ ]
+}

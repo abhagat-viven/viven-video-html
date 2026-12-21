@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Placement Space · slide visual</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* uc-placement .vis: 600x551 */
+  :root { --w: 600px; --h: 551px; --z: 1.08; }
+  .frame { width: var(--w); height: var(--h); }
+  .app { width: calc(var(--w) / var(--z)); height: calc(var(--h) / var(--z)); transform: scale(var(--z)); }
+  .comp .ph.ty { color: var(--ink); }
+  .menu { right: 20px; bottom: 112px; }
+  .menu .it.hv { background: rgba(38,38,37,.035); }
+</style>
+</head>
+<body>
+<div class="frame" id="shot">
+  <div class="app">
+    <div class="hd">
+      <span class="bk"><i data-ic="back" data-s="18"></i></span>
+      <span class="av lg"><img src="img/space-place.jpg" alt=""></span>
+      <span class="tt"><b>Placements 2027</b><span>184 members</span></span>
+      <span class="rt"><span class="ib"><i data-ic="search" data-s="16"></i></span><span class="ib"><i data-ic="dots" data-s="16"></i></span></span>
+    </div>
+
+    <div class="log">
+      <div class="part">
+        <span class="av"><img src="img/student-2.jpg" alt=""></span>
+        <div class="col">
+          <p class="nm">Arnav</p>
+          <div class="them"><span class="mention">@space</span> Which firms hired for corporate roles last year?<span class="tm">6:40 PM</span></div>
+        </div>
+      </div>
+
+      <div class="part">
+        <span class="av"><img src="img/space-place.jpg" alt=""><b class="tw"></b></span>
+        <div class="col">
+          <p class="nm">Placements 2027’s Twin</p>
+          <article class="ans">
+            <div class="bdy">
+              <p>Last year’s corporate JDs and your seniors’ interview debriefs are in the Space, grouped by firm.</p>
+            </div>
+            <div class="meta">
+              <span class="chip"><i data-ic="books" data-s="14"></i>8 Sources</span>
+              <span class="r">6:40 PM</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu">
+      <div class="it">
+        <span class="ic"><i data-ic="users" data-s="16"></i></span>
+        <span><b>Everyone</b><span class="s">All 184 members of Placements 2027</span></span>
+        <span class="ck"><i data-ic="check" data-s="16"></i></span>
+      </div>
+      <p class="hh">Chat privately</p>
+      <div class="it on">
+        <span class="av"><img src="img/space-place.jpg" alt=""><b class="tw"></b></span>
+        <span><b>Placements 2027’s Twin</b><span class="s">Only you see the answers</span></span>
+      </div>
+    </div>
+
+    <div class="comp">
+      <p class="ph ty">Help me answer “why litigation?” from my CV</p>
+      <div class="row">
+        <span class="ci"><i data-ic="add" data-s="18"></i></span>
+        <span class="rt">
+          <span class="npv"><span class="to">To:</span> Everyone <i data-ic="down" data-s="14"></i></span>
+          <span class="ci"><i data-ic="mic" data-s="18"></i></span>
+          <span class="ci" style="background:var(--twin);color:var(--solid)"><i data-ic="up" data-s="18"></i></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "role": "NARR",
+ "text": "One conversation with you can change a career.\n\nRachel coaches engineers into product roles. So she made a digital twin on Twin Cafe, an AI that answers from her experience.\n\nOne conversation can change a career. Now, everyone can start one with you.",
+ "takes": [
+  {
+   "n": 1,
+   "label": "brian",
+   "voice_id": "dxYv57kZn9HoZi5Xcslm",
+   "model": "eleven_multilingual_v2",
+   "file": "1_brian.mp3",
+   "secs": 23.684
+  },
+  {
+   "n": 2,
+   "label": "james",
+   "voice_id": "fmw7mkozgSaRNelICZS5",
+   "model": "eleven_multilingual_v2",
+   "file": "2_james.mp3",
+   "secs": 17.833
+  },
+  {
+   "n": 3,
+   "label": "wade",
+   "voice_id": "7vpHuImRrAohCnXor07P",
+   "model": "eleven_multilingual_v2",
+   "file": "3_wade.mp3",
+   "secs": 20.108
+  },
+  {
+   "n": 4,
+   "label": "wren",
+   "voice_id": "bw7U2BkuPkNT7YOsif4t",
+   "model": "eleven_multilingual_v2",
+   "file": "4_wren.mp3",
+   "secs": 17.647
+  }
+ ]
+}

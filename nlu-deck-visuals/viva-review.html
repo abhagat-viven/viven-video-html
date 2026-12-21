@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI viva faculty review · slide visual</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* uc-viva .vis: 600x518 */
+  :root { --w: 600px; --h: 518px; --z: 1.04; }
+  .frame { width: var(--w); height: var(--h); }
+  .app { width: calc(var(--w) / var(--z)); height: calc(var(--h) / var(--z)); transform: scale(var(--z)); }
+  .scrow { display: flex; align-items: flex-end; justify-content: space-between; }
+  .scrow .tg { font-size: 12px; font-weight: 600; background: var(--flat); border-radius: 999px; padding: 4px 10px; margin-bottom: 6px; }
+  .box .ev:first-of-type { margin-top: 8px; }
+  .box .act { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .btn.sm { height: 32px; padding: 0 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="frame" id="shot">
+  <div class="app">
+    <div class="rp">
+      <div class="nmrow">
+        <span class="av lg"><img src="img/student-3.jpg" alt=""></span>
+        <span><b>Kabir</b><span class="s">Criminal Law I · Viva 2: the intention problem</span></span>
+        <span class="rt"><span class="ib"><i data-ic="x" data-s="16"></i></span></span>
+      </div>
+
+      <div class="scrow">
+        <div>
+          <p class="sl">Score</p>
+          <div class="sv">2/4 <span class="dots lg"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
+        </div>
+        <span class="tg">Not reviewed</span>
+      </div>
+
+      <div class="player">
+        <span class="pb"><i data-ic="playf" data-s="14"></i></span>
+        <span class="tr"><i></i></span>
+        <span class="tt2">0:00 / 24:00</span>
+      </div>
+
+      <div class="box">
+        <h3>Areas of improvement</h3>
+        <div class="ev">
+          <p class="q">“He meant to hurt him, so it’s obviously murder.”<span>Applies the law · 1/4</span></p>
+          <span class="tsb"><i data-ic="play" data-s="14"></i>6:12</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3><i data-ic="shield" data-s="18"></i>Flagged</h3>
+        <div class="ev">
+          <p class="q">Switched tabs once, for 40 s, in question 3.<span>Stayed in the call · Left the window once</span></p>
+          <span class="tsb"><i data-ic="play" data-s="14"></i>14:05</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span class="btn pr"><i data-ic="checkc" data-s="16"></i>Mark as reviewed</span></div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

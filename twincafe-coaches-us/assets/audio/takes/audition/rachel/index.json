@@ -1,0 +1,38 @@
+{
+ "role": "RACHEL",
+ "text": "Yes. Your engineering years already count, if you tell them as product decisions. Start with my mock interview. Try a few questions and see how it feels.",
+ "takes": [
+  {
+   "n": 1,
+   "label": "teresa",
+   "voice_id": "97MUwI5fHRUgXQsT9gD2",
+   "model": "eleven_multilingual_v2",
+   "file": "1_teresa.mp3",
+   "secs": 10.867
+  },
+  {
+   "n": 2,
+   "label": "katherine",
+   "voice_id": "CaJGGnGTRWSly2yoC75U",
+   "model": "eleven_multilingual_v2",
+   "file": "2_katherine.mp3",
+   "secs": 10.588
+  },
+  {
+   "n": 3,
+   "label": "jennifer",
+   "voice_id": "ktKyGIhgZlWuw9Scb5cF",
+   "model": "eleven_multilingual_v2",
+   "file": "3_jennifer.mp3",
+   "secs": 8.87
+  },
+  {
+   "n": 4,
+   "label": "bella",
+   "voice_id": "dsigZNN9uZvzbZVKvb6a",
+   "model": "eleven_multilingual_v2",
+   "file": "4_bella.mp3",
+   "secs": 8.777
+  }
+ ]
+}

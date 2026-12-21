@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock interviewer scorecard · slide visual</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* uc-interviewer .vis: 600x518 */
+  :root { --w: 600px; --h: 518px; --z: 1.06; }
+  .frame { width: var(--w); height: var(--h); }
+  .app { width: calc(var(--w) / var(--z)); height: calc(var(--h) / var(--z)); transform: scale(var(--z)); }
+  .more { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="frame" id="shot">
+  <div class="app">
+    <div class="rp">
+      <div class="nmrow">
+        <span class="av lg"><img src="img/student.jpg" alt=""></span>
+        <span><b>Riya</b><span class="s">Litigation Associate · Resume discussion</span></span>
+        <span class="rt"><span class="ib"><i data-ic="x" data-s="16"></i></span></span>
+      </div>
+
+      <div class="cvrow">
+        <span class="cvchip"><i data-ic="file" data-s="14"></i>Riya_CV_2027.pdf</span>
+        <span class="atn"><i data-ic="left" data-s="14"></i>Attempt 2 of 2<svg class="off" width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
+      </div>
+
+      <p class="sl">Score</p>
+      <div class="sv">3/4 <span class="dots g lg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="was">Up from 2/4 on attempt 1</span></div>
+
+      <div class="player">
+        <span class="pb"><i data-ic="playf" data-s="14"></i></span>
+        <span class="tr"><i></i></span>
+        <span class="tt2">0:00 / 20:00</span>
+      </div>
+
+      <p class="h2s">What went well</p>
+      <ul class="ul"><li>Tied “why litigation?” to the moot and the trial-court internship on your CV.</li></ul>
+
+      <p class="h2s">By criteria</p>
+      <div>
+        <div class="crit"><span class="n">Clear communication</span><span class="sc">Score: <b>4/4</b></span><span class="dots g"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><i data-ic="right" data-s="14"></i></div>
+        <div class="crit"><span class="n">Structured answers</span><span class="sc">Score: <b>3/4</b></span><span class="dots g"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><i data-ic="right" data-s="14"></i></div>
+        <div class="crit"><span class="n">Role knowledge</span><span class="sc">Score: <b>2/4</b></span><span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></span><i data-ic="right" data-s="14"></i></div>
+      </div>
+      <span class="more">Show all 5 <i data-ic="down" data-s="12"></i></span>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

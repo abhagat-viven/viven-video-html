@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moot bench twin call · slide visual</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* uc-moot .vis: 600x524. The call screen from the film kit (spaces-film CALL) at 1x. */
+  :root { --w: 600px; --h: 524px; --z: 1; }
+  .frame { width: var(--w); height: var(--h); }
+  .app { width: calc(var(--w) / var(--z)); height: calc(var(--h) / var(--z)); transform: scale(var(--z)); }
+  .orb2 { top: 70px; width: 220px; height: 220px; margin-left: -110px; }
+  .orb2c { top: 128px; width: 104px; height: 104px; }
+  .cx .tl2 { top: 300px; }
+  .cx .pr { top: 324px; }
+  .cx .pr .sp { color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="frame" id="shot">
+  <div class="app">
+    <div class="cx">
+      <div class="who"><i><i data-ic="user" data-s="18"></i></i><div><b>Bench twin · Moot Problem 3</b><span>AI role-play</span></div></div>
+      <span class="res"><i data-ic="books" data-s="15"></i>Resources</span>
+      <span class="mo"><i data-ic="dots" data-s="16"></i></span>
+
+      <div class="orb2"></div>
+      <div class="orb2c"><i data-ic="user" data-s="38"></i></div>
+      <p class="tl2">12:40 left</p>
+      <p class="pr">Counsel, how does that square with the precedent you cited a moment ago?</p>
+
+      <div class="bt">
+        <span class="cb"><span class="hu"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M3.2 14.6c4.9-4.5 12.7-4.5 17.6 0l-1.9 2.3c-.4.4-1 .5-1.5.2l-2.1-1.2c-.4-.2-.6-.7-.5-1.1l.3-1.6c-2-.6-4.2-.6-6.2 0l.3 1.6c.1.4-.1.9-.5 1.1l-2.1 1.2c-.5.3-1.1.2-1.5-.2z"/></svg></span>End</span>
+        <span class="cb"><span class="mc"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>Mute</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>

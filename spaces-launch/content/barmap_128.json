@@ -1,0 +1,139 @@
+{
+ "_note": "Music-first timing for the Spaces launch film (text-led, no voiceover, Rehearsal Labs style). The music is generated to this map, then the film is timed from it: write every cue as bar.beat, never seconds. 128 BPM in 4/4: beat 0.46875 s, bar 1.875 s, 32 bars = 60.0 s. Draft 4 Dec 2026; story not yet approved.",
+ "bpm": 128,
+ "beats_per_bar": 4,
+ "bars": 32,
+ "sections": [
+  {
+   "id": "intro",
+   "bars": [
+    1,
+    4
+   ],
+   "beat": "The question",
+   "screen": "Line drawing of a student at a desk late at night draws itself on. Text: 'Placement season comes with a hundred questions.'",
+   "music": "Soft and sparse. A single plucked melody with a light warm pad, no drums. Quiet and curious",
+   "hits": [
+    "1.1 drawing starts",
+    "3.1 headline words begin, one per half-beat"
+   ]
+  },
+  {
+   "id": "problem",
+   "bars": [
+    5,
+    8
+   ],
+   "beat": "Nobody is free",
+   "screen": "Phone card with unread messages; placement office card says 'Back on Monday'. Text: 'And the people with answers are busy.' (italic accent on busy)",
+   "music": "Soft kick and shaker join, gently filtered, anticipation growing. A short rising sweep in the final bar",
+   "hits": [
+    "5.1 phone card",
+    "7.1 headline",
+    "8.4 everything clears"
+   ]
+  },
+  {
+   "id": "lift",
+   "bars": [
+    9,
+    12
+   ],
+   "beat": "Meet Spaces",
+   "screen": "twincafe | Spaces lockup lands on the downbeat. Then 'A Space gives your batch its own Twin.' and a Space card fills: 'Reading 48 JDs, casebooks and debriefs' counter.",
+   "music": "Full groove starts on the first beat: punchy drums, warm bass, bright plucked arpeggios. Confident and optimistic",
+   "hits": [
+    "9.1 logo lockup (big accent)",
+    "11.1 Space card",
+    "11.3 counter starts, ends on 12.4"
+   ]
+  },
+  {
+   "id": "ask",
+   "bars": [
+    13,
+    16
+   ],
+   "beat": "Just ask",
+   "screen": "Shared chat card. '@space when does Corvane interview?' types in; the Twin's answer with a source chip pops in.",
+   "music": "Same full groove continues at the same volume, playful melodic variation",
+   "hits": [
+    "13.1 chat card",
+    "13.3 typing",
+    "15.1 answer pops",
+    "15.3 source chip"
+   ]
+  },
+  {
+   "id": "private",
+   "bars": [
+    17,
+    20
+   ],
+   "beat": "Private when it's personal",
+   "screen": "Toggle flips to Private chat; a personal question about the student's own CV gets a tailored answer.",
+   "music": "Lighter: kick removed, soft hand percussion and claps continue, bass and plucks keep playing at medium volume. Warm and intimate",
+   "hits": [
+    "17.1 toggle flips",
+    "18.1 question",
+    "19.1 answer"
+   ]
+  },
+  {
+   "id": "practise",
+   "bars": [
+    21,
+    24
+   ],
+   "beat": "Practise out loud",
+   "screen": "Dark call card with the interviewer's question appearing word by word: 'Walk me through a time you changed someone's mind.'",
+   "music": "All drums back and playing, energy rising steadily bar by bar, snare fill and rising synth sweep in the final bar",
+   "hits": [
+    "21.1 call card",
+    "21.3 words begin",
+    "24.4 riser peaks"
+   ]
+  },
+  {
+   "id": "payoff",
+   "bars": [
+    25,
+    28
+   ],
+   "beat": "Say instead",
+   "screen": "'You said' line strikes through, 'Say instead' answer lands big. Criterion chips tick up.",
+   "music": "Peak chorus: the loudest and brightest part of the song, full drums, bass and main hook all playing at maximum energy",
+   "hits": [
+    "25.1 Say instead lands (biggest accent)",
+    "27.1 criteria chips"
+   ]
+  },
+  {
+   "id": "end",
+   "bars": [
+    29,
+    30
+   ],
+   "beat": "End card",
+   "screen": "Opening drawing returns, now with the question answered. 'Every question answered. Every round practised.' Logo, pill CTA, twincafe.com.",
+   "music": "Main hook one last time, full band, confident",
+   "hits": [
+    "29.1 drawing + headline"
+   ]
+  },
+  {
+   "id": "button",
+   "bars": [
+    31,
+    32
+   ],
+   "beat": "Final hit",
+   "screen": "CTA pill pops on the final hit; hold the end card through the ring-out.",
+   "hits": [
+    "31.1 final hit: CTA pill pops",
+    "32.4 silence"
+   ],
+   "music": "One strong final chord hit on the first beat with all instruments, then a short natural decay to silence"
+  }
+ ]
+}
