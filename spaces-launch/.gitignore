@@ -1,0 +1,4 @@
+# reference material stays local (public repo)
+reference/
+.env
+__pycache__/

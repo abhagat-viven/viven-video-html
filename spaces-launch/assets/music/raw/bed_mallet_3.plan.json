@@ -1,0 +1,150 @@
+{
+ "positive_global_styles": [
+  "bright modern electro-acoustic pop",
+  "marimba and plucked mallets",
+  "light claps and tight kick",
+  "warm bass",
+  "major key",
+  "friendly and optimistic",
+  "crisp short notes",
+  "instrumental",
+  "128 BPM steady groove"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "lyrics",
+  "tempo changes",
+  "dark mood",
+  "epic orchestral",
+  "heavy distortion",
+  "guitar solo",
+  "long reverb wash"
+ ],
+ "sections": [
+  {
+   "section_name": "intro",
+   "positive_local_styles": [
+    "Soft and sparse",
+    "A single plucked melody with a light warm pad, no drums",
+    "Quiet and curious"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "problem",
+   "positive_local_styles": [
+    "Soft kick and shaker join, gently filtered, anticipation growing",
+    "A short rising sweep in the final bar"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "lift",
+   "positive_local_styles": [
+    "Full groove starts on the first beat: punchy drums, warm bass, bright plucked arpeggios",
+    "Confident and optimistic"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "ask",
+   "positive_local_styles": [
+    "Same full groove continues at the same volume, playful melodic variation"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "private",
+   "positive_local_styles": [
+    "Lighter: kick removed, soft hand percussion and claps continue, bass and plucks keep playing at medium volume",
+    "Warm and intimate"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "practise",
+   "positive_local_styles": [
+    "All drums back and playing, energy rising steadily bar by bar, snare fill and rising synth sweep in the final bar"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "payoff",
+   "positive_local_styles": [
+    "Peak chorus: the loudest and brightest part of the song, full drums, bass and main hook all playing at maximum energy"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 7500,
+   "lines": []
+  },
+  {
+   "section_name": "end",
+   "positive_local_styles": [
+    "Main hook one last time, full band, confident"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 3750,
+   "lines": []
+  },
+  {
+   "section_name": "button",
+   "positive_local_styles": [
+    "One strong final chord hit on the first beat with all instruments, then a short natural decay to silence"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 3750,
+   "lines": []
+  }
+ ]
+}

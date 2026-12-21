@@ -1,0 +1,128 @@
+{
+ "_note": "Music-first timing for the Spaces launch film (text-led, no voiceover). Boom-bap version: 90 BPM in 4/4, swung 16ths. Beat 0.6667 s, bar 2.6667 s, 24 bars = 64.0 s. Write every cue as bar.beat. Reveals land on beats or straight 8ths, never on swung 16ths. The 128 BPM pop version is barmap_128.json (beds A and B). Draft 4 Dec 2026; story not yet approved.",
+ "bpm": 90,
+ "beats_per_bar": 4,
+ "bars": 24,
+ "swing": "16th-note swing, about 58%",
+ "sections": [
+  {
+   "id": "intro",
+   "bars": [
+    1,
+    2
+   ],
+   "beat": "The question",
+   "screen": "Line drawing of a student at a desk late at night draws itself on. Text: 'Placement season comes with a hundred questions.'",
+   "hits": [
+    "1.1 crackle + drawing starts",
+    "2.1 headline words begin, one per beat"
+   ],
+   "music": "Vinyl crackle and a dusty jazzy Rhodes loop on its own, no drums. Lazy and curious"
+  },
+  {
+   "id": "problem",
+   "bars": [
+    3,
+    4
+   ],
+   "beat": "Nobody is free",
+   "screen": "Phone card with unread messages; placement office card says 'Back on Monday'. Text: 'And the people with answers are busy.' (italic accent on busy)",
+   "hits": [
+    "3.1 phone card",
+    "3.3 headline",
+    "4.4 scratch: everything clears"
+   ],
+   "music": "Muted upright bass and a soft rim click join the loop, drums still held back. A short record scratch on the last beat"
+  },
+  {
+   "id": "lift",
+   "bars": [
+    5,
+    8
+   ],
+   "beat": "Meet Spaces",
+   "screen": "twincafe | Spaces lockup lands on the downbeat. Then 'A Space gives your batch its own Twin.' and a Space card fills: 'Reading 48 JDs, casebooks and debriefs' counter.",
+   "hits": [
+    "5.1 logo lockup (big accent)",
+    "7.1 Space card",
+    "7.3 counter starts, ends on 8.4"
+   ],
+   "music": "Hard boom bap drums kick in on the first beat: punchy kick, crunchy snare on two and four, swung hi-hats, deep bass. Head-nodding swagger"
+  },
+  {
+   "id": "ask",
+   "bars": [
+    9,
+    12
+   ],
+   "beat": "Just ask",
+   "screen": "Shared chat card. '@space when does Corvane interview?' types in; the Twin's answer with a source chip pops in.",
+   "hits": [
+    "9.1 chat card",
+    "9.3 typing",
+    "11.1 answer pops on the snare",
+    "11.3 source chip"
+   ],
+   "music": "Same groove continues at the same volume, a short muted horn stab answers the loop"
+  },
+  {
+   "id": "private",
+   "bars": [
+    13,
+    14
+   ],
+   "beat": "Private when it's personal",
+   "screen": "Toggle flips to Private chat; a personal question about the student's own CV gets a tailored answer.",
+   "hits": [
+    "13.1 toggle flips",
+    "13.3 question",
+    "14.1 answer"
+   ],
+   "music": "Drums muffled as if through a wall, bass and keys keep playing at medium volume. Warm and close"
+  },
+  {
+   "id": "practise",
+   "bars": [
+    15,
+    18
+   ],
+   "beat": "Practise out loud",
+   "screen": "Dark call card with the interviewer's question appearing word by word: 'Walk me through a time you changed someone's mind.'",
+   "hits": [
+    "15.1 call card",
+    "15.3 words begin",
+    "18.4 fill peaks"
+   ],
+   "music": "Full drums back, extra shaker and percussion, energy rising bar by bar, a drum fill in the final bar"
+  },
+  {
+   "id": "payoff",
+   "bars": [
+    19,
+    22
+   ],
+   "beat": "Say instead",
+   "screen": "'You said' line strikes through, 'Say instead' answer lands big. Criterion chips tick up.",
+   "hits": [
+    "19.1 Say instead lands (biggest accent)",
+    "21.1 criteria chips"
+   ],
+   "music": "Main loop at full energy with the horn stab hook on every bar, the loudest and most confident part"
+  },
+  {
+   "id": "end",
+   "bars": [
+    23,
+    24
+   ],
+   "beat": "End card",
+   "screen": "Opening drawing returns, now with the question answered. 'Every question answered. Every round practised.' Logo, pill CTA, twincafe.com. CTA pill pops on the tape stop.",
+   "hits": [
+    "23.1 drawing + headline",
+    "24.1 tape stop: CTA pill pops",
+    "24.4 crackle out"
+   ],
+   "music": "The loop plays one last time, then stops dead on the first beat of the final bar with a tape stop, leaving only vinyl crackle"
+  }
+ ]
+}

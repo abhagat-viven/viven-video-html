@@ -1,0 +1,137 @@
+{
+ "positive_global_styles": [
+  "dusty lo-fi boom bap hip hop instrumental",
+  "sampled jazzy soul loop feel",
+  "warm Rhodes chords",
+  "muted horn stabs",
+  "vinyl crackle",
+  "hard swung drums with a crunchy snare",
+  "deep warm bass",
+  "underground early-2000s production",
+  "quirky and playful swagger",
+  "90 BPM steady"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "rap",
+  "lyrics",
+  "trap hi-hat rolls",
+  "808 glide bass",
+  "EDM",
+  "glossy modern pop",
+  "tempo changes",
+  "dark horror mood"
+ ],
+ "sections": [
+  {
+   "section_name": "intro",
+   "positive_local_styles": [
+    "Vinyl crackle and a dusty jazzy Rhodes loop on its own, no drums",
+    "Lazy and curious"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 5333,
+   "lines": []
+  },
+  {
+   "section_name": "problem",
+   "positive_local_styles": [
+    "Muted upright bass and a soft rim click join the loop, drums still held back",
+    "A short record scratch on the last beat"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 5333,
+   "lines": []
+  },
+  {
+   "section_name": "lift",
+   "positive_local_styles": [
+    "Hard boom bap drums kick in on the first beat: punchy kick, crunchy snare on two and four, swung hi-hats, deep bass",
+    "Head-nodding swagger"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 10667,
+   "lines": []
+  },
+  {
+   "section_name": "ask",
+   "positive_local_styles": [
+    "Same groove continues at the same volume, a short muted horn stab answers the loop"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 10667,
+   "lines": []
+  },
+  {
+   "section_name": "private",
+   "positive_local_styles": [
+    "Drums muffled as if through a wall, bass and keys keep playing at medium volume",
+    "Warm and close"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 5333,
+   "lines": []
+  },
+  {
+   "section_name": "practise",
+   "positive_local_styles": [
+    "Full drums back, extra shaker and percussion, energy rising bar by bar, a drum fill in the final bar"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 10667,
+   "lines": []
+  },
+  {
+   "section_name": "payoff",
+   "positive_local_styles": [
+    "Main loop at full energy with the horn stab hook on every bar, the loudest and most confident part"
+   ],
+   "negative_local_styles": [
+    "vocals",
+    "silence",
+    "fade out",
+    "music stopping"
+   ],
+   "duration_ms": 10667,
+   "lines": []
+  },
+  {
+   "section_name": "end",
+   "positive_local_styles": [
+    "The loop plays one last time, then stops dead on the first beat of the final bar with a tape stop, leaving only vinyl crackle"
+   ],
+   "negative_local_styles": [
+    "vocals"
+   ],
+   "duration_ms": 5333,
+   "lines": []
+  }
+ ]
+}
