@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>TwinCafe · For coaches and mentors · thumbnail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* YouTube thumbnail for twincafe-coaches/index.html (India cut). 1280×720, three concepts picked with ?v=a|b|c.
+   Haze, type, faces, agent cards and prices come from the film, so the thumbnail and the video read as one piece. */
+:root{--ink:#16141A;--ink-2:rgba(38,38,37,.68);--accent:#E44D86;--purple:#5F3DCC;--purple-tint:#EDE8FB;--card:#FFFEFC;
+  --f-head:'Instrument Serif',Georgia,serif;--f-ui:'Geist',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#888}
+body{font-family:var(--f-ui);color:var(--ink);-webkit-font-smoothing:antialiased}
+.thumb{position:relative;width:1280px;height:720px;overflow:hidden}
+.thumb + .thumb{margin-top:24px}
+/* The film's title-card wash (.grd), unchanged. */
+.grd{position:absolute;inset:0;background:radial-gradient(62% 70% at 0% 0%,#EC9A64 0%,rgba(236,154,100,0) 72%),radial-gradient(42% 62% at 100% 42%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(58% 62% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 76%),radial-gradient(46% 56% at 0% 100%,#F2A6BC 0%,rgba(242,166,188,0) 72%),#F6E6E0}
+.logo{position:absolute;z-index:6;left:60px;top:50px;height:36px}
+.head{position:absolute;z-index:5;margin:0;font:400 128px/.94 var(--f-head);letter-spacing:-.02em;color:rgba(30,28,30,.96)}
+.head em{font-style:italic;color:var(--accent)}
+.av{border-radius:50%;object-fit:cover;flex:none;display:block}
+.tag{flex:none;color:var(--purple);background:var(--purple-tint);font:600 17px/1 var(--f-ui);border-radius:999px;padding:7px 12px}
+.ic{width:30px;height:30px;fill:currentColor;display:block}
+
+/* A. Payoff: headline left; Meera in a call tile right (the film's purple ring); Arjun asks, her twin answers. */
+.a .head{left:60px;top:168px}
+.a .tile{position:absolute;z-index:2;right:56px;top:48px;width:560px;height:624px;border-radius:30px;padding:7px;
+  background:linear-gradient(150deg,#8B5CF6,#5F3DCC 55%,#E44D86);box-shadow:0 34px 80px rgba(60,30,60,.32)}
+.a .tile i{display:block;width:100%;height:100%;border-radius:24px;background:url(../twincafe-coaches/assets/people/meera_wide.jpg) 58% 30%/auto 118% no-repeat}
+.a .live{position:absolute;z-index:3;right:96px;top:84px;display:flex;align-items:center;gap:9px;background:rgba(255,254,252,.94);border-radius:999px;
+  padding:9px 16px 9px 12px;font:600 19px/1 var(--f-ui);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.a .live::before{content:'';width:12px;height:12px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.a .chat{position:absolute;z-index:4;left:60px;top:448px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.a .msg{display:flex;align-items:center;gap:14px;padding:10px 28px 10px 10px;border-radius:999px;white-space:nowrap;background:var(--card);
+  box-shadow:0 0 0 .5px rgba(22,20,26,.08),0 16px 40px rgba(60,30,60,.18)}
+.a .msg p{margin:0;font:600 31px/1 var(--f-ui);letter-spacing:-.02em}
+.a .msg.ans{margin-left:56px;padding-right:12px;box-shadow:inset 0 0 0 3px var(--purple),0 18px 44px rgba(95,61,204,.26)}
+
+/* B. Agents: headline left, Meera's ring top right, her three agents with their prices along the bottom. */
+.b .head{left:60px;top:136px;font-size:118px}
+.b .me{position:absolute;z-index:3;right:120px;top:52px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.b .me .ring{width:206px;height:206px;border-radius:50%;padding:7px;background:conic-gradient(from 128deg,#5B21A8,#8B5CF6 18%,#E44D86 50%,#8B5CF6 82%,#5B21A8)}
+.b .me .ring img{width:100%;height:100%;border:5px solid #FFFEFC}
+.b .me .lbl{font:600 20px/1 var(--f-ui);color:var(--purple);background:var(--card);border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px rgba(40,30,90,.12)}
+.b .cards{position:absolute;z-index:4;left:60px;right:60px;top:408px;display:flex;gap:26px}
+.b .agc{flex:1;padding:24px 24px 22px;border-radius:24px;background:var(--card);box-shadow:0 24px 56px rgba(60,30,40,.16)}
+.b .agc.on{box-shadow:inset 0 0 0 4px var(--purple),0 24px 56px rgba(95,61,204,.24)}
+.b .ai2{width:56px;height:56px;border-radius:50%;background:var(--purple-tint);color:var(--purple);display:flex;align-items:center;justify-content:center}
+.b .agc b{display:block;margin-top:16px;font:600 31px/1.1 var(--f-ui);letter-spacing:-.02em;white-space:nowrap}
+.b .agc .pz{display:block;margin-top:12px;font:700 46px/1 var(--f-ui);letter-spacing:-.03em;color:var(--ink)}
+
+/* C. The morning after: Meera with her coffee, the overnight count over the bright window side. */
+.c .photo{position:absolute;inset:0;background:url(../twincafe-coaches/assets/people/meera_morning.jpg) 20% 40%/cover no-repeat}
+.c .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,230,224,0) 30%,rgba(246,230,224,.82) 52%,rgba(246,230,224,.96) 100%)}
+.c .grd{opacity:.55;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent 40%,#000 62%);mask:linear-gradient(90deg,transparent 40%,#000 62%)}
+.c .logo{left:auto;right:60px}
+.c .head{right:60px;top:170px;text-align:right;font-size:132px}
+.c .num{font-style:normal;color:var(--accent)}
+.c .time{position:absolute;z-index:4;left:60px;bottom:52px;display:flex;align-items:center;gap:10px;background:rgba(22,20,26,.62);color:#fff;
+  border-radius:999px;padding:10px 18px;font:600 20px/1 var(--f-ui);backdrop-filter:blur(6px)}
+.c .note{position:absolute;z-index:5;right:60px;top:470px;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:20px;background:var(--card);
+  box-shadow:inset 0 0 0 3px var(--purple),0 18px 44px rgba(95,61,204,.24)}
+.c .note p{margin:0;font:600 27px/1.15 var(--f-ui);letter-spacing:-.02em}
+.c .note small{display:block;margin-top:5px;font:500 18px/1 var(--f-ui);color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<section class="thumb a" id="a">
+  <div class="grd"></div>
+  <img class="logo" src="../twincafe-coaches/assets/brand/twincafe-logo.svg" alt="TwinCafe">
+  <h1 class="head">Your twin,<br><em>always on.</em></h1>
+  <div class="tile" role="img" aria-label="Meera's twin on a call"><i></i></div>
+  <div class="live">Meera's Twin</div>
+  <div class="chat">
+    <div class="msg"><img class="av" src="../twincafe-coaches/assets/people/avatar/arjun.jpg" width="58" height="58" alt=""><p>Can you help me?</p></div>
+    <div class="msg ans"><img class="av" src="../twincafe-coaches/assets/people/avatar/meera.jpg" width="58" height="58" alt=""><p>Yes. Start with my mock.</p><span class="tag">Twin</span></div>
+  </div>
+</section>
+
+<section class="thumb b" id="b">
+  <div class="grd"></div>
+  <img class="logo" src="../twincafe-coaches/assets/brand/twincafe-logo.svg" alt="TwinCafe">
+  <h1 class="head">Your expertise,<br><em>as agents.</em></h1>
+  <div class="me">
+    <div class="ring"><img class="av" src="../twincafe-coaches/assets/people/meera_720.jpg" alt="Meera" style="width:100%;height:100%;object-position:50% 30%"></div>
+    <div class="lbl">Built by Meera on her twin</div>
+  </div>
+  <div class="cards">
+    <div class="agc on"><span class="ai2"><svg class="ic" viewBox="0 0 256 256"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg></span><b>Mock PM interview</b><span class="pz">₹499</span></div>
+    <div class="agc"><span class="ai2"><svg class="ic" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg></span><b>Résumé review</b><span class="pz">₹999</span></div>
+    <div class="agc"><span class="ai2"><svg class="ic" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.870,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg></span><b>Offer-call rehearsal</b><span class="pz">₹799</span></div>
+  </div>
+</section>
+
+<section class="thumb c" id="c">
+  <div class="photo" role="img" aria-label="Meera at her laptop in the morning"></div>
+  <div class="grd"></div>
+  <img class="logo" src="../twincafe-coaches/assets/brand/twincafe-logo.svg" alt="TwinCafe">
+  <h1 class="head"><em class="num">58</em> answered<br><em>overnight.</em></h1>
+  <div class="note"><img class="av" src="../twincafe-coaches/assets/people/avatar/meera.jpg" width="60" height="60" alt=""><div><p>Answered by your twin</p><small>While you slept · 58 questions</small></div></div>
+  <div class="time">Meera · 7:40 AM</div>
+</section>
+
+<script>
+/* ?v=a|b|c shows one concept alone at 0,0 for the PNG export; no parameter stacks all three for review. */
+const v = new URLSearchParams(location.search).get('v');
+if (v) document.querySelectorAll('.thumb').forEach(t => { if (t.id !== v) t.remove(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+ "_note": "Single source of truth for timing, written by tools/speed.py (edit BEATS/holds there). Each beat starts its first clip `lead` s in; clips in a beat are `gap` s apart; layoutVoice() slides later beats if a line runs long (`breath`). Arjun and Meera at 1.15x; the narrator (Vedant) at v2 speed 1.1, not sped up. Scene cuts (start - 0.3 s) land on a 120 BPM grid from t=0.",
+ "lead": 0.3,
+ "gap": 0.5,
+ "breath": 0.6,
+ "end": 109.5,
+ "bpm": 120.0,
+ "speed": 1.15,
+ "beats": [
+  {
+   "id": "1",
+   "start": 0.0,
+   "clips": [
+    "narr_01"
+   ],
+   "name": "One conversation"
+  },
+  {
+   "id": "2",
+   "start": 4.8,
+   "clips": [
+    "narr_02"
+   ],
+   "name": "Advice like yours"
+  },
+  {
+   "id": "3",
+   "start": 12.3,
+   "clips": [
+    "narr_03"
+   ],
+   "name": "A few minutes of your time"
+  },
+  {
+   "id": "4",
+   "start": 17.8,
+   "clips": [
+    "narr_04"
+   ],
+   "name": "Meet Meera's twin"
+  },
+  {
+   "id": "5",
+   "start": 27.3,
+   "clips": [
+    "narr_05"
+   ],
+   "name": "Built from her method"
+  },
+  {
+   "id": "6",
+   "start": 34.3,
+   "clips": [
+    "narr_06",
+    "arjun_06",
+    "meera_06"
+   ],
+   "name": "Late one night, face to face"
+  },
+  {
+   "id": "7",
+   "start": 56.8,
+   "clips": [
+    "narr_07"
+   ],
+   "name": "Her expertise, as agents"
+  },
+  {
+   "id": "7a",
+   "start": 65.3,
+   "clips": [
+    "narr_07a"
+   ],
+   "name": "A taste first, then the full round"
+  },
+  {
+   "id": "7b",
+   "start": 72.3,
+   "clips": [
+    "narr_07b"
+   ],
+   "name": "Scored on her rubric"
+  },
+  {
+   "id": "8",
+   "start": 76.8,
+   "clips": [
+    "narr_08"
+   ],
+   "name": "The morning after"
+  },
+  {
+   "id": "9",
+   "start": 83.8,
+   "clips": [
+    "narr_09"
+   ],
+   "name": "A 1:1 with Meera herself"
+  },
+  {
+   "id": "9b",
+   "start": 89.3,
+   "clips": [
+    "narr_09b"
+   ],
+   "name": "Her time, where it matters"
+  },
+  {
+   "id": "10",
+   "start": 94.8,
+   "clips": [
+    "narr_10"
+   ],
+   "name": "Your ladder"
+  },
+  {
+   "id": "11",
+   "start": 101.8,
+   "clips": [
+    "narr_11"
+   ],
+   "name": "End card"
+  }
+ ]
+}

@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinCafe · For coaches and mentors</title>
+<meta name="claude:search" content="A self-playing 16:9 narrated film introducing TwinCafe to career coaches and mentors in India: a fictional coach, Meera, makes a digital twin trained on her rubric and playbooks; a fictional engineer, Arjun, talks to it face to face late at night, tries her mock interview agent and pays for the full round by UPI, gets scored on her rubric, and books a paid one-on-one with Meera herself. Prices in rupees, illustrative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* TwinCafe for coaches and mentors (India, ₹). Film CSS from the IIT Delhi film (twincafe-intro), plus this film's storyboard.html (v1.4.3) additions. */
+:root{--maroon:#851010;--maroon-d:#5C0A0A;--gold:#E8B65A;--ink:#16141A;--accent:#E44D86;
+  --f-head:'Instrument Serif',Georgia,serif;--f-ui:'Geist',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;cursor:none;margin:0;font-family:var(--f-ui);-webkit-font-smoothing:antialiased}
+body.bars-white{background:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:var(--ink);background:#000;font-family:var(--f-ui)}
+#world{position:absolute;inset:0}
+.layer{position:absolute;inset:0}
+.scn{position:absolute;inset:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:900}
+#gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:800;background:rgba(20,8,8,.55);backdrop-filter:blur(2px);cursor:default}
+#gate>div{background:#fff;border-radius:22px;padding:34px 46px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#gate b{display:block;font:400 54px/1 var(--f-head)}
+#gate span{display:block;margin-top:14px;font-size:17px;color:#5b5560;line-height:1.6}
+#gate i{display:block;margin-top:6px;font-size:15px;color:#5b5560}
+#gate .mus{display:flex;gap:10px;justify-content:center;margin-top:22px}
+#gate button{font:600 16px var(--f-ui);height:44px;padding:0 18px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#16141A;cursor:pointer}
+#gate .mus button:disabled{opacity:.35;cursor:default}
+#gate .mus button.on{background:#EDE8FB;border-color:#5F3DCC;color:#4B2FB0}
+#gate #go{margin-top:18px;background:#5F3DCC;border-color:#5F3DCC;color:#fff;padding:0 30px;height:50px;font-size:18px}
+#hints{position:absolute;left:24px;top:20px;z-index:850;font:500 13px var(--f-ui);color:#3f3a44;background:rgba(255,255,255,.8);border-radius:999px;padding:8px 14px}
+#dbg{position:absolute;left:24px;bottom:18px;z-index:850;font:500 14px ui-monospace,Menlo,monospace;color:#2b2830;background:rgba(255,255,255,.82);border-radius:10px;padding:8px 12px}
+.hidden{display:none!important}
+.fcur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:700;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.hw{display:inline-block}
+.f4b{border-radius:6px;padding:1px 5px;margin-left:-5px}
+.think{margin:2px 0 0 2px}
+.caret{display:inline-block;width:1.5px;height:16px;background:#5F3DCC;vertical-align:-3px;margin-left:1px;animation:ldot .9s steps(1) infinite}
+.ldot{animation:ldot 1s ease-in-out infinite}
+@keyframes ldot{50%{opacity:.35}}
+.mbar{transform-origin:50% 50%;animation:mbar .7s ease-in-out infinite alternate}
+@keyframes mbar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+/* ===== film primitives (1920×1080) ===== */
+.grd{position:absolute;inset:0;background:radial-gradient(62% 70% at 0% 0%,#EC9A64 0%,rgba(236,154,100,0) 72%),radial-gradient(42% 62% at 100% 42%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(58% 62% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 76%),radial-gradient(46% 56% at 0% 100%,#F2A6BC 0%,rgba(242,166,188,0) 72%),#F6E6E0}
+.bkg{position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.07),rgba(0,0,0,0) 60%),linear-gradient(160deg,var(--maroon) 0%,var(--maroon-d) 100%)}
+.hd{position:absolute;left:0;right:0;top:64px;text-align:center;font:400 76px/1.04 var(--f-head);letter-spacing:-.005em;z-index:10;color:rgba(38,38,37,.95)}
+.hd em{font-style:italic;color:var(--accent)}
+.hd.w{color:#fff}.hd.w em{color:var(--gold)}
+.lbl{position:absolute;font:600 20px/1 var(--f-ui);color:#5F3DCC;background:#FFFEFC;border:1px solid rgba(95,61,204,.18);border-radius:999px;padding:12px 20px;box-shadow:0 8px 24px rgba(40,30,90,.10);z-index:30;display:flex;align-items:center;gap:10px}
+.sky{position:absolute;left:0;right:0;bottom:0;height:430px}
+
+/* ===== product kit (real CSS px, measured from twincafe.com and the design prototype; scaled as a whole window) ===== */
+.pw{position:absolute;transform-origin:0 0;border-radius:14px;overflow:hidden;background:#F4F1EE;box-shadow:0 1px 2px rgba(20,16,10,.06),0 30px 70px rgba(30,20,10,.16);font:400 14px/20px 'Geist',system-ui,sans-serif;color:rgba(38,38,37,.9)}
+.pw.bare{box-shadow:0 1px 2px rgba(20,16,10,.06),0 24px 60px rgba(30,20,10,.14)}
+.chrome{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#ECE8E3;border-bottom:1px solid rgba(38,38,37,.07)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#D9D3CC;display:block}
+.chrome .url{margin:0 auto;font:500 12px 'Geist';color:rgba(38,38,37,.6);background:#F7F5F2;border-radius:8px;padding:4px 40px}
+.shell{display:flex;height:calc(100% - 38px)}
+.side{width:212px;flex:none;padding:14px 10px;background:#F4F1EE}
+.logo{display:flex;align-items:center;gap:6px;font:600 16px 'Geist';letter-spacing:-.02em;color:rgba(38,38,37,.9);padding:2px 6px 14px}
+.logo b{width:16px;height:16px;border-radius:4px;background:conic-gradient(#E85C8B,#B36BD9,#6E7BEA,#E8A05C,#E85C8B);display:block}
+.srch{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:10px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.12);color:rgba(38,38,37,.55);font-size:13px;margin-bottom:12px}
+.srch span{margin-left:auto;font-size:11px}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;font-size:13.5px;color:rgba(38,38,37,.85)}
+.nav.on{background:rgba(38,38,37,.07);font-weight:500}
+.nav .bd{margin-left:auto;min-width:18px;height:18px;border-radius:9px;background:#5F3DCC;color:#fff;font:600 11px/18px 'Geist';text-align:center;padding:0 5px}
+.nav .live{margin-left:auto;font-size:11px;color:rgba(38,38,37,.6);display:flex;align-items:center;gap:4px}
+.nav .live:before{content:'';width:6px;height:6px;border-radius:50%;background:#16A34A}
+.mainp{flex:1;margin:8px 8px 8px 0;border-radius:20px;background:#F9F7F4;border:1px solid rgba(0,0,0,.06);padding:22px 26px;overflow:hidden;position:relative}
+.ph1{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph1 b{font:600 20px/28px 'Geist';color:rgba(38,38,37,.9)}
+.ph1 small{display:block;font-size:12px;color:rgba(38,38,37,.65);font-weight:400}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:#FFFEFC;box-shadow:0 0 0 1px rgba(38,38,37,.1);font:600 12.5px 'Geist';white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs span{height:28px;padding:0 11px;border-radius:999px;font:600 11.5px/28px 'Geist';background:rgba(38,38,37,.06)}
+.tabs span.on{background:#EDE8FB;color:#4B2FB0;box-shadow:inset 0 0 0 1px rgba(95,61,204,.35)}
+.card{background:#FDFBF9;border:1px solid rgba(38,38,37,.07);border-radius:12px}
+.btnp{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:#5F3DCC;color:#FFFEFC;font:600 14px/20px 'Geist';white-space:nowrap}
+.btns{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:rgba(38,38,37,.05);font:600 14px/20px 'Inter',sans-serif;letter-spacing:-.07px;white-space:nowrap}
+.btnc{width:36px;height:36px;border-radius:999px;background:rgba(38,38,37,.05);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.av{border-radius:9999px;overflow:visible;flex:none;background:#E9E3DC center/cover no-repeat;position:relative}
+.dt{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#5F3DCC;box-shadow:0 0 0 2px #FFFEFC;display:flex;align-items:center;justify-content:center}
+.mut{color:rgba(38,38,37,.7)}
+.xs{font-size:12px;line-height:16px}
+.sm{font-size:14px;line-height:20px}
+.chip{display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:10px;font:600 12px/16px 'Geist';background:rgba(255,161,0,.08)}
+.chip.g{background:rgba(22,163,74,.10);color:#166534}
+.chip.v{background:rgba(95,61,204,.10);color:#4B2FB0}
+/* chat */
+.tbub{display:flow-root;padding:10px 16px;background:#FDFBF9;border-radius:20px;font:400 14px/20px 'Geist';color:#374151;box-shadow:inset 0 0 0 1px rgba(38,38,37,.05)}
+.ubub{display:flow-root;padding:12px 16px;background:rgba(38,38,37,.045);border-radius:20px;font:400 14px/20px 'Geist'}
+.tm{margin:4px 0 0 12px;font-size:12px;line-height:16px;color:rgba(38,38,37,.7)}
+.revpill{display:block;width:max-content;margin:0 auto 18px;font:500 12px/16px 'Geist';color:rgba(38,38,37,.7);background:rgba(38,38,37,.05);border-radius:999px;padding:5px 12px}
+.comp{border-radius:16px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.2);padding:12px 12px 8px}
+.comp .ph{font-size:14px;color:rgba(38,38,37,.5);padding:2px 4px 14px}
+.comp .row{display:flex;align-items:center;justify-content:space-between}
+.think{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(38,38,37,.7)}
+.think i{width:8px;height:8px;border-radius:50%;background:#8B5CF6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+/* files, status */
+.file{display:flex;align-items:center;gap:12px;border:1px solid rgba(38,38,37,.07);border-radius:8px;padding:0 4px 0 0;background:#FDFBF9}
+.file:not(:has(.btnc)){padding:0}
+.file .in{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:rgba(38,38,37,.054);flex:1}
+.file b{display:block;font:600 14px/20px 'Geist';white-space:nowrap}
+.file small{display:block;font-size:14px;line-height:20px;color:rgba(38,38,37,.7);white-space:nowrap}
+.stat{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.stat .ic{width:32px;height:32px;border-radius:50%;background:rgba(38,38,37,.05);display:flex;align-items:center;justify-content:center;flex:none}
+.stat b{display:block;font:600 14px/20px 'Geist'}
+/* phone */
+.phone{position:absolute;width:420px;height:860px;border-radius:62px;background:#0F0F10;padding:14px;box-shadow:0 40px 90px rgba(30,20,40,.30)}
+.scr{width:100%;height:100%;border-radius:50px;overflow:hidden;position:relative;background:linear-gradient(180deg,#C9B8D8 0%,#E8C3B0 55%,#F2D8C4 100%)}
+.scr .clk{position:absolute;left:0;right:0;top:70px;text-align:center;color:#fff;font:300 92px/1 'Inter',sans-serif;letter-spacing:-2px;text-shadow:0 2px 20px rgba(0,0,0,.08)}
+.scr .dte{position:absolute;left:0;right:0;top:48px;text-align:center;color:rgba(255,255,255,.92);font:600 18px 'Inter',sans-serif}
+.ios{position:relative;margin:0 12px 8px;border-radius:22px;background:rgba(250,248,246,.72);backdrop-filter:blur(20px);padding:12px 14px 13px 54px;font-family:'Inter',sans-serif}
+.ios .ai{position:absolute;left:12px;top:13px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px 'Inter'}
+.ios .h{display:flex;justify-content:space-between;font:600 14px 'Inter';color:#111}
+.ios .h span{font-weight:400;color:rgba(0,0,0,.45);font-size:12.5px}
+.ios .m{font:400 14px/1.3 'Inter';color:rgba(0,0,0,.82);margin-top:1px}
+/* call */
+.call{position:absolute;width:480px;height:760px;transform-origin:0 0;border-radius:24px;overflow:hidden;background:#141316;box-shadow:0 30px 90px rgba(20,10,30,.35);font-family:'Geist',sans-serif}
+.call video,.call .poster{position:absolute;left:0;top:0;width:100%;height:600px;object-fit:cover;object-position:52% 30%;background:#ddd center/cover}
+.call .top{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between}
+.call .who{display:flex;align-items:center;gap:8px;background:rgba(255,254,252,.92);border-radius:999px;padding:4px 14px 4px 4px;font:600 13px/16px 'Geist';color:rgba(38,38,37,.9)}
+.call .who small{display:block;font:500 11px/14px 'Geist';color:#16A34A}
+.call .rt{display:flex;gap:6px}
+.call .rt span{height:30px;border-radius:999px;background:rgba(20,19,22,.45);color:#fff;font:600 12px/30px 'Geist';padding:0 12px;display:flex;align-items:center;gap:6px}
+.call .cap{position:absolute;left:24px;right:24px;top:476px;text-align:center;font:500 17px/24px 'Geist';color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.call .bar{position:absolute;left:0;right:0;top:600px;bottom:0;background:#141316;display:flex;justify-content:center;gap:38px;padding-top:26px}
+.call .bar div{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12px 'Geist';color:rgba(255,255,255,.75)}
+.call .bar span{width:52px;height:52px;border-radius:50%;background:#2A282E;display:flex;align-items:center;justify-content:center}
+.call .bar span.end{background:#E5484D}
+.call .disc{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 11px 'Geist';color:rgba(255,255,255,.45)}
+
+/* v3 additions: public header, knowledge page, floating items, photos, full-screen call, agent card */
+.pubh{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 26px;background:#FAF8F3;border-bottom:1px solid rgba(38,38,37,.06);font:500 13px 'Manrope',sans-serif;color:rgba(38,38,37,.9)}
+.pubh nav{display:flex;gap:26px}
+.laurel{display:inline-block;width:10px;height:20px;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20'%3E%3Cpath d='M8.5 19C4 16.5 1.6 12 2.2 4' stroke='%23262625' fill='none' stroke-width='.9'/%3E%3Cellipse cx='2.4' cy='5.5' rx='1.1' ry='2.2' transform='rotate(-20 2.4 5.5)' fill='%23262625'/%3E%3Cellipse cx='2.6' cy='10' rx='1.1' ry='2.2' transform='rotate(-35 2.6 10)' fill='%23262625'/%3E%3Cellipse cx='4.3' cy='14.2' rx='1.1' ry='2.2' transform='rotate(-55 4.3 14.2)' fill='%23262625'/%3E%3C/svg%3E") center/contain no-repeat}
+.laurel.r{transform:scaleX(-1)}
+.sec{display:block;font:600 13.5px 'Geist';margin-bottom:10px;color:rgba(38,38,37,.9)}
+.srcc{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 14px 24px}
+.srcc>div{display:flex;align-items:center;gap:8px;font:500 13.5px 'Geist'}
+.lg{width:16px;height:16px;border-radius:3px;color:#fff;font:700 10px/16px 'Inter',sans-serif;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.added{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(38,38,37,.15);font:500 11px 'Geist';color:rgba(38,38,37,.75)}
+.srchbox{display:flex;align-items:center;gap:8px;height:34px;border-radius:999px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.15);padding:0 14px;font-size:12.5px;color:rgba(38,38,37,.5)}
+.cat{display:flex;align-items:center;gap:10px;height:35px;font:400 13px 'Geist';color:rgba(38,38,37,.9)}
+.cat>span:last-child{margin-left:auto;color:rgba(38,38,37,.7);font-size:12.5px}
+.cat::after{content:'›';color:rgba(38,38,37,.55);font-size:16px;margin-left:10px}
+.flt{position:absolute;width:478px;background:#FDFBF9;border:1px solid rgba(38,38,37,.07);border-radius:20px;padding:20px 22px 22px;box-shadow:0 18px 50px rgba(30,20,10,.12);font-family:'Geist',sans-serif;color:rgba(38,38,37,.9)}
+.flt .ft{display:flex;align-items:center;gap:10px;font:600 20px 'Geist'}
+.flt .fi{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(38,38,37,.07);background:#fff;margin-top:12px}
+.flt .fi b{display:block;font:600 17px/22px 'Geist'}
+.flt .fi small{display:block;font:400 15px/20px 'Geist';color:rgba(38,38,37,.65)}
+.fav{width:30px;height:30px;border-radius:7px;background:#111;color:#fff;font:700 15px/30px Georgia,serif;text-align:center;flex:none}
+.rec{width:34px;height:34px;border-radius:50%;background:#E5484D;display:flex;align-items:center;justify-content:center;flex:none}
+.meter{display:flex;align-items:center;gap:3px;height:26px;margin-left:auto}
+.photo{position:absolute;border-radius:28px;background:#ccc center/cover no-repeat;box-shadow:0 24px 60px rgba(20,10,30,.22);overflow:hidden}
+.cap2{position:absolute;left:22px;bottom:22px;background:rgba(10,10,12,.55);backdrop-filter:blur(12px);color:#fff;font:600 22px 'Geist';padding:10px 18px;border-radius:999px}
+.thead{display:flex;align-items:center;gap:10px;padding:20px 20px 12px}
+.tb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px;border-radius:999px;font:400 12px 'Geist';color:rgba(38,38,37,.9)}
+.tbi{width:28px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:rgba(38,38,37,.7)}
+.f7win{position:absolute;left:830px;top:150px;width:940px;height:830px;border-radius:18px;background:#FBF9FA;box-shadow:0 2px 8px rgba(60,20,40,.06),0 40px 90px rgba(80,30,60,.16);overflow:hidden;font-family:var(--f-ui)}
+.f7win .bar{height:46px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #EFEDEB;background:#fff}
+.f7win .bar .dots{position:absolute;left:20px;top:17px;display:flex;gap:8px}.f7win .bar .dots i{width:12px;height:12px;border-radius:50%;background:#E5E1DC}
+.f7win .bar .url{font:500 14px var(--f-ui);color:#3f3a44;background:#F3F1EE;border-radius:8px;padding:5px 82px}
+.f7win .cpill{position:absolute;left:22px;top:66px;display:flex;align-items:center;gap:12px;background:#F2EFF1;border-radius:999px;padding:8px 22px 8px 8px}
+.f7win .cpill .av{width:44px;height:44px}.f7win .cpill b{display:block;font:600 17px var(--f-ui);color:#111827}.f7win .cpill small{font-size:13px;color:#4B5563}
+.f7win .tile{position:absolute;left:120px;top:140px;width:700px;height:394px;border-radius:22px;overflow:hidden;background:#3a2a24 url(assets/people/meera_wide.jpg) center/cover;box-shadow:0 12px 30px rgba(40,10,40,.18)}
+.f7win .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.f7win .ctime{position:absolute;left:0;right:0;top:548px;text-align:center;font-size:15px;color:#9a95a0}
+.f7win .cprompt{position:absolute;left:80px;right:80px;top:580px;text-align:center;font:400 24px/1.45 var(--f-ui);color:#111827;min-height:70px}
+.f7win .cbtns{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:34px}
+.f7win .cbtns span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#6b6570}
+.f7win .cbtns i{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.f7win .cbtns i *{color:#fff !important}
+.f7win .cbtns .end{background:#F75445}.f7win .cbtns .mic{background:#ECE8EE}.f7win .cbtns .mic, .f7win .cbtns .mic *{color:#3f3a44 !important}
+.f7spk{position:absolute;left:100px;top:520px;width:620px;background:#fff;border-radius:22px;padding:24px 30px;box-shadow:0 18px 44px rgba(80,30,60,.14);font-family:var(--f-ui)}
+.f7spk .tp{display:flex;align-items:center;gap:12px}.f7spk .tp .av{width:48px;height:48px}
+.f7spk .tp b{font-size:21px;font-weight:600;color:#16141A}.f7spk .tp em{font-style:normal;font-size:17px;color:#8b8592}
+.f7spk .sp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px var(--f-ui);letter-spacing:.12em}
+.f7spk .sp i{display:inline-flex;gap:3px}.f7spk .sp i u{width:3px;height:14px;background:#fff;border-radius:2px;text-decoration:none;transform-origin:50% 50%}
+.f7spk p{font:500 30px/1.35 var(--f-ui);color:#16141A;margin-top:16px}
+.c9lock{position:absolute;left:110px;top:58px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.85);font:500 16px var(--f-ui)}
+.fc-area{position:absolute;left:0;top:0;width:1920px;height:946px;overflow:hidden;border-radius:0 0 28px 28px;background:#111}
+.fc-blur{position:absolute;left:-80px;top:-80px;width:2080px;height:1106px;background:center/cover;filter:blur(48px) brightness(.62)}
+.fc-vid{position:absolute;left:119px;top:0;width:1682px;height:946px}
+.fc-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.fc-pill{position:absolute;display:flex;align-items:center;gap:12px;height:62px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(12px);color:#fff;font:400 18px 'Geist';z-index:5}
+.fc-pill b{display:block;font:600 18px/23px 'Geist'}
+.fc-pill small{display:block;font:400 15px/19px 'Geist';opacity:.85}
+.fc-cap{position:absolute;left:330px;right:330px;top:806px;text-align:center;font:500 32px/42px 'Geist';color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.fc-bar{position:absolute;left:0;right:0;top:960px;display:flex;justify-content:center;gap:48px}
+.fc-bar>div{display:flex;flex-direction:column;align-items:center;gap:7px;font:400 15px 'Geist';color:#fff}
+.fc-bar span{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff}
+.fc-bar span.end{background:#F75445}
+.fc-disc{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 12px 'Geist';color:rgba(255,255,255,.55)}
+.agic{width:36px;height:36px;border-radius:50%;background:#E9E4FB;color:#5F3DCC;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.fnd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.fx{padding:2px 0 4px}
+.e11row{position:absolute;left:0;right:0;top:170px;display:flex;justify-content:center;gap:52px}
+.e11f{width:170px;text-align:center;color:#fff}
+.e11ph{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;background-size:cover;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 14px 30px rgba(40,4,4,.45)}
+.e11add{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px rgba(232,182,90,.85);color:var(--gold);font:300 72px/1 'Manrope',sans-serif}
+.e11f b{display:block;font:700 22px 'Manrope',sans-serif}
+.e11f small{display:block;font:500 16px 'Manrope',sans-serif;color:rgba(255,255,255,.66);margin-top:4px}
+.e11k{top:520px;font-size:54px;color:rgba(255,255,255,.86)}
+.e11h{top:600px;font-size:128px}
+.chipw{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:6px 12px}
+
+
+/* coaches cut additions */
+.who2{position:absolute;width:280px;padding:12px;border-radius:22px;background:rgba(255,254,252,.9);box-shadow:0 14px 40px rgba(60,30,40,.12),inset 0 0 0 1px rgba(255,255,255,.7);color:rgba(38,38,37,.92)}
+.who2 i{display:block;height:170px;border-radius:14px;overflow:hidden;background:#E9E3DC 50% 22%/cover no-repeat}
+.who2 b{display:block;font:400 36px/1.05 var(--f-head);margin:14px 6px 0}
+.who2 span{display:block;font:500 17px/1.3 var(--f-ui);color:rgba(38,38,37,.62);margin:6px 6px 4px}
+.ag{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;background:#FDFBF9;border:1px solid rgba(38,38,37,.07);margin-bottom:10px}
+.ag b{font:600 15px/20px 'Geist'}
+.ag .pr{margin-left:auto;font:600 15px/20px 'Geist';white-space:nowrap}
+.ag p{font-size:12.5px;line-height:17px;color:rgba(38,38,37,.66);margin-top:3px}
+.paybtn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:999px;background:#5F3DCC;color:#fff;font:600 14px 'Geist'}
+.ddots{display:inline-flex;gap:4px;vertical-align:middle}.ddots i{width:9px;height:9px;border-radius:50%;background:rgba(38,38,37,.88)}.ddots i.o{background:#fff;box-shadow:inset 0 0 0 1.3px rgba(38,38,37,.88)}
+.crit{display:flex;align-items:center;gap:12px;height:36px;border-bottom:1px solid rgba(38,38,37,.07);font-size:13.5px}
+.crit .s{margin-left:auto;color:rgba(38,38,37,.66);font-size:12.5px}
+.mt{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;border:1px solid rgba(38,38,37,.1);background:#FDFBF9;margin-bottom:8px}
+.mt.on{box-shadow:inset 0 0 0 2px #5F3DCC;background:#F6F3FE}
+.mt .rd{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(38,38,37,.4);flex:none}
+.mt.on .rd{box-shadow:inset 0 0 0 5px #5F3DCC}
+.mt b{font:600 14px/19px 'Geist'}.mt small{display:block;font-size:12px;color:rgba(38,38,37,.62)}
+.mt .pr{margin-left:auto;font:600 14px 'Geist'}
+.dstrip{display:flex;gap:8px;margin:6px 0 12px}
+.dstrip span{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:#FDFBF9;border:1px solid rgba(38,38,37,.1);font:500 12px/16px 'Geist';color:rgba(38,38,37,.7)}
+.dstrip span b{display:block;font:600 17px/22px 'Geist';color:rgba(38,38,37,.9)}
+.dstrip span.on{background:#5F3DCC;color:rgba(255,255,255,.85);border-color:#5F3DCC}.dstrip span.on b{color:#fff}
+.slots{display:flex;gap:8px;margin-bottom:14px}
+.slots span{flex:1;text-align:center;height:34px;line-height:34px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(38,38,37,.18);font:600 13px 'Geist'}
+.slots span.on{box-shadow:inset 0 0 0 2px #5F3DCC;color:#4B2FB0;background:#F6F3FE}
+.toast{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;background:#16141A;color:#fff;font:600 20px 'Geist';box-shadow:0 20px 50px rgba(20,10,30,.3);z-index:40}
+.f7win{position:absolute;left:830px;top:150px;width:940px;height:830px;border-radius:18px;background:#FBF9FA;box-shadow:0 2px 8px rgba(60,20,40,.06),0 40px 90px rgba(80,30,60,.16);overflow:hidden;font-family:var(--f-ui)}
+.f7win .bar{height:46px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #EFEDEB;background:#fff}
+.f7win .bar .dots{position:absolute;left:20px;top:17px;display:flex;gap:8px}.f7win .bar .dots i{width:12px;height:12px;border-radius:50%;background:#E5E1DC}
+.f7win .bar .url{font:500 14px var(--f-ui);color:#3f3a44;background:#F3F1EE;border-radius:8px;padding:5px 82px}
+.f7win .cpill{position:absolute;left:22px;top:66px;display:flex;align-items:center;gap:12px;background:#F2EFF1;border-radius:999px;padding:8px 22px 8px 8px}
+.f7win .cpill .av{width:44px;height:44px}.f7win .cpill b{display:block;font:600 17px var(--f-ui);color:#111827}.f7win .cpill small{font-size:13px;color:#4B5563}
+.f7win .tile{position:absolute;left:120px;top:140px;width:700px;height:394px;border-radius:22px;overflow:hidden;background:#3a2a24 url(assets/people/meera_wide.jpg) center/cover;box-shadow:0 12px 30px rgba(40,10,40,.18)}
+.f7win .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.f7win .ctime{position:absolute;left:0;right:0;top:548px;text-align:center;font-size:15px;color:#9a95a0}
+.f7win .cprompt{position:absolute;left:80px;right:80px;top:580px;text-align:center;font:400 24px/1.45 var(--f-ui);color:#111827;min-height:70px}
+.f7win .cbtns{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:34px}
+.f7win .cbtns span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#6b6570}
+.f7win .cbtns i{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.f7win .cbtns i *{color:#fff !important}
+.f7win .cbtns .end{background:#F75445}.f7win .cbtns .mic{background:#ECE8EE}.f7win .cbtns .mic, .f7win .cbtns .mic *{color:#3f3a44 !important}
+.f7spk{position:absolute;left:100px;top:520px;width:620px;background:#fff;border-radius:22px;padding:24px 30px;box-shadow:0 18px 44px rgba(80,30,60,.14);font-family:var(--f-ui)}
+.f7spk .tp{display:flex;align-items:center;gap:12px}.f7spk .tp .av{width:48px;height:48px}
+.f7spk .tp b{font-size:21px;font-weight:600;color:#16141A}.f7spk .tp em{font-style:normal;font-size:17px;color:#8b8592}
+.f7spk .sp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font:600 13px var(--f-ui);letter-spacing:.12em}
+.f7spk .sp i{display:inline-flex;gap:3px}.f7spk .sp i u{width:3px;height:14px;background:#fff;border-radius:2px;text-decoration:none;transform-origin:50% 50%}
+.f7spk p{font:500 30px/1.35 var(--f-ui);color:#16141A;margin-top:16px}
+.f7spk .sp i u:nth-child(1){height:8px}.f7spk .sp i u:nth-child(2){height:16px}.f7spk .sp i u:nth-child(3){height:11px}.f7spk .sp i u:nth-child(4){height:14px}
+.agc{position:absolute;top:540px;width:460px;padding:30px 30px 26px;border-radius:26px;background:#FFFEFC;box-shadow:0 24px 60px rgba(60,30,40,.14);font-family:'Geist',sans-serif;color:rgba(38,38,37,.92)}
+.agc.on{box-shadow:inset 0 0 0 3px #5F3DCC,0 24px 60px rgba(60,30,40,.16)}
+.agc .ai2{width:64px;height:64px;border-radius:50%;background:#EDE8FB;color:#5F3DCC;display:flex;align-items:center;justify-content:center}
+.agc b{display:block;font:600 30px/1.15 'Geist';margin-top:20px}
+.agc p{font:400 19px/1.45 'Geist';color:rgba(38,38,37,.68);margin-top:10px;min-height:56px}
+.agc .use{display:flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:12px;background:#F6F3EF;font:500 15px 'Geist';color:rgba(38,38,37,.7)}
+.agc .use em{font-style:normal;font-weight:600;color:rgba(38,38,37,.9)}
+.agc .ft{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(38,38,37,.08)}
+.agc .pz{font:600 28px 'Geist'}
+.agc .chip{height:28px;font-size:14px;padding:0 12px;border-radius:14px}
+.bk{display:flex;height:calc(100% - 38px)}
+.bkl{width:330px;flex:none;padding:24px 22px;border-right:1px solid rgba(38,38,37,.08)}
+.bkt{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(38,38,37,.12);margin-bottom:8px;background:#FFFEFC}
+.bkt b{display:block;font:600 14px/19px 'Geist'}.bkt small{display:block;font-size:12px;color:rgba(38,38,37,.6)}
+.bkt span{font:600 14px 'Geist'}
+.bkt.on{box-shadow:inset 0 0 0 2px #5F3DCC;background:#F6F3FE}
+.bkc{flex:1;padding:24px 26px;border-right:1px solid rgba(38,38,37,.08)}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.mg span{font:500 11px/20px 'Geist';color:rgba(38,38,37,.5)}
+.mg i{font:500 14px/40px 'Geist';font-style:normal;height:40px;border-radius:50%;color:rgba(38,38,37,.32)}
+.mg i.av2{color:#4B2FB0;background:#EFEAFD;font-weight:600}
+.mg i.on{background:#5F3DCC;color:#fff;font-weight:600}
+.bks{width:250px;flex:none;padding:24px 22px}
+.bks .sl{height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(38,38,37,.18);font:600 14px 'Geist';color:#4B2FB0;margin-bottom:8px;background:#FFFEFC}
+.bks .sl.on{background:#5F3DCC;color:#fff;box-shadow:none}
+.ntf{position:absolute;display:flex;gap:16px;width:540px;padding:22px 24px;border-radius:22px;background:rgba(255,254,252,.96);box-shadow:0 24px 60px rgba(40,20,40,.22);font-family:'Geist',sans-serif;color:rgba(38,38,37,.92);z-index:40}
+.ntf b{font:600 23px 'Geist'}.ntf .sm{font-size:20px;line-height:28px;margin-top:4px}.ntf .xs{font-size:17px}
+.rzd{position:absolute;left:800px;top:250px;width:1030px;height:515px;border-radius:18px;background:rgba(18,14,28,.42);z-index:20}
+.rz{position:absolute;left:1055px;top:178px;width:520px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(12,20,50,.35);z-index:30;font-family:'Inter',sans-serif;color:#0C1B33}
+.rz .rh{background:linear-gradient(135deg,#0C2451,#1B3F78);color:#fff;padding:22px 26px;display:flex;align-items:center;gap:14px}
+.rz .rh .av{width:52px;height:52px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.rz .rh b{display:block;font:600 19px 'Inter'}.rz .rh small{display:block;font:400 15px 'Inter';opacity:.75;margin-top:2px}
+.rz .rh .amt{margin-left:auto;text-align:right;font:700 30px 'Inter'}
+.rz .rb{padding:34px 30px 22px;text-align:center}
+.rz .ok{width:112px;height:112px;margin:0 auto;border-radius:50%;background:#E8F7EE;display:flex;align-items:center;justify-content:center}
+.rz .ok i{width:84px;height:84px;border-radius:50%;background:#1DA25A;display:flex;align-items:center;justify-content:center}
+.rz h5{font:700 28px 'Inter';margin-top:20px}
+.rz .rs{font:400 18px 'Inter';color:#5A6478;margin-top:6px}
+.rz .rr{display:flex;justify-content:space-between;font:400 15px 'Inter';color:#5A6478;padding:12px 4px;border-top:1px solid #EEF0F4;text-align:left}
+.rz .rr b{color:#0C1B33;font-weight:600}
+.rz .prog{height:4px;border-radius:2px;background:#EEF0F4;margin:18px 0 10px;overflow:hidden}.rz .prog u{display:block;width:62%;height:100%;background:#3395FF;text-decoration:none}
+.rz .rf{font:400 13px 'Inter';color:#8A93A6;padding:12px;background:#F7F8FA;text-align:center}
+.step{position:absolute;width:300px;padding:24px;border-radius:24px;background:#FFFEFC;box-shadow:0 22px 60px rgba(60,30,40,.14);color:rgba(38,38,37,.92)}
+.step .ic2{width:52px;height:52px;border-radius:50%;background:#EDE8FB;color:#5F3DCC;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.step b{display:block;font:400 34px/1.05 var(--f-head)}
+.step span{display:block;font:500 17px/1.35 var(--f-ui);color:rgba(38,38,37,.62);margin-top:8px}
+.step .pp{display:inline-block;margin-top:16px;font:700 17px/1 var(--f-ui);padding:9px 14px;border-radius:999px;background:#F4F1EE}
+.step.free .pp{background:rgba(22,163,74,.12);color:#166534}
+.step.you{background:rgba(255,254,252,.55);box-shadow:inset 0 0 0 3px rgba(228,77,134,.55)}
+.step.you .ic2{background:rgba(228,77,134,.12);color:var(--accent);font:300 40px/1 var(--f-ui)}
+
+/* coaches film */
+.rz .rzp{position:absolute;left:0;right:0;top:40px;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:Inter,sans-serif}
+.rz .rzp b{font:600 22px Inter;color:#1A2233}.rz .rzp span{font:400 15px Inter;color:#8A93A6}
+.rzspin{display:block;width:64px;height:64px;border-radius:50%;border:5px solid #E6EAF2;border-top-color:#3395FF;animation:rzs .8s linear infinite;margin-bottom:8px}
+@keyframes rzs{to{transform:rotate(360deg)}}
+.f3meera{box-shadow:0 0 0 3px rgba(228,77,134,.55),0 10px 30px rgba(0,0,0,.25)}
+.mg i.blank{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"></div>
+  <div id="flash"></div>
+  <div id="gate"><div><b>Loading…</b><span>Space start (full screen) · F full screen · P pause · R restart · M music · 1–9 scenes, A (7a), B (7b), C (9b), 0 (10), E (end) jump · H hints</span>
+    <div class="mus"><button type="button" data-bed="electro">Electronic</button><button type="button" data-bed="0">No music</button></div>
+    <button type="button" id="go">Start</button><i></i></div></div>
+  <div id="hints">Space start · F full screen · P pause · R restart · M music · 1–9, A, B, C, 0, E scenes · H hide</div>
+  <div id="dbg" class="hidden"></div>
+</div>
+<template id="t1">
+        
+        <div class="hd" style="top:360px;font-size:124px;line-height:1.02">One conversation with you<br>can <em>change a career</em></div>
+      </template>
+<template id="t2">
+        
+        <div data-who></div>
+        <div class="hd" style="top:850px;font-size:84px">All looking for <em>advice like yours</em></div>
+      </template>
+<template id="t3">
+        
+        <div class="phone" style="left:1330px;top:110px"><div class="scr">
+          <div class="dte">Tuesday 17 December</div><div class="clk">9:41</div>
+          <div style="position:absolute;left:0;right:0;top:210px">
+            <div class="ios"><div class="ai" style="background:#0A66C2">in</div><div class="h">Rohan Mehta<span>now</span></div><div class="m">Could I pick your brain for 15 minutes?</div></div>
+            <div class="ios"><div class="ai" style="background:#25D366"><svg width="18" height="18" viewBox="0 0 256 256" fill="#fff"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Z"/></svg></div><div class="h">Priya<span>3m</span></div><div class="m">Could you look at my résumé before Friday?</div></div>
+            <div class="ios"><div class="ai" style="background:#1A73E8"><svg width="18" height="18" viewBox="0 0 256 256" fill="#fff"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64Z"/></svg></div><div class="h">Discovery call request<span>9m</span></div><div class="m">Hi Meera, I'd love to know how your coaching works</div></div>
+            <div class="ios"><div class="ai" style="background:#0A66C2">in</div><div class="h">Arjun S.<span>14m</span></div><div class="m">Five years in backend. How do I switch to PM?</div></div>
+            <div class="ios"><div class="ai" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><svg width="18" height="18" viewBox="0 0 256 256" fill="#fff"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40Z"/></svg></div><div class="h">neha.designs<span>21m</span></div><div class="m">Loved your reel! Any tips for PM interviews?</div></div>
+          </div>
+        </div></div>
+        <div class="hd f3hd" style="left:120px;right:700px;top:120px;text-align:left;font-size:82px">Everyone wants<br><em>a few minutes</em></div>
+        <div class="pw bare" style="left:120px;top:400px;width:700px;height:420px;transform:scale(1.48);background:#fff" data-week="busy"></div>
+      </template>
+<template id="t4">
+        
+        <div class="hd">Meet Meera's <em>digital twin</em></div>
+        <div class="pw" style="left:330px;top:184px;width:880px;height:600px;transform:scale(1.43);background:#FAF8F3;font-family:'Manrope',sans-serif">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/meera</div></div>
+          <div class="pubh"><img src="assets/brand/twincafe-logo.svg" alt="TwinCafe" style="height:17px"><div style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;gap:6px;font-size:13px"><span data-ic="share" data-s="14"></span>Share</span><span class="av" style="width:28px;height:28px;background-image:url(assets/people/avatar/arjun.jpg)"></span></div></div>
+          <div style="padding:26px 60px 0">
+            <div style="display:flex;gap:34px;align-items:flex-start">
+              <div style="position:relative;width:164px;height:204px;flex:none">
+                <div style="position:absolute;inset:-5px;border-radius:32px;background:conic-gradient(from 128deg,#5B21A8,#8B5CF6 15%,rgba(139,92,246,.35) 35%,rgba(139,92,246,.05) 50%,rgba(139,92,246,.35) 65%,#8B5CF6 85%,#5B21A8)"></div>
+                <div style="position:absolute;inset:-1px;border-radius:28px;background:#FAF8F3"></div>
+                <div style="position:absolute;inset:3px;border-radius:25px;background:url(assets/people/meera_720.jpg) 50% 22%/cover"></div>
+              </div>
+              <div style="padding-top:4px">
+                <div class="f4name" style="font:400 44px/44px 'Instrument Serif',serif;color:rgba(38,38,37,.92)">Meera<sup style="font:600 11px 'Geist';color:#5F3DCC;margin-left:3px;vertical-align:28px">DT</sup></div>
+                <div style="font:400 14px/20px 'Inter',sans-serif;margin-top:6px">Career coach · <span class="f4b">Engineers into product roles</span> · 15 years in product</div>
+                <div class="mut" style="font-size:14px;margin-top:8px;display:flex;align-items:center;gap:6px"><span class="laurel"></span>Answered 2,400+ questions<span class="laurel r"></span></div>
+                <div style="display:flex;gap:8px;margin-top:16px"><span class="btnp"><span data-ic="video" data-s="16"></span>Talk to twin</span><span class="btns"><span data-ic="cal" data-s="16"></span>Book a call</span><span class="btnc"><span data-ic="bell" data-s="18"></span></span><span class="btnc"><span data-ic="dots" data-s="18"></span></span></div>
+              </div>
+            </div>
+            <div class="f4greet" style="margin-top:28px">
+              <div style="padding:18px 20px;background:rgba(38,38,37,.05);border:1px solid rgba(38,38,37,.07);border-radius:16px 16px 0 0">
+                <div style="display:flex;align-items:center;gap:12px"><span class="av" style="width:28px;height:28px;background-image:url(assets/people/avatar/meera.jpg)"><span style="position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 2px #FAF8F3"></span></span><b style="font:600 14px 'Manrope'">Meera's twin</b></div>
+                <div style="font-size:14px;line-height:20px;margin-top:12px">Hi! I help engineers move into product. Ask me about making the switch, your résumé or PM interviews.</div>
+              </div>
+              <div style="background:#FFFEFC;border:1px solid rgba(38,38,37,.2);border-top:0;border-radius:0 0 16px 16px;padding:14px 8px 8px">
+                <div class="mut" style="font-size:14px;padding:0 12px 16px">Ask Meera's twin a question</div>
+                <div style="display:flex;justify-content:space-between;padding:0 4px"><div style="display:flex;gap:4px"><span class="btnc" style="background:none"><span data-ic="lockopen" data-s="16" class="mut"></span></span><span class="btnc"><span data-ic="plus" data-s="20" class="mut"></span></span></div><span class="btnc"><span data-ic="mic" data-s="20" class="mut"></span></span></div>
+              </div>
+              <div class="xs" style="text-align:center;margin-top:10px;color:rgba(38,38,37,.68)">Meera's twin is AI and can make mistakes. Terms &amp; Privacy.</div>
+            </div>
+          </div>
+        </div>
+      </template>
+<template id="t5">
+        
+        <div class="hd">Built from <em>her method</em></div>
+        <div class="pw" style="left:80px;top:196px;width:1000px;height:600px;transform:scale(1.25)">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/train</div></div>
+          <div class="shell">
+            <div class="side" data-side="prod-train"></div>
+            <div class="mainp">
+              <div class="ph1"><b>Train</b><span class="ghost"><span data-ic="eye" data-s="14"></span>Preview your twin</span></div>
+              <div class="tabs"><span>Train</span><span class="on">My knowledge</span><span>Instructions</span></div>
+              <b class="sec">Sources</b>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+                <div class="card srcc"><div><span class="lg" style="background:#0A66C2">in</span>LinkedIn</div><span class="added"><span data-ic="checkc" data-s="12"></span>Added</span></div>
+                <div class="card srcc"><div><span class="lg" style="background:#FF0000"><svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span>YouTube</div><span class="added"><span data-ic="checkc" data-s="12"></span>Added</span></div>
+                <div class="card srcc"><div><span data-ic="globe" data-s="15"></span>Website</div><span class="added"><span data-ic="checkc" data-s="12"></span>Added</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="display:flex;align-items:center;gap:8px;font:600 13px 'Geist'"><span data-ic="stack" data-s="15"></span>My knowledge</span><span><b class="f5count" style="font:600 18px 'Geist'">186</b> <span class="xs mut">items added</span></span></div>
+              <div class="srchbox"><span data-ic="search" data-s="13"></span>Search knowledge…</div>
+              <b class="sec" style="margin-top:14px">Categories</b>
+              <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">
+                <div class="cat"><span class="lg" style="background:#0A66C2;width:15px;height:15px;font-size:9px">in</span>LinkedIn<span>72</span></div>
+                <div class="cat"><span data-ic="globe" data-s="15"></span>Websites<span>14</span></div>
+                <div class="cat"><span class="lg" style="background:#FF0000;width:15px;height:15px"><svg width="8" height="8" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></span>YouTube<span>19</span></div>
+                <div class="cat"><span data-ic="doc" data-s="15"></span>Documents<span>9</span></div>
+                <div class="cat"><span data-ic="pen" data-s="15"></span>Written<span>6</span></div>
+                <div class="cat"><span data-ic="chat" data-s="15"></span>Expert chime<span>28</span></div>
+                <div class="cat"><span data-ic="pen" data-s="15"></span>Expert edited response<span>12</span></div>
+                <div class="cat"><span data-ic="chat" data-s="15"></span>Stories &amp; Q&amp;A<span>26</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flt" style="left:1370px;top:196px"><div class="ft"><span data-ic="doc" data-s="18"></span>Her rubric and playbooks</div>
+          <div class="fi"><span data-ic="pdf" data-s="22"></span><div><b>PM interview rubric.pdf</b><small>Document · 5 criteria, 4 levels</small></div></div>
+          <div class="fi"><span data-ic="pdf" data-s="22"></span><div><b>Engineer → PM playbook.pdf</b><small>Document · 18 pages</small></div></div></div>
+        <div class="flt" style="left:1370px;top:476px"><div class="ft"><span data-ic="globe" data-s="18"></span>Posts she wrote</div>
+          <div class="fi"><span class="lg" style="background:#0A66C2;width:30px;height:30px;border-radius:7px;font-size:15px">in</span><div><b>Your engineering years are product years</b><small>LinkedIn · 1,840 reactions</small></div></div>
+          <div class="fi"><span class="fav" style="background:#FF6719;color:#fff">S</span><div><b>“Why product?” Answer it with a story</b><small>meera.substack.com</small></div></div></div>
+        <div class="flt" style="left:1370px;top:756px"><div class="ft"><span data-ic="mic" data-s="18"></span>Stories, told out loud</div>
+          <div class="fi"><span class="rec"><span data-ic="mic" data-s="14" style="color:#fff"></span></span><div><b>The client who switched in 90 days</b><small>Voice session · 5 min</small></div><div class="meter" data-meter2></div></div></div>
+      </template>
+<template id="t6">
+        <div class="grd" style="background:radial-gradient(60% 70% at 0% 100%,#2A2F4F 0%,rgba(42,47,79,0) 70%),radial-gradient(50% 60% at 100% 0%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(50% 60% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 74%),#F3E4E6"></div>
+        <div class="hd" style="left:100px;right:auto;width:680px;top:300px;text-align:left;font-size:84px">Late one night,<br><em>face to face</em></div>
+        <div class="f7win">
+          <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">twincafe.com/meera · Talk to twin</div></div>
+          <div class="cpill"><span class="av" style="background-image:url(assets/people/avatar/meera.jpg)"></span><div><b>Meera's Twin</b><small class="f7st">Connecting…</small></div></div>
+          <div class="tile"><video muted playsinline preload="auto" poster="assets/people/meera_wide.jpg"></video></div>
+          <div class="ctime">00:00</div>
+          <div class="cprompt"></div>
+          <div class="cbtns"><span><i class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></i>Mute</span><span><i class="end"><span data-ic="hang" data-s="28"></span></i>End</span></div>
+        </div>
+        <div class="f7spk" style="top:540px"><div class="tp"><span class="av" style="background-image:url(assets/people/avatar/arjun.jpg)"></span><b>Arjun</b><em>Bengaluru · 11:04 PM</em><span class="sp">SPEAKING <i><u></u><u></u><u></u><u></u></i></span></div><p style="font-size:27px"></p></div>
+      
+        <div class="photo f6ph" style="left:0;top:0;width:1920px;height:1080px;border-radius:0;z-index:40;background-image:url(assets/people/arjun_night.jpg);background-position:60% 45%"><span class="cap2" style="left:90px;bottom:90px;font-size:26px">Arjun · Bengaluru · 11:04 PM</span></div>
+      </template>
+<template id="t7">
+        
+        <div class="hd">Her expertise, <em>as agents</em></div>
+        <svg style="position:absolute;inset:0" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M960 420 C960 480 410 470 410 540" stroke="rgba(95,61,204,.38)" stroke-width="2.5" stroke-dasharray="5 9" fill="none"/><path d="M960 420 L960 540" stroke="rgba(95,61,204,.38)" stroke-width="2.5" stroke-dasharray="5 9" fill="none"/><path d="M960 420 C960 480 1510 470 1510 540" stroke="rgba(95,61,204,.38)" stroke-width="2.5" stroke-dasharray="5 9" fill="none"/></svg>
+        <div class="f7me" style="position:absolute;left:890px;top:206px;width:140px;height:140px;border-radius:50%;padding:5px;background:conic-gradient(from 128deg,#5B21A8,#8B5CF6 15%,rgba(139,92,246,.35) 35%,rgba(139,92,246,.05) 50%,rgba(139,92,246,.35) 65%,#8B5CF6 85%,#5B21A8)"><div style="width:100%;height:100%;border-radius:50%;background:url(assets/people/meera_720.jpg) 50% 22%/cover;box-shadow:0 0 0 4px #F6E6E0"></div></div>
+        <div class="lbl" style="left:0;right:0;margin:0 auto;width:max-content;top:366px">Built by Meera on her twin</div>
+        <div class="agc" style="left:180px">
+          <span class="ai2"><span data-ic="mic" data-s="28"></span></span>
+          <b>Mock PM interview</b>
+          <p>30 minutes of the questions she asks in real loops, scored on her rubric.</p>
+          <div class="use"><span data-ic="pdf" data-s="18"></span>Runs on <em>PM interview rubric.pdf</em></div>
+          <div class="ft"><span class="pz">₹499</span><span class="chip g">Try 3 questions first</span></div>
+        </div>
+        <div class="agc" style="left:730px">
+          <span class="ai2"><span data-ic="doc" data-s="28"></span></span>
+          <b>Résumé review</b>
+          <p>Rewrites engineering bullets as product decisions, her way.</p>
+          <div class="use"><span data-ic="pdf" data-s="18"></span>Runs on <em>Engineer → PM playbook.pdf</em></div>
+          <div class="ft"><span class="pz">₹999</span></div>
+        </div>
+        <div class="agc" style="left:1280px">
+          <span class="ai2"><span data-ic="chat" data-s="28"></span></span>
+          <b>Offer-call rehearsal</b>
+          <p>Plays the recruiter on your offer call, so the real one feels familiar.</p>
+          <div class="use"><span data-ic="mic" data-s="18"></span>Runs on <em>her negotiation stories</em></div>
+          <div class="ft"><span class="pz">₹799</span></div>
+        </div>
+      </template>
+<template id="t7a">
+        <div class="grd" style="background:radial-gradient(60% 70% at 0% 100%,#2A2F4F 0%,rgba(42,47,79,0) 70%),radial-gradient(50% 60% at 100% 0%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(50% 60% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 74%),#F3E4E6"></div>
+        <div class="hd">A taste first, <em>then the full round</em></div>
+        <div class="photo" style="left:90px;top:200px;width:640px;height:800px;background-image:url(assets/people/arjun_night.jpg);background-position:60% 50%"><span class="cap2">Arjun · 11:31 PM</span></div>
+        <div class="pw" style="left:800px;top:250px;width:780px;height:390px;transform:scale(1.32);background:#F4F1EE">
+          <div class="thead">
+            <span class="av" style="width:36px;height:36px;background-image:url(assets/people/avatar/meera.jpg)"><span class="dt"><span data-ic="users" data-s="9" style="color:#fff"></span></span></span>
+            <div style="flex:1"><div style="font:600 16px/24px 'Geist'">Meera's Twin</div><div class="xs mut" style="display:flex;align-items:center;gap:4px"><span data-ic="lock" data-s="12"></span>Only you</div></div>
+            <span class="tbi"><span data-ic="x" data-s="16"></span></span>
+          </div>
+          <div style="padding:0 22px">
+            <div class="card stat"><span class="ic"><span data-ic="check" data-s="18" style="color:#16A34A"></span></span><div style="flex:1"><b>Sample round · 3 of 3 questions</b><span class="xs mut">Your “why product” answer was your strongest.</span></div><span class="chip g">Done</span></div>
+            <div class="card" style="padding:18px 20px;margin-top:10px">
+              <div style="display:flex;align-items:center;gap:12px"><span class="agic"><span data-ic="mic" data-s="18"></span></span><div style="flex:1"><b style="display:block;font:600 16px 'Geist'">Mock PM interview · full round</b><span class="xs mut">30 min · Scored on Meera's rubric: Product sense, Structure, Storytelling and 2 more</span></div><b style="font:600 22px 'Geist'">₹499</b></div>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:16px"><div class="paybtn" style="flex:1"><span data-ic="lockopen" data-s="16"></span>Pay ₹499 with UPI</div><span class="xs mut">Paid to Meera · Razorpay</span></div>
+            </div>
+            <div class="card stat" style="margin-top:10px"><span class="ic"><span data-ic="check" data-s="18" style="color:#16A34A"></span></span><div><b>Paid · Your interview is ready</b><span class="xs mut">Start now or come back later</span></div><span class="btnp" style="margin-left:auto;height:32px;font-size:13px">Start interview</span></div>
+          </div>
+        </div>
+        <div class="rzd"></div>
+        <div class="rz">
+          <div class="rh"><span class="av" style="background-image:url(assets/people/avatar/meera.jpg)"></span><div><b>Meera · TwinCafe</b><small>Mock PM interview · full round</small></div><span class="amt">₹499</span></div>
+          <div class="rb" style="position:relative"><div class="rzp"><i class="rzspin"></i><b>Processing payment…</b><span>UPI · ₹499 to Meera</span></div>
+            <div class="ok"><i><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+            <h5>Payment successful</h5>
+            <div class="rs">₹499 paid to Meera</div>
+            <div style="margin-top:22px"><div class="rr"><span>Paid via</span><b>UPI</b></div><div class="rr"><span>Payment ID</span><b>pay_P8xK2mQ7aL</b></div></div>
+            <div class="prog"><u></u></div>
+            <div style="font:400 14px Inter;color:#8A93A6">Taking you back to Meera's twin…</div>
+          </div>
+          <div class="rf">Secured by Razorpay</div>
+        </div>
+      </template>
+<template id="t7b">
+        <div class="grd" style="background:radial-gradient(60% 70% at 0% 100%,#2A2F4F 0%,rgba(42,47,79,0) 70%),radial-gradient(50% 60% at 100% 0%,#EE93B6 0%,rgba(238,147,182,0) 72%),radial-gradient(50% 60% at 100% 100%,#A6A3EA 0%,rgba(166,163,234,0) 74%),#F3E4E6"></div>
+        <div class="hd">Scored on <em>her rubric</em></div>
+        <div class="photo" style="left:90px;top:200px;width:560px;height:800px;background-image:url(assets/people/arjun_night.jpg);background-position:58% 50%"><span class="cap2">Arjun · 11:48 PM</span></div>
+        <div class="pw" style="left:700px;top:196px;width:820px;height:470px;transform:scale(1.3);background:#FDFBF9">
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid rgba(38,38,37,.07)"><span class="av" style="width:34px;height:34px;background-image:url(assets/people/avatar/arjun.jpg)"></span><div style="flex:1"><b style="display:block;font:600 14px 'Geist'">Arjun</b><span class="xs mut">Product Manager · Mock interview with Meera's agent · 18 Dec</span></div><span class="chip v">Scored on Meera's rubric</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:18px 26px">
+            <div>
+              <div class="xs mut">Score</div>
+              <div style="display:flex;align-items:center;gap:10px;font:600 30px 'Geist';margin:2px 0 14px">3/4 <span class="ddots"><i></i><i></i><i></i><i class="o"></i></span></div>
+              <b class="sec">What went well</b>
+              <div class="sm" style="margin-bottom:6px">· Your “why product” story was specific and personal.</div>
+              <div class="sm" style="margin-bottom:14px">· Clear structure on the design question.</div>
+              <b class="sec">What to work on next</b>
+              <div class="sm" style="margin-bottom:6px">· Put one number in every story.</div>
+              <div class="sm">· Say what you'd cut, and why.</div>
+            </div>
+            <div>
+              <b class="sec">By criteria</b>
+              <div class="crit">Product sense<span class="s">3/4</span><span class="ddots"><i></i><i></i><i></i><i class="o"></i></span></div>
+              <div class="crit">Structure<span class="s">3/4</span><span class="ddots"><i></i><i></i><i></i><i class="o"></i></span></div>
+              <div class="crit">Storytelling<span class="s">4/4</span><span class="ddots"><i></i><i></i><i></i><i></i></span></div>
+              <div class="crit">Metrics<span class="s">2/4</span><span class="ddots"><i></i><i></i><i class="o"></i><i class="o"></i></span></div>
+              <div class="crit">Prioritisation<span class="s">3/4</span><span class="ddots"><i></i><i></i><i></i><i class="o"></i></span></div>
+            </div>
+          </div>
+          <div style="margin:4px 26px 0;padding:14px 16px;border-radius:12px;background:#F6F3FE;box-shadow:inset 0 0 0 1px rgba(95,61,204,.25);display:flex;align-items:center;gap:12px"><span class="av" style="width:34px;height:34px;background-image:url(assets/people/avatar/meera.jpg)"></span><div style="flex:1"><b style="display:block;font:600 14px 'Geist'">Meera reviews it herself</b><span class="xs mut">Included with your interview: she adds her notes to your scorecard</span></div><span class="btnp" style="height:34px;font-size:13px">Request review</span></div>
+        </div>
+      </template>
+<template id="t8">
+        <div class="grd" style="background:radial-gradient(70% 80% at 10% 0%,#F7B98A 0%,rgba(247,185,138,0) 70%),radial-gradient(50% 60% at 100% 100%,#F2A6BC 0%,rgba(242,166,188,0) 72%),#F6E6E0"></div>
+        <div class="hd">Her judgment, <em>where it counts</em></div>
+        <div class="photo" style="left:90px;top:200px;width:700px;height:800px;background-image:url(assets/people/meera_morning.jpg);background-position:30% 50%"><span class="cap2">Meera · 7:40 AM</span></div>
+        <div class="pw" style="left:840px;top:200px;width:830px;height:668px;transform:scale(1.2)">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/agents</div></div>
+          <div class="shell">
+            <div class="side" data-side="proto-agents"></div>
+            <div class="mainp">
+              <div class="ph1"><div><b>Your agents</b><small>3 agents live</small></div><span class="ghost"><span data-ic="plus" data-s="14"></span>Add an agent</span></div>
+              <div class="tabs"><span class="on">Activity (4)</span><span>My agents</span></div>
+              <b class="sec">Waiting for you</b>
+              <div class="card" style="padding:16px 18px;margin-bottom:6px">
+                <div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:34px;height:34px;background-image:url(assets/people/avatar/arjun.jpg)"></span><div style="flex:1"><div style="font:600 14px/20px 'Geist'">Arjun</div><div class="xs mut">Scorecard review · Mock PM interview</div></div><span class="chip g">Included with ₹499 interview</span></div>
+                <div class="sm" style="margin:10px 0 12px">Working on metrics next. Would love your notes before my Amazon loop.</div>
+                <div style="display:flex;gap:8px;margin-bottom:12px"><div class="file" style="flex:1"><div class="in" style="background:none;padding:9px 10px"><span data-ic="mic" data-s="20"></span><div><b style="font-size:13px">Interview recording</b><small style="font-size:12px">30 min</small></div></div></div><div class="file" style="flex:1"><div class="in" style="background:none;padding:9px 10px"><span data-ic="sparkle" data-s="20"></span><div><b style="font-size:13px">Twin's scorecard</b><small style="font-size:12px">3/4 · 5 criteria</small></div></div></div></div>
+                <div style="display:flex;align-items:center;gap:8px"><span class="chip v">Ready for you</span><span class="xs mut">Due Fri</span><span class="btns" style="margin-left:auto;height:32px;font-size:13px;background:#FFFEFC;box-shadow:inset 0 0 0 1px rgba(38,38,37,.15)">Review</span></div>
+              </div>
+              <b class="sec" style="margin-top:16px">Answered by your twin overnight · 58</b>
+              <div class="card stat" style="margin-bottom:8px"><span class="ic"><span data-ic="check" data-s="18" style="color:#16A34A"></span></span><div style="flex:1"><b>Kunal · résumé for a PM switch</b><span class="xs mut">5 messages · bought a résumé review</span></div></div>
+              <div class="card stat"><span class="ic"><span data-ic="check" data-s="18" style="color:#16A34A"></span></span><div style="flex:1"><b>Sana · “tell me about yourself”</b><span class="xs mut">7 messages · booked a call for Thursday</span></div></div>
+            </div>
+          </div>
+        </div>
+      </template>
+<template id="t9">
+        
+        <div class="hd">A 1:1 with <em>Meera herself</em></div>
+        <div class="pw" style="left:285px;top:220px;width:1050px;height:470px;transform:scale(1.28);background:#FAF8F3">
+          <div class="chrome"><i></i><i></i><i></i><div class="url">twincafe.com/meera/book</div></div>
+          <div class="bk">
+            <div class="bkl">
+              <div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:56px;height:56px;background-image:url(assets/people/avatar/meera.jpg)"></span><div><b style="display:block;font:400 26px/1 'Instrument Serif',serif">Meera</b><span class="xs mut">Career coach · Engineers into product</span></div></div>
+              <div style="font:600 18px/24px 'Geist';margin:22px 0 4px">Book a 1:1</div>
+              <div class="xs mut" style="display:flex;align-items:center;gap:6px;margin-bottom:16px"><span data-ic="video" data-s="14"></span>With Meera herself · Google Meet</div>
+              <div class="bkt on"><div><b>Live mock interview</b><small>45 min</small></div><span>₹3,500</span></div>
+              <div class="bkt"><div><b>Career-switch strategy</b><small>60 min</small></div><span>₹4,500</span></div>
+              <div class="bkt"><div><b>Résumé deep-dive</b><small>30 min</small></div><span>₹2,000</span></div>
+            </div>
+            <div class="bkc">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font:600 15px 'Geist'">December</b><span style="display:flex;gap:6px"><span class="btnc" style="width:28px;height:28px;transform:scaleX(-1)"><span data-ic="caret" data-s="13"></span></span><span class="btnc" style="width:28px;height:28px"><span data-ic="caret" data-s="13"></span></span></span></div>
+              <div class="mg" data-month></div>
+            </div>
+            <div class="bks">
+              <b style="display:block;font:600 15px 'Geist';margin-bottom:4px">Tuesday, 24 December</b>
+              <span class="xs mut" style="display:block;margin-bottom:12px">India Standard Time</span>
+              <div class="sl">10:00 AM</div><div class="sl on">11:30 AM</div><div class="sl">2:00 PM</div><div class="sl">4:30 PM</div>
+              <div class="paybtn" style="margin-top:14px">Pay ₹3,500 and book</div>
+              <div class="xs mut" style="text-align:center;margin-top:8px">Paid to Meera · Razorpay</div>
+            </div>
+          </div>
+        </div>
+      </template>
+<template id="t9b">
+        <div class="grd" style="background:radial-gradient(70% 80% at 10% 0%,#F7B98A 0%,rgba(247,185,138,0) 70%),radial-gradient(50% 60% at 100% 100%,#F2A6BC 0%,rgba(242,166,188,0) 72%),#F6E6E0"></div>
+        <div class="hd">Her time, where it <em>matters</em></div>
+        <div class="pw bare" style="left:150px;top:196px;width:700px;height:420px;transform:scale(1.64);transform-origin:0 0;background:#fff" data-week="calm"></div>
+        <div class="ntf" style="left:1350px;top:300px"><span class="av" style="width:56px;height:56px;background-image:url(assets/people/avatar/arjun.jpg)"></span><div><div style="display:flex;justify-content:space-between;gap:12px"><b>New 1:1 booked</b><span class="xs mut">now</span></div><div class="sm">Arjun · Live mock interview</div><div class="xs mut">Tue 24, 11:30 AM · ₹3,500 paid</div></div></div>
+      </template>
+<template id="t10">
+        
+        <div class="hd">Now, <em>your turn</em></div>
+        <div class="step free" style="left:210px;top:620px"><span class="ic2"><span data-ic="chat" data-s="24"></span></span><b>Your answers</b><span>Your twin answers anytime, in your words</span><span class="pp">Always on</span></div>
+        <div class="step" style="left:610px;top:500px"><span class="ic2"><span data-ic="mic" data-s="24"></span></span><b>Your method</b><span>Agents that run your rubric, with your review built in</span><span class="pp">You set the price</span></div>
+        <div class="step" style="left:1010px;top:380px"><span class="ic2"><span data-ic="cal" data-s="24"></span></span><b>Your time</b><span>Calls booked by people who are ready</span><span class="pp">You set the price</span></div>
+        <div class="step you" style="left:1410px;top:260px"><span class="ic2">+</span><b>Your twin</b><span>Your method, your prices, your clients</span><span class="pp" style="background:var(--accent);color:#fff">Make yours</span></div>
+      </template>
+<template id="t11">
+        
+        <div style="position:absolute;left:0;right:0;top:200px;display:flex;justify-content:center"><div class="e11ring" style="width:180px;height:180px;border-radius:50%;padding:6px;background:conic-gradient(from 128deg,#5B21A8,#8B5CF6 15%,rgba(139,92,246,.35) 35%,rgba(139,92,246,.05) 50%,rgba(139,92,246,.35) 65%,#8B5CF6 85%,#5B21A8)"><div style="width:100%;height:100%;border-radius:50%;background:url(assets/people/meera_720.jpg) 50% 22%/cover;box-shadow:0 0 0 5px #F6E6E0"></div></div></div>
+        <div class="hd e11k" style="top:440px;font-size:54px;color:rgba(38,38,37,.7)">One conversation can change a career.</div>
+        <div class="hd e11h" style="top:520px;font-size:112px"><em>Now, everyone can<br>start one with you.</em></div>
+        <div class="e11lock" style="position:absolute;left:0;right:0;top:880px;display:flex;justify-content:center;align-items:center;gap:26px"><img src="assets/brand/twincafe-logo.svg" alt="TwinCafe" style="height:40px"><span style="font:500 28px var(--f-ui);color:rgba(38,38,37,.7)">twincafe.com</span></div>
+      </template>
+<script>
+/* =====================================================================
+   TwinCafe · For coaches and mentors (India, ₹) film (1920×1080, ~1:50)
+   Engine from bhakti-donate (seekable AudioContext clock, word-anchored cues). Timing: content/timeline.json;
+   spoken-word times: assets/audio/clips.json. Meera's twin plays as a muted lip-sync video held to the clock; her voice is meera_06.
+   Controls: Space start/pause · P pause · R restart · M music · 1–9, 0 jump · F full screen · H hints
+   URL: ?bars=black|white · ?debug=1 · ?flash=0 · ?fs=0 · ?t=SECONDS · ?sfx=0 · ?music=0 · ?bed=a|b · ?loop=1
+   ===================================================================== */
+/* ================= ENGINE ================= */
+const Q = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const stage = $('stage'), world = $('world');
+const S = { ctx:null, base:0, started:false, paused:false, cues:[], ci:0, tickers:[], voice:[], clips:{}, buffers:{},
+            sources:[], instant:false, rt:null, seekT:0, ready:false, debug:Q.get('debug')==='1', curTk:0, sfx:{} };
+let TL = null;
+const LOOP = Q.get('loop') === '1';   // recorded in Screen Studio: holds on the end card unless ?loop=1
+document.body.classList.add('bars-' + (Q.get('bars') || 'black'));
+function fit(){ const k = Math.min(innerWidth/1920, innerHeight/1080);
+  stage.style.transform = `translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`; }
+addEventListener('resize', fit); fit();
+
+const EO = 'cubic-bezier(.16,1,.3,1)', EI = 'cubic-bezier(.7,0,.84,0)', EIO = 'cubic-bezier(.65,0,.35,1)';
+// GSAP's eases as cubic-beziers (the film keeps its own seekable WAAPI clock, so the motion follows GSAP's principles, not its runtime)
+const GS = { p2io:'cubic-bezier(.45,0,.55,1)', p3io:'cubic-bezier(.65,0,.35,1)', p4io:'cubic-bezier(.76,0,.24,1)', p2o:'cubic-bezier(.33,1,.68,1)',
+  p3o:'cubic-bezier(.22,1,.36,1)', expo:'cubic-bezier(.16,1,.3,1)', backo:'cubic-bezier(.34,1.42,.64,1)', p2i:'cubic-bezier(.32,0,.67,0)' };
+const T = () => S.rt != null ? S.rt : (S.started ? S.ctx.currentTime - S.base : S.seekT);
+function A(e, kf, ms, o={}){
+  if (!e) return { finished: Promise.resolve() };
+  return e.animate(kf, { duration: S.instant ? 0 : ms, delay: S.instant ? 0 : (o.delay||0), easing: o.ease||EO, fill:'both' });
+}
+const el = (tag, cls, html, parent=world) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+const fmt = t => `${Math.floor(Math.max(0,t)/60)}:${(Math.max(0,t)%60).toFixed(1).padStart(4,'0')}`;
+function cue(t, fn){ if (!Number.isFinite(t)){ console.error('cue at non-finite time', fn); return; } let i = S.cues.length; while (i > S.ci && S.cues[i-1].t > t) i--; S.cues.splice(i, 0, {t, fn}); }
+const ticker = fn => S.tickers.push(fn);
+function runCues(upto, instant, strict){
+  S.instant = instant;
+  while (S.ci < S.cues.length && (strict ? S.cues[S.ci].t < upto : S.cues[S.ci].t <= upto)){
+    const c = S.cues[S.ci++]; if (instant) S.rt = c.t;
+    try { c.fn(); } catch(e){ console.error(e); }
+  }
+  S.instant = false; S.rt = null;
+}
+function runTickers(t, instant){
+  S.instant = instant; if (instant) S.rt = t;
+  S.tickers = S.tickers.filter(f => { try { return !f(t); } catch(e){ console.error(e); return false; } });
+  S.instant = false; S.rt = null;
+}
+
+/* voice: clip starts chained from beat starts; word times from clips.json.
+   A beat never starts its line until the previous line has ended plus a breath (per-beat `breath`, else TL.breath),
+   so if a line runs long, that beat and everything after it slide later and the scenes follow. */
+function layoutVoice(){
+  S.voice = []; S.words = {};
+  if (!TL._declared) TL._declared = { starts: TL.beats.map(b => b.start), end: TL.end };
+  let shift = 0, lastEnd = -Infinity;
+  TL.beats.forEach((b, i) => {
+    const breath = b.breath ?? TL.breath ?? 0.6;
+    b.start = TL._declared.starts[i] + shift;
+    if (b.clips.length && b.start + TL.lead < lastEnd + breath){ const d = lastEnd + breath - (b.start + TL.lead); shift += d; b.start += d; }
+    let t = b.start + TL.lead;
+    for (const id of b.clips){ const c = S.clips[id];
+      S.voice.push({ id, t, dur: c.duration, spk: c.speaker }); S.words[id] = c.words.map(w => [w[0], t + w[1], t + w[2]]); t += c.duration + TL.gap; lastEnd = t - TL.gap; }
+  });
+  TL.end = Math.max(TL._declared.end + shift, lastEnd + 2.5);
+}
+const B = id => TL.beats.find(b => b.id === id).start;
+const V = id => S.voice.find(v => v.id === id).t;
+const VE = id => { const v = S.voice.find(v => v.id === id); return v.t + v.dur; };
+const norm = s => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+function W(id, word, occ=0){       // absolute start time of a spoken word (occurrence `occ`)
+  const ws = S.words[id]; let n = 0;
+  for (const w of ws) if (norm(w[0]).startsWith(norm(word)) && n++ === occ) return w[1];
+  console.warn('word not found', id, word); return V(id);
+}
+function WE(id, word, occ=0){      // end time of that word
+  const ws = S.words[id]; let n = 0;
+  for (const w of ws) if (norm(w[0]).startsWith(norm(word)) && n++ === occ) return w[2];
+  return VE(id);
+}
+const WI = (id, i) => S.words[id][Math.min(i, S.words[id].length-1)][1];
+function scheduleVoice(t){
+  if (!S.ctx || S.paused) return;
+  for (const v of S.voice){
+    if (v.sched || !S.buffers[v.id] || v.t > t + 0.25 || v.t + v.dur < t) continue;
+    v.sched = true;
+    const src = S.ctx.createBufferSource(); src.buffer = S.buffers[v.id]; src.connect(S.ctx.destination);
+    src.start(Math.max(S.ctx.currentTime, S.base + v.t), Math.max(0, t - v.t)); S.sources.push(src);
+  }
+}
+function stopAudio(){ S.sources.forEach(s => { try { s.stop(); } catch(e){} }); S.sources = []; S.voice.forEach(v => v.sched = false); }
+/* music: "Music A" is bed_beat (120 BPM, a beat at t=0, built to this timeline: every scene cut lands on its grid);
+   Round 3: four beds on the same grid: Electronic (default), Keynote, India, Original (bed_beat). ?bed=electro|keynote|india|beat picks one, ?music=0 or the gate's "No music" turns it off, M toggles it live.
+   Light ducking: about 10 dB under Alok so the beat stays audible, deeper under Meera's twin. */
+const MUS = { fadeIn: .05, fadeOut: 3.0, on: Q.get('music') !== '0', bed: Q.get('bed') || 'electro' };
+const MUS_SEC = () => [   // [from, open, under narrator, under Arjun or Meera's twin]
+  [0,              -21, -27, -31],   // 1–2 the opening
+  [B('3') - .3,    -22, -28.5, -32], // 3–9b the product story (the bed runs hotter from 7a on: 2 dB more room under the voice)
+  [B('10') - .3,   -21, -28, -31]];  // 10–11 your turn, the end card
+
+const BED_REF = -16, BLEND = 1.5, COMP = .85;
+function musDuck(x){   // 0..1 duck weight, and whether the voice is Ananya or Guruji
+  if (!MUS.spans){ MUS.spans = []; [...S.voice].sort((a, b) => a.t - b.t).forEach(v => { const L = MUS.spans[MUS.spans.length - 1];
+    if (L && v.t - L.e < 2.5) L.e = Math.max(L.e, v.t + v.dur); else MUS.spans.push({ s: v.t, e: v.t + v.dur }); }); }
+  let w = 0;
+  const ease = q => q*q*(3 - 2*q);   // smoothstep: no corners in the level
+  for (const sp of MUS.spans){ const a = sp.s - 1.0, b = sp.s - .3, c = sp.e + .3, d = sp.e + 1.6; let k = 0;
+    if (x >= b && x <= c) k = 1; else if (x > a && x < b) k = ease((x - a)/(b - a)); else if (x > c && x < d) k = 1 - ease((x - c)/(d - c));
+    w = Math.max(w, k); }
+  // whose dip: the line being spoken, else the nearest one
+  let best = null, bd = 1e9;
+  for (const v of S.voice){ const d = x < v.t ? v.t - x : x > v.t + v.dur ? x - v.t - v.dur : 0; if (d < bd){ bd = d; best = v; } }
+  return [w, !!best && !best.id.startsWith('narr')];
+}
+function musLevel(x){
+  const sec = MUS_SEC(); let i = 0; for (let n = 0; n < sec.length; n++) if (x >= sec[n][0]) i = n;
+  const pick = (s, w, o) => s[1] + (o ? s[3] - s[1] : s[2] - s[1])*w;
+  const [w, o] = musDuck(x);
+  let tgt = pick(sec[i], w, o);
+  const nx = sec[i + 1]; if (nx && x > nx[0] - BLEND){ const q = (x - (nx[0] - BLEND))/BLEND, f = q*q*(3 - 2*q); tgt = tgt + (pick(nx, w, o) - tgt)*f; }   // ease into the next scene
+  const cv = MUS.curve ? MUS.curve.db[Math.min(MUS.curve.db.length - 1, Math.max(0, Math.round(x/MUS.curve.hop)))] : BED_REF;
+  const comp = (cv - BED_REF)*COMP;                               // flatten the bed's own swells, the same with or without a voice
+  const db = Math.min(0, tgt - BED_REF - comp);                    // never above the bed's own level
+  let l = Math.pow(10, db/20);
+  if (x < MUS.fadeIn) l *= Math.max(0.0001, x/MUS.fadeIn);
+  if (x > TL.end - MUS.fadeOut) l *= Math.max(0.0001, (TL.end - x)/MUS.fadeOut);
+  return Math.max(0.0001, l);
+}
+function scheduleMusic(t){
+  if (!S.musicBuf || !MUS.on || t >= TL.end || t >= S.musicBuf.duration) return;
+  const ctx = S.ctx, src = ctx.createBufferSource(), g = ctx.createGain(), at = ft => S.base + ft;
+  src.buffer = S.musicBuf; src.connect(g).connect(S.musicOut);
+  const pts = new Set([t, TL.end]);
+  for (let x = Math.ceil(t*8)/8; x < TL.end; x += .125) pts.add(+x.toFixed(3));   // dense: the level follows the bed's own curve
+  const now = ctx.currentTime;
+  g.gain.setValueAtTime(musLevel(t), Math.max(now, at(t)));
+  [...pts].filter(x => x > t && x <= TL.end).sort((a, b) => a - b).forEach(x => g.gain.linearRampToValueAtTime(musLevel(x), at(x)));
+  src.start(Math.max(now, at(t)), Math.max(0, t)); S.sources.push(src);
+}
+/* sound effects: real playback only (never while a jump replays earlier cues). ?sfx=0 turns them off. */
+const SFX_ON = Q.get('sfx') !== '0';
+function sfx(name, t, {gain = 0.35, dur = null} = {}){
+  cue(t, () => { if (S.instant || !S.started || S.paused || !SFX_ON || !S.sfx[name]) return;
+    const ctx = S.ctx, src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime;
+    src.buffer = S.sfx[name]; src.connect(g).connect(ctx.destination); g.gain.setValueAtTime(gain, now);
+    src.start(now);
+    if (dur){ g.gain.setValueAtTime(gain, now + Math.max(0, dur - 0.08)); g.gain.linearRampToValueAtTime(0.0001, now + dur); src.stop(now + dur + 0.02); }
+    S.sources.push(src); });
+}
+function seek(t){
+  world.innerHTML = ''; S.cues = []; S.ci = 0; S.tickers = []; stopAudio(); S.curTk++; CUR_ACT.length = 0;
+  E.build(); SCENES.forEach(f => f());
+  runCues(t, true, true); runTickers(t, true);
+  if (S.started){ S.base = S.ctx.currentTime - t; scheduleMusic(t); } else S.seekT = t;
+}
+function tick(){
+  if (S.started && !S.paused){ const t = T();
+    if (LOOP && TL && t >= TL.end){ seek(0); S.loops = (S.loops || 0) + 1; }
+    else { runCues(t, false); runTickers(t, false); scheduleVoice(t); } }
+  if (S.debug && TL){ const t = T(), b = [...TL.beats].reverse().find(b => t >= b.start) || TL.beats[0];
+    $('dbg').textContent = `${fmt(t)} · beat ${b.id} ${b.name}${S.paused?' · ⏸':''}`; }
+  requestAnimationFrame(tick);
+}
+function togglePause(force){
+  if (!S.started) return;
+  S.paused = force ?? !S.paused;
+  if (S.paused){ S.ctx.suspend(); document.getAnimations().forEach(a => { if (a.playState === 'running') a.pause(); }); document.querySelectorAll('video').forEach(v => v.pause()); }
+  else { S.ctx.resume(); document.getAnimations().forEach(a => { if (a.playState === 'paused') a.play(); }); }
+}
+function fullscreen(on){
+  const d = document, e = d.documentElement, cur = d.fullscreenElement || d.webkitFullscreenElement;
+  on = on ?? !cur;
+  try { const p = on ? (cur ? null : (e.requestFullscreen || e.webkitRequestFullscreen).call(e)) : (cur ? (d.exitFullscreen || d.webkitExitFullscreen).call(d) : null);
+    if (p && p.catch) p.catch(() => {}); } catch(err){}
+}
+async function start(){
+  if (S.started || !S.ready) return;
+  if (Q.get('fs') !== '0') fullscreen(true);
+  await S.ctx.resume(); S.started = true;
+  $('hints').classList.add('hidden'); $('dbg').classList.toggle('hidden', !S.debug);
+  A($('gate'), [{opacity:1},{opacity:0}], 250, {ease:EI}).finished.then(() => $('gate').classList.add('hidden'));
+  const from = S.seekT || 0;
+  S.base = S.ctx.currentTime + 0.15 - from;
+  scheduleMusic(from);
+  if (Q.get('flash') !== '0' && from === 0){
+    cue(0, () => { $('flash').style.opacity = 1; setTimeout(() => $('flash').style.opacity = 0, 50); });
+    const o = S.ctx.createOscillator(), g = S.ctx.createGain(); o.frequency.value = 1000; g.gain.value = .25;
+    o.connect(g).connect(S.ctx.destination); o.start(S.base); o.stop(S.base + 0.05);
+  }
+}
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (!S.ready && k !== 'r') return;
+  if (k === ' '){ e.preventDefault(); if (!S.started) start(); else togglePause(); }
+  else if (k === 'p') togglePause();
+  else if (k === 'f') fullscreen();
+  else if (k === 'r') location.reload();
+  else if (k === 'm'){ MUS.on = !MUS.on; if (S.musicOut) S.musicOut.gain.value = MUS.on ? 1 : 0; if (MUS.on && S.started && !S.sources.some(x => x.buffer === S.musicBuf)) scheduleMusic(T()); }
+  else if (k === 'h'){ $('hints').classList.toggle('hidden'); }
+  else if (TL.keys && TL.keys[k]){ const t = B(TL.keys[k]); S.paused = false; seek(t); if (S.started){ S.ctx.resume(); document.getAnimations().forEach(a => { if (a.playState === 'paused') a.play(); }); } else start(); }
+});
+$('gate').querySelector('#go').addEventListener('click', start);
+
+
+/* ================= FILM HELPERS ================= */
+const U = {};
+let VIDEO_URL = 'assets/video/meera_06.mp4', VIDEO_OK = false;   // the lip-sync clip is optional: her still plays until it exists
+function R(e){ const r = e.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width/1920;
+  return { x:(r.left - s.left)/k, y:(r.top - s.top)/k, w:r.width/k, h:r.height/k }; }
+function P(e, fx=.5, fy=.5){ const r = R(e); return { x:r.x + r.w*fx, y:r.y + r.h*fy }; }
+const CURSOR_SVG = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 2l16 9-7 2-3 7z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>';
+const kill = n => n && n.remove();
+const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+
+/* motion: GSAP vocabulary on the film's own clock (eases from GS); fast dips between screens */
+const FX = { out:200, gap:200, in:320, bg:420 };   // the new view starts only once the old one is gone (no ghosting)
+const base = n => (n.style.transform && n.style.transform !== 'none') ? n.style.transform : '';
+const rise = (n, ms=450, d=0, y=16) => n && A(n, [{opacity:0, transform:`translateY(${y}px) ${base(n)}`.trim()},{opacity:1, transform:base(n) || 'none'}], ms, {delay:d, ease:GS.p3o});
+const hide = (...ns) => ns.flat().forEach(n => n && A(n, [{opacity:0},{opacity:0}], 1));
+const fadeOut = (...ns) => ns.flat().forEach(n => { if (n && n.isConnected){ const o = +getComputedStyle(n).opacity; if (o > 0) A(n, [{opacity:o},{opacity:0}], FX.out, {ease:EI}); } });
+const fadeIn = (n, d=FX.gap, ms=FX.in) => A(n, [{opacity:0},{opacity:1}], ms, {delay:d, ease:EO});
+const layer = (L, on, d=0, ms=FX.bg) => A(L, [{opacity:+getComputedStyle(L).opacity},{opacity:on ? 1 : 0}], ms, {delay:d, ease:GS.p2io});
+const FXQ = { out:120, gap:120, in:220 };   // frames 3–6: snappier cuts on the beat
+const fadeOutMs = (n, ms) => { if (n && n.isConnected){ const o = +getComputedStyle(n).opacity; if (o > 0) A(n, [{opacity:o},{opacity:0}], ms, {ease:EI}); } };
+function retire(key, t, ms=FX.out){ cue(t, () => fadeOutMs(U[key], ms)); cue(t + ms/1000 + .25, () => { kill(U[key]); U[key] = null; }); }
+
+/* headline words: each word rises out of a soft blur, 70–90 ms apart */
+function hwords(node){ const out = [];
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3){ const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p => { if (!p) return;
+        if (/^\s+$/.test(p)) f.appendChild(document.createTextNode(p));
+        else { const s = document.createElement('span'); s.className = 'hw'; s.textContent = p; f.appendChild(s); out.push(s); } });
+      c.replaceWith(f); }
+    else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); });
+  walk(node); hide(out); return out; }
+function wordsIn(ws, t, step=75){ cue(t, () => ws.forEach((w, i) => A(w, [{opacity:0, transform:'translateY(14px)', filter:'blur(4px)'},{opacity:1, transform:'none', filter:'blur(0px)'}], 480, {delay:i*step, ease:GS.p3o}))); }
+
+/* storyboard kit: Phosphor icons, app sidebars, the week, bookend lights and decade cards */
+const IC = {
+    share:'M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z',
+    checkc:'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+    stack:'M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z',
+    doc:'M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z',
+    pen:'M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z',
+    chat:'M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z',
+    present:'M216,40H136V24a8,8,0,0,0-16,0V40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H79.36L57.75,219a8,8,0,0,0,12.5,10l29.59-37h56.32l29.59,37a8,8,0,1,0,12.5-10l-21.61-27H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,136H40V56H216V176ZM104,120v24a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm32-16v40a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm32-16v56a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z',
+    shrink:'M144,104V64a8,8,0,0,1,16,0V84.69l42.34-42.35a8,8,0,0,1,11.32,11.32L171.31,96H192a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm-40,40H64a8,8,0,0,0,0,16H84.69L42.34,202.34a8,8,0,0,0,11.32,11.32L96,171.31V192a8,8,0,0,0,16,0V152A8,8,0,0,0,104,144Zm67.31,16H192a8,8,0,0,0,0-16H152a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V171.31l42.34,42.35a8,8,0,0,0,11.32-11.32ZM104,56a8,8,0,0,0-8,8V84.69L53.66,42.34A8,8,0,0,0,42.34,53.66L84.69,96H64a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V64A8,8,0,0,0,104,56Z',
+    caret:'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z',
+    video:'M251.77,73a8,8,0,0,0-8.21.39L208,97.05V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V159l35.56,23.71A8,8,0,0,0,248,184a8,8,0,0,0,8-8V80A8,8,0,0,0,251.77,73ZM192,184H32V72H192V184Zm48-22.95-32-21.33V116.28L240,95Z',
+    cal:'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
+    bell:'M168,224a8,8,0,0,1-8,8H96a8,8,0,1,1,0-16h64A8,8,0,0,1,168,224Zm53.85-32A15.8,15.8,0,0,1,208,200H48a16,16,0,0,1-13.8-24.06C39.75,166.38,48,139.34,48,104a80,80,0,1,1,160,0c0,35.33,8.26,62.38,13.81,71.94A15.89,15.89,0,0,1,221.84,192ZM208,184c-7.73-13.27-16-43.95-16-80a64,64,0,1,0-128,0c0,36.06-8.28,66.74-16,80Z',
+    dots:'M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z',
+    dotsv:'M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z',
+    lockopen:'M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Z',
+    lock:'M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z',
+    plus:'M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z',
+    mic:'M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z',
+    sparkle:'M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z',
+    pdf:'M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z',
+    dl:'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z',
+    x:'M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z',
+    expand:'M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z',
+    summ:'M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z',
+    users:'M125.18,156.94a64,64,0,1,0-82.36,0,100.23,100.23,0,0,0-39.49,32,12,12,0,0,0,19.35,14.2,76,76,0,0,1,122.64,0,12,12,0,0,0,19.36-14.2A100.33,100.33,0,0,0,125.18,156.94ZM44,108a40,40,0,1,1,40,40A40,40,0,0,1,44,108Zm206.1,97.67a12,12,0,0,1-16.78-2.57A76.31,76.31,0,0,0,172,172a12,12,0,0,1,0-24,40,40,0,1,0-10.3-78.67,12,12,0,1,1-6.16-23.19,64,64,0,0,1,57.64,110.8,100.23,100.23,0,0,1,39.49,32A12,12,0,0,1,250.1,205.67Z',
+    up:'M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z',
+    check:'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
+    clock:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z',
+    house:'M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z',
+    people:'M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z',
+    cap:'M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z',
+    tray:'M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z',
+    compass:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z',
+    search:'M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z',
+    eye:'M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z',
+    playc:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm36.44,110.66-48,32A8.05,8.05,0,0,1,112,168a8,8,0,0,1-8-8V96a8,8,0,0,1,12.44-6.66l48,32a8,8,0,0,1,0,13.32Z',
+    globe:'M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.62,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z',
+    cc:'M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-112-52a8,8,0,0,1-8,8H88a16,16,0,0,1-16-16V124a16,16,0,0,1,16-16h16a8,8,0,0,1,0,16H88v8h16A8,8,0,0,1,112,140Zm72,0a8,8,0,0,1-8,8H160a16,16,0,0,1-16-16V124a16,16,0,0,1,16-16h16a8,8,0,0,1,0,16H160v8h16A8,8,0,0,1,184,140Z',
+    hang:'M231.59,90.13C175.44,34,80.56,34,24.41,90.13c-20,20-21.92,49.49-4.69,71.73A16,16,0,0,0,32.35,168a15.8,15.8,0,0,0,5.75-1.08l49-17.37.29-.11a16,16,0,0,0,9.75-11.73l5.9-29.52a76.52,76.52,0,0,1,49.68-.11l6.21,29.75a16,16,0,0,0,9.72,11.59l.29.11,49,17.39a16,16,0,0,0,18.38-5.06C253.51,139.62,251.58,110.13,231.59,90.13Z',
+    laurel:'M64,32c0,60,24,104,72,128M40,56c8,8,24,8,32-8M44,96c10,4,26-2,30-18M60,132c10,0,24-10,24-28M84,160c8-4,18-18,14-34'
+  };
+const WEEKS = {
+    busy: {
+      'Mon 16': [[9,1,'Client: Rhea','#7986CB'],[10,.5,'Discovery: Kunal','#F6BF26'],[10.5,.5,'Quick call: Dev','#8E24AA'],[11.25,1,'Mock interview: Tara','#E67C73'],[12.5,.5,'Pick your brain: Rohan','#8E24AA'],[13.25,.75,'Résumé review: Ankit','#039BE5'],[14.25,.5,'Free 15 min: Sana','#33B679'],[15,1,'Client: Ishaan','#7986CB']],
+      'Tue 17': [[9,.5,'Discovery: Meghna','#F6BF26'],[9.5,1,'Workshop prep','#616161'],[10.75,.5,'Quick call: Aman','#8E24AA'],[11.25,1,'Client: Kabir','#7986CB'],[12.5,.5,'Free 15 min: Zoya','#33B679'],[13,1,'Mock interview: Nikhil','#E67C73'],[14.25,.5,'Discovery: Pooja','#F6BF26'],[15,.5,'LinkedIn Live','#F4511E'],[15.5,.5,'Pick your brain','#8E24AA']],
+      'Wed 18': [[9,.75,'Client: Vikram','#7986CB'],[10,.5,'Free 15 min: Arnav','#33B679'],[10.5,.5,'Discovery: Riya','#F6BF26'],[11,1.5,'PM switch workshop','#616161'],[12.75,.5,'Quick call: Sid','#8E24AA'],[13.5,1,'Mock interview: Tara','#E67C73'],[14.75,.5,'Résumé review: Neha','#039BE5'],[15.25,.75,'Client: Rhea','#7986CB']],
+      'Thu 19': [[9,1,'Client: Ishaan','#7986CB'],[10.25,.5,'Discovery: Om','#F6BF26'],[10.75,.5,'Pick your brain: Jai','#8E24AA'],[11.5,1,'Mock interview: Kabir','#E67C73'],[12.75,.5,'Free 15 min: Ira','#33B679'],[13.5,.75,'Résumé review: Dev','#039BE5'],[14.5,.5,'Quick call: Mira','#8E24AA'],[15.25,.75,'Client: Aman','#7986CB']],
+      'Fri 20': [[9,.5,'Discovery: Tanvi','#F6BF26'],[9.75,1,'Client: Zoya','#7986CB'],[11,.5,'Free 15 min: Rohit','#33B679'],[11.5,1,'Mock interview: Sana','#E67C73'],[13,.5,'Pick your brain','#8E24AA'],[13.5,1,'Podcast recording','#F4511E'],[15,.5,'Quick call: Leena','#8E24AA'],[15.5,.5,'Discovery: Ved','#F6BF26']]
+    },
+    calm: {
+      'Mon 23': [[10,1.5,'Write: new playbook','#B0BEC5'],[14,1,'Strategy: Neha','#7986CB']],
+      'Tue 24': [[9.5,1,'Review notes: 3 scorecards','#039BE5'],[11.5,.75,'Live mock: Arjun','#5F3DCC',1]],
+      'Wed 25': [[11,1.5,'PM switch workshop','#616161'],[14.5,1,'Strategy: Kunal','#7986CB']],
+      'Thu 26': [[10,.75,'Live mock: Sana','#E67C73'],[13,2,'Deep work','#B0BEC5']],
+      'Fri 27': [[11,1,'Résumé deep-dive: Ira','#039BE5']]
+    }
+  };
+const NAVS = {
+  'prod-train': [['house','Home'],['people','Connections'],['cap','Train','on'],['compass','Explore'],['cal','Calls'],['chat','Rehearsal Labs']],
+  'proto-agents': [['house','Home'],['people','Connections'],['users','My Twin','','live'],['cap','Train your twin'],['tray','Agents','on','1'],['compass','Explore'],['cal','Meetings']] };
+const ART = {
+    analyst: `<svg viewBox="0 0 256 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="256" height="170" fill="#123F4A"/><circle cx="220" cy="20" r="60" fill="#1B5866"/><rect x="28" y="26" width="200" height="122" rx="12" fill="#FFFEFC"/><rect x="40" y="38" width="60" height="8" rx="4" fill="#C9D6D9"/><rect x="40" y="52" width="38" height="14" rx="3" fill="#123F4A"/><g fill="#F2A65A"><rect x="44" y="112" width="14" height="24" rx="3"/><rect x="64" y="98" width="14" height="38" rx="3"/><rect x="84" y="104" width="14" height="32" rx="3"/><rect x="104" y="86" width="14" height="50" rx="3"/></g><path d="M134 126 L154 110 L172 116 L192 92 L214 78" stroke="#E44D86" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="78" r="5" fill="#E44D86"/><rect x="134" y="38" width="80" height="26" rx="6" fill="#EEF4F5"/><rect x="142" y="47" width="40" height="8" rx="4" fill="#7FA7B0"/></svg>`,
+    designer: `<svg viewBox="0 0 256 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="256" height="170" fill="#5B2547"/><circle cx="30" cy="150" r="70" fill="#6E2E57"/><rect x="34" y="22" width="188" height="126" rx="12" fill="#FFFEFC"/><rect x="46" y="34" width="70" height="8" rx="4" fill="#E2D4DC"/><g><rect x="46" y="52" width="52" height="40" rx="6" fill="#F2A6BC"/><rect x="104" y="52" width="52" height="40" rx="6" fill="#A6A3EA"/><rect x="162" y="52" width="48" height="40" rx="6" fill="#F7B98A"/><rect x="46" y="98" width="52" height="38" rx="6" fill="#9ED3C4"/><rect x="104" y="98" width="52" height="38" rx="6" fill="#F6D57A"/><rect x="162" y="98" width="48" height="38" rx="6" fill="#E44D86"/></g><path d="M176 114 l0 30 l8 -8 l6 13 l6 -3 l-6 -12 l11 0 z" fill="#16141A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>`
+  };
+  const WHO = [["New grad","first job, first offer","grad_obj"],["Career switcher","engineer to PM","switch"],["Analyst","into data science","svg:analyst"],["First-time manager","leading old teammates","manager"],["MBA aspirant","which school, which story","mba_obj"],["Back after a break","returning to work","break"],["Designer","a portfolio that lands","svg:designer"],["Up for promotion","the leap to lead","promo"],["Mid-career","what comes next","mid"]];
+  const WPOS = [[130,130],[480,100],[830,140],[1180,100],[1530,130],[305,460],[655,490],[1005,460],[1355,490]];
+  const art = a => a.startsWith('svg:') ? `<i style="background:none">${ART[a.slice(4)]}</i>` : `<i style="background-image:url(assets/people/who/${a}.jpg)${a.endsWith('_obj')?';background-position:50% 55%':''}"></i>`;
+function hydrate(root){
+  const LOGO = '<div class="logo" style="padding:4px 6px 14px"><img src="assets/brand/twincafe-logo.svg" alt="TwinCafe" style="height:18px;display:block"></div>';
+  const SRCH = '<div class="srch"><span data-ic2="search"></span>Search<span>⌘K</span></div>';
+  root.querySelectorAll('[data-side]').forEach(s => s.innerHTML = LOGO + SRCH + (NAVS[s.dataset.side] || []).map(([i, t, on, x]) =>
+    `<div class="nav${on ? ' on' : ''}"><span data-ic2="${i}"></span>${t}${x === 'live' ? '<span class="live">Live</span>' : x ? `<span class="bd">${x}</span>` : ''}</div>`).join(''));
+  root.querySelectorAll('[data-ic]').forEach(e => { const s = e.dataset.s || 16, p = IC[e.dataset.ic] || '';
+    e.style.display = 'inline-flex'; e.style.flex = 'none';
+    e.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 256 256" fill="currentColor"><path d="${p}"/></svg>`; });
+  root.querySelectorAll('[data-ic2]').forEach(e => { e.style.display = 'inline-flex'; e.innerHTML = `<svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="${IC[e.dataset.ic2]}"/></svg>`; });
+  root.querySelectorAll('[data-meter2]').forEach(m => m.innerHTML = [8,14,20,12,24,16,10,18,22,13,8,16,11].map((h, i) =>
+    `<i class="mbar" style="display:block;width:3px;height:${h}px;border-radius:2px;background:#E5484D;opacity:.85;animation-delay:${-(i*137 % 700)}ms"></i>`).join(''));
+  root.querySelectorAll('[data-week]').forEach(w => {
+    const WEEK = WEEKS[w.dataset.week] || WEEKS.busy;
+    const H0 = 9, HN = 7, top = 36, ph = (420 - top - 6) / HN, colW = `(100% - 46px)/5`;
+    let h = `<div style="position:relative;height:100%;font-family:Inter,sans-serif;color:#3c4043">`;
+    h += `<div style="position:absolute;left:46px;right:0;top:0;height:${top}px;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #dadce0">` + Object.keys(WEEK).map(d => `<div style="text-align:center;font:500 12px/${top}px Inter">${d}</div>`).join('') + '</div>';
+    for (let r = 0; r < HN; r++) h += `<div style="position:absolute;left:0;width:42px;top:${top + r*ph - 6}px;text-align:right;font-size:10px;color:#70757a">${H0 + r}:00</div><div style="position:absolute;left:46px;right:0;top:${top + r*ph}px;border-top:1px solid #f0f0f0"></div>`;
+    Object.values(WEEK).forEach((evs, d) => {
+      evs.forEach(([st, len, t, c, hl]) => { const y = top + (st - H0)*ph + 1, hh = len*ph - 3;
+        h += `<div class="ev${hl ? ' evhl' : ''}" data-k="${(st + d*.37).toFixed(2)}" style="position:absolute;left:calc(46px + ${colW}*${d} + 2px);width:calc(${colW} - 5px);top:${y}px;height:${hh}px;border-radius:5px;background:${c};opacity:${hl ? 1 : .86};${hl ? 'box-shadow:0 0 0 2px #fff,0 0 0 4px #5F3DCC,0 6px 16px rgba(95,61,204,.35);z-index:2;font-weight:700;' : ''}color:#fff;padding:3px 6px;font:500 10.5px/1.25 Inter;overflow:hidden">${t}</div>`; });
+      h += `<div style="position:absolute;left:calc(46px + ${colW}*${d});top:${top}px;bottom:0;border-left:1px solid #eee"></div>`; });
+    w.innerHTML = h + '</div>'; });
+  const art = a => a.startsWith('svg:') ? `<i style="background:none">${ART[a.slice(4)]}</i>` : `<i style="background-image:url(assets/people/who/${a}.jpg)${a.endsWith('_obj') ? ';background-position:50% 55%' : ''}"></i>`;
+  root.querySelectorAll('[data-who]').forEach(d => d.innerHTML = WHO.map(([r, t, a], i) => `<div class="who2" style="left:${WPOS[i][0]}px;top:${WPOS[i][1]}px">${art(a)}<b>${r}</b><span>${t}</span></div>`).join(''));
+  // December, weeks start Monday: the 1st is a Sunday, so Tuesday the 24th sits under T (the storyboard grid had no offset)
+  root.querySelectorAll('[data-month]').forEach(m => { let h = ['M','T','W','T','F','S','S'].map(d => `<span>${d}</span>`).join('') + '<i class="blank"></i>'.repeat(6);
+    for (let d = 1; d <= 31; d++) h += `<i class="d${d}${(d >= 22 && d !== 28 && d !== 29) ? ' av2' : ''}">${d}</i>`; m.innerHTML = h; });
+}
+/* a scene's root: its storyboard frame, cloned from <template id="tN"> */
+function mk(n){ const r = document.createElement('div'); r.className = 'scn s' + n;
+  r.appendChild($('t' + n).content.cloneNode(true)); world.appendChild(r); hydrate(r); hide(r); U['f' + n] = r; return r; }
+
+/* cursor: shows only while needed (curAuto fades it after 1.4 s idle) */
+const CUR = { x:960, y:760 };
+function place(){ E.cur.style.left = (CUR.x - 6) + 'px'; E.cur.style.top = (CUR.y - 3) + 'px'; }
+const CUR_ACT = [], CUR_IDLE = 1.4;
+const curOp = () => +getComputedStyle(E.cur).opacity;
+const curFade = on => { const o = curOp(); if (on ? o < .5 : o > .5) A(E.cur, [{opacity:o},{opacity:on ? 1 : 0}], on ? 200 : 250, {ease:on ? EO : EI}); };
+function curShow(t, x, y){ CUR_ACT.push([t, t + .25, 'show']); cue(t, () => { CUR.x = x; CUR.y = y; place(); A(E.cur, [{opacity:0},{opacity:1}], 250); }); }
+function curHide(t){ CUR_ACT.push([t, t, 'hide']); cue(t, () => curFade(false)); }
+function curAuto(){
+  const a = [...CUR_ACT].sort((x, y) => x[0] - y[0]); let endMax = -Infinity;
+  for (let i = 0; i < a.length; i++){
+    const [, end, k] = a[i], n = a[i + 1], back = n && (n[2] === 'move' || n[2] === 'click');
+    if (k === 'hide'){ if (back) cue(n[0] - 0.22, () => curFade(true)); endMax = -Infinity; continue; }
+    endMax = Math.max(endMax, end);
+    if (!n){ cue(endMax + 0.5, () => curFade(false)); break; }
+    if (n[0] - endMax <= CUR_IDLE) continue;
+    cue(endMax + 0.5, () => curFade(false));
+    if (back) cue(n[0] - 0.22, () => curFade(true));
+  }
+}
+function curTo(t, get, dur=.8, fx=.5, fy=.55){
+  CUR_ACT.push([t, t + dur, 'move']);
+  cue(t, () => { const id = ++S.curTk, from = {x:CUR.x, y:CUR.y}, t0 = T();
+    ticker(tt => { if (id !== S.curTk) return true;
+      const e = get(); if (!e) return true;
+      const p = S.instant ? 1 : clamp((tt - t0)/dur), q = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2, g = P(e, fx, fy);
+      CUR.x = from.x + (g.x - from.x)*q; CUR.y = from.y + (g.y - from.y)*q; place(); return p >= 1; }); });
+}
+function click(t, get, fn, gain=.35){ CUR_ACT.push([t, t + .25, 'click']); sfx('tap', t, {gain});
+  cue(t, () => { A(E.cur, [{scale:'1'},{scale:'.82'},{scale:'1'}], 220);
+    const e = get && get(); if (e) A(e, [{scale:'1'},{scale:'.95'},{scale:'1'}], 220); fn && fn(); }); }
+
+/* the twin's talking clip: muted video held to the film clock (her voice is meera_06, scheduled as a voice line) */
+function vidSync(v, t0, dur){
+  ticker(t => { if (!v.isConnected) return true;
+    const rel = t - t0;
+    if (rel < 0){ if (!v.paused) v.pause(); if (v.currentTime > 0.05) v.currentTime = 0; return false; }
+    if (rel >= dur){ v.pause(); if (Math.abs(v.currentTime - (dur - .05)) > .1) v.currentTime = Math.max(0, dur - .05); return true; }
+    if (S.instant || !S.started || S.paused){ v.pause(); v.currentTime = rel; return false; }
+    if (v.paused) v.play().catch(() => {});
+    if (Math.abs(v.currentTime - rel) > .15) v.currentTime = rel;
+    return false; });
+}
+/* split a text node's words into spans that stream in (chat answers, call captions) */
+function streamWords(node){ const ws = node.textContent.trim().split(/\s+/);
+  node.innerHTML = ws.map(w => `<span class="sw">${w}</span>`).join(' '); const sp = [...node.querySelectorAll('.sw')]; hide(sp); return sp; }
+
+/* ================= LAYERS ================= */
+const E = {
+  build(){
+    E.maroon = el('div', 'layer bkg'); E.light = el('div', 'layer grd'); E.dark = el('div', 'layer'); E.dark.style.background = '#0B0B0C';
+    hide(E.maroon, E.light, E.dark);
+    E.cur = el('div', 'fcur', CURSOR_SVG); place();
+  },
+};
+
+/* ================= SCENES ================= */
+const SCENES = [];
+const scene = f => SCENES.push(f);
+
+/* 1 · One conversation: the warm ground fades up out of black; the line rises word by word on "One" */
+scene(() => {
+  cue(0, () => { layer(E.light, 1, 0, 900);
+    const r = mk(1); A(r, [{opacity:1},{opacity:1}], 1);
+    const hd = r.querySelector('.hd');
+    A(hd, [{transform:'scale(1.04)'},{transform:'scale(1)'}], (B('2') + .2)*1000, {ease:'linear'});
+    wordsIn(hwords(hd), W('narr_01', 'One') + .05, 90);
+  });
+});
+
+/* 2 · Advice like yours: the people who come to coaches drift up; new grad, career switcher, first-time manager light on their words */
+scene(() => {
+  const t = B('2') - .25;
+  retire('f1', t);
+  cue(t, () => { const r = mk(2); fadeIn(r, FX.gap, 420);
+    const cards = [...r.querySelectorAll('.who2')];
+    cards.forEach((c, i) => A(c, [{opacity:0, transform:'translateY(28px)'},{opacity:1, transform:'none'}], 700, {delay:220 + i*75, ease:GS.p3o}));
+    A(r.querySelector('[data-who]'), [{transform:'translateY(12px)'},{transform:'translateY(-14px)'}], (B('3') - t)*1000, {ease:'linear'});
+    const lit = (i, at) => { cue(at, () => A(cards[i], [{boxShadow:'0 14px 36px rgba(60,30,40,.12)', scale:'1'},{boxShadow:'0 0 0 4px #E44D86, 0 18px 44px rgba(228,77,134,.28)', scale:'1.05'}], 380, {ease:GS.p3o})); sfx('pop', at, {gain:.12}); };
+    lit(0, W('narr_02', 'grad') - .1); lit(1, W('narr_02', 'switcher') - .15); lit(3, W('narr_02', 'first-time') - .05);
+    wordsIn(hwords(r.querySelector('.hd')), W('narr_02', 'All') - .1, 80);
+  });
+});
+
+/* 3 · A few minutes of your time: the week fills on "Everyone", asks keep landing on the phone (a soft ting each), faster
+   and faster to "one of you"; pending invites squeeze into the week. Arjun's "How do I switch to PM?" lands last, on top. */
+const NOTES = [   // [kind, who, message]: fictional first names, the asks every coach gets
+  ['in', 'Rohan Mehta', 'Could I pick your brain for 15 minutes?'],
+  ['wa', 'Priya', 'Could you look at my résumé before Friday?'],
+  ['mail', 'Discovery call request', "Hi Meera, I'd love to know how your coaching works"],
+  ['ig', 'neha.designs', 'Loved your reel! Any tips for PM interviews?'],
+  ['wa', 'Kabir', 'Quick call? I have a PM loop on Monday'],
+  ['in', 'Dev Kapoor', '15 minutes on how you switched to product?'],
+  ['mail', 'PM Club podcast', 'Would you join us as a guest in January?'],
+  ['wa', 'Sana', 'Thank you for last time! One more question…'],
+  ['in', 'Ira', 'Would you review my LinkedIn headline?'],
+  ['mail', 'Kunal · intro', 'Meet Om, an analyst moving into product'],
+  ['wa', 'Tara', 'Can we do one more mock before Thursday?'],
+  ['in', 'Ved', 'Mentoring request: first-time PM'],
+  ['ig', 'aman.codes', 'How do I answer "why product"?'],
+  ['mail', 'Zoya', 'Is your next cohort open?']];
+const NOTE_LAST = ['in', 'Arjun S.', 'Five years in backend. How do I switch to PM?'];
+const INVITES = [   // [day 0–4, start hour, hours, label, colour]
+  [0, 15.5, .5, 'Invite: Kabir?', '#8E24AA'], [2, 12.5, .25, 'Dev?', '#039BE5'], [4, 12.5, .5, 'Invite: podcast', '#7986CB'],
+  [1, 14.75, .25, 'Sana?', '#33B679'], [3, 14.25, .25, 'Ira?', '#E67C73'], [4, 14.5, .5, 'Invite: Tara?', '#039BE5'],
+  [2, 10.25, .25, 'Om?', '#F6BF26']];
+const addMove = (n, kf, ms, ease) => n.animate(kf, { duration: S.instant ? 0 : ms, easing: ease || GS.p3o, fill:'both', composite:'add' });
+scene(() => {
+  const t = B('3') - .3;
+  retire('f2', t, FXQ.out);
+  cue(t, () => {
+    const r = mk(3); fadeIn(r, FXQ.gap, FXQ.in);
+    const ws = hwords(r.querySelector('.f3hd')), br = ws.findIndex(w => w.textContent === 'a');
+    wordsIn(ws.slice(0, br), W('narr_03', 'Everyone') - .15, 80);
+    wordsIn(ws.slice(br), W('narr_03', 'few') - .1, 80);
+    const evs = [...r.querySelectorAll('.ev')].sort((a, b) => a.dataset.k - b.dataset.k); hide(evs);
+    cue(t + .25, () => evs.forEach((e, i) => A(e, [{opacity:0, transform:'scale(.86)'},{opacity:.86, transform:'none'}], 260, {delay:i*22, ease:GS.p3o})));
+    const ios = [...r.querySelectorAll('.ios')], ICO = { in: ios[0].querySelector('.ai').outerHTML, wa: ios[1].querySelector('.ai').outerHTML, mail: ios[2].querySelector('.ai').outerHTML, ig: ios[4].querySelector('.ai').outerHTML };
+    const box = ios[0].parentNode; box.innerHTML = '';
+    const card = ([k, who, msg], cls='') => { const c = document.createElement('div'); c.className = 'ios ' + cls;
+      c.innerHTML = `${ICO[k]}<div class="h">${who}<span>now</span></div><div class="m">${msg}</div>`; return c; };
+    const t0 = t + .45, tE = B('4') - 1.15, ts = [];
+    for (let x = t0; x < tE - .2 && ts.length < NOTES.length; ){ ts.push(x); x += .55 - .35*clamp((x - t0)/(tE - t0)); }
+    const arrive = (c, at, i) => { cue(at, () => {
+        box.prepend(c); const h = c.offsetHeight + 8;
+        [...box.children].slice(1).forEach(o => addMove(o, [{transform:`translateY(${-h}px)`},{transform:'translateY(0px)'}], 360));
+        A(c, [{opacity:0, transform:'translateY(-26px) scale(.95)'},{opacity:1, transform:'none'}], 340, {ease:GS.p3o});
+        [...box.children].slice(9).forEach(o => o.remove()); });
+      sfx('ting', at, {gain:.15 + (i*7 % 5)*.015}); };
+    ts.forEach((at, i) => arrive(card(NOTES[i]), at, i));
+    arrive(card(NOTE_LAST, 'f3meera'), tE, ts.length);
+    const wk = r.querySelector('[data-week] > div'), top = 36, ph = (420 - top - 6)/7, colW = `(100% - 46px)/5`;
+    INVITES.slice(0, Math.max(0, ts.length - 2)).forEach(([d, st, len, lab, c], i) => {
+      const at = (ts[i + 2] + (ts[i + 3] ?? tE))/2;
+      cue(at, () => { const v = document.createElement('div');
+        v.style.cssText = `position:absolute;left:calc(46px + ${colW}*${d} + 2px);width:calc(${colW} - 5px);top:${top + (st - 9)*ph + 1}px;height:${len*ph - 3}px;border-radius:5px;border:1.5px dashed ${c};background:rgba(255,255,255,.94);color:${c};padding:2px 6px;font:600 10px/1.2 Inter;overflow:hidden;z-index:2`;
+        v.textContent = lab; wk.appendChild(v);
+        A(v, [{opacity:0, transform:'scale(.7)'},{opacity:1, transform:'none'}], 300, {ease:GS.backo}); }); });
+  });
+});
+
+/* 4 · Meet Meera's twin: a camera push into Arjun's ask, then it lifts off the phone and flies into her profile */
+scene(() => {
+  const t = B('4') - .3, tp = t - .45;
+  cue(tp, () => { const r3 = U.f3, src = r3 && r3.querySelector('.f3meera'); if (!src) return;
+    const c = P(src); r3.style.transformOrigin = `${c.x}px ${c.y}px`;
+    A(r3, [{transform:'scale(1)'},{transform:'scale(1.6)'}], 450, {ease:GS.p2i}); });
+  sfx('whoosh', tp + .15, {gain:.26});
+  cue(t, () => {
+    const r = mk(4), src = U.f3 && U.f3.querySelector('.f3meera');
+    const greet = r.querySelector('.f4greet'); hide(greet);
+    const ws = hwords(r.querySelector('.hd'));
+    if (src){ const a = R(src), b = R(r.querySelector('.f4name')), w0 = src.offsetWidth, k = a.w/w0;
+      const fly = src.cloneNode(true); fly.style.cssText += `;position:absolute;margin:0;left:${a.x}px;top:${a.y}px;width:${w0}px;z-index:60;transform-origin:0 0`;
+      world.appendChild(fly); hide(src); U.fly = fly;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      A(fly, [{opacity:1, transform:`translate(0px,0px) scale(${k})`},
+              {opacity:1, transform:`translate(${dx*.5}px,${dy*.5 - 70}px) scale(${k*.6}) rotate(-2deg)`, offset:.45},
+              {opacity:0, transform:`translate(${dx}px,${dy}px) scale(.42)`}], 680, {ease:GS.p3io});
+    }
+    fadeOutMs(U.f3, FXQ.out);
+    A(r, [{opacity:0, transform:'scale(.985)'},{opacity:1, transform:'none'}], 360, {delay:FXQ.out, ease:GS.p3o});
+    wordsIn(ws, t + .3, 75);
+    cue(W('narr_04', 'engineers') - .1, () => A(r.querySelector('.f4b'), [{background:'rgba(95,61,204,0)', color:'inherit'},{background:'rgba(95,61,204,.13)', color:'#4B2FB0'}], 420, {ease:GS.p3o}));
+    cue(W('narr_04', 'answers') - .25, () => rise(greet, 480, 0, 18));
+  });
+  cue(t + .85, () => { kill(U.fly); kill(U.f3); U.f3 = null; });
+});
+
+/* 5 · Built from her method: My knowledge fills; her rubric and playbook, her posts, a voice story land on their words */
+scene(() => {
+  const t = B('5') - .3, id = 'narr_05';
+  retire('f4', t, FXQ.out);
+  cue(t, () => { const r = mk(5); fadeIn(r, FXQ.gap, FXQ.in);
+    wordsIn(hwords(r.querySelector('.hd')), t + .2, 75);
+    const added = [...r.querySelectorAll('.added')]; hide(added);
+    added.forEach((a, i) => { const at = W(id, 'trained') + i*.18; cue(at, () => A(a, [{opacity:0, transform:'scale(.7)'},{opacity:1, transform:'none'}], 340, {ease:GS.backo})); sfx('pop', at, {gain:.12}); });
+    const cnt = r.querySelector('.f5count'), cats = [...r.querySelectorAll('.cat > span:last-child')], tg = cats.map(c => +c.textContent);
+    const c0 = W(id, 'trained'), c1 = WE(id, 'clients'), N = +cnt.textContent;
+    cnt.textContent = '0'; cats.forEach(c => c.textContent = '0');
+    ticker(tt => { const p = clamp((tt - c0)/(c1 - c0)), q = 1 - Math.pow(1 - p, 2.2);
+      cnt.textContent = Math.round(N*q); cats.forEach((c, i) => c.textContent = Math.round(tg[i]*q)); return tt > c1 + .3; });
+    const fl = [...r.querySelectorAll('.flt')]; hide(fl); const items = fl.map(f => [...f.querySelectorAll('.fi')]); hide(items.flat());
+    const card = (i, at) => { cue(at, () => rise(fl[i], 440, 0, 22)); sfx('pop', at, {gain:.16}); };
+    const item = (i, j, at) => { cue(at, () => rise(items[i][j], 360, 0, 10)); if (j) sfx('pop', at, {gain:.12}); };
+    card(0, W(id, 'interview') - .15); item(0, 0, W(id, 'rubric') - .05); item(0, 1, W(id, 'playbooks') - .05);
+    card(1, W(id, 'posts') - .15); item(1, 0, W(id, 'posts')); item(1, 1, W(id, 'posts') + .25);
+    card(2, W(id, 'stories') - .15); item(2, 0, W(id, 'stories'));
+  });
+});
+
+/* 6 · Late one night, face to face: Arjun at his desk for one beat (who and where); on "finds her twin" a fast dip into
+   the call: headline and his card on the left (words as he says them, SPEAKING waveform), the Talk to twin window on the
+   right. Connecting… → Listening → Speaking; her reply appears word by word under her tile, "mock interview" in pink. */
+scene(() => {
+  const t = B('6') - .3, id = 'narr_06', a0 = V('arjun_06'), a1 = VE('arjun_06'), v0 = V('meera_06'), v1 = VE('meera_06');
+  const tc = W(id, 'finds') - .2;
+  retire('f5', t, FXQ.out);
+  cue(t, () => { const r = mk(6); fadeIn(r, FXQ.gap, FXQ.in);
+    const ph = r.querySelector('.f6ph'), cap = ph.querySelector('.cap2'), hd = r.querySelector('.hd'), win = r.querySelector('.f7win'), card = r.querySelector('.f7spk');
+    hide(hd, win, card, cap);
+    A(ph, [{transform:'scale(1.06)'},{transform:'scale(1)'}], (tc - t + .3)*1000, {ease:'linear'});
+    cue(W(id, 'Arjun') - .1, () => rise(cap, 400, 0, 10));
+    // the call: a fast dip from the photo
+    cue(tc, () => { fadeOutMs(ph, FX.out); A(hd, [{opacity:1},{opacity:1}], 1);
+      A(win, [{opacity:0, transform:'translateY(24px)'},{opacity:1, transform:'none'}], 520, {delay:FX.out + 60, ease:GS.p3o}); });
+    const ws = hwords(hd), br = ws.findIndex(w => w.textContent === 'face');
+    wordsIn(ws.slice(0, br), tc + .25, 80);
+    wordsIn(ws.slice(br), W(id, 'face') - .1, 85);
+    sfx('connect', tc + .3, {gain:.28});
+    const st = win.querySelector('.f7st'), clk = win.querySelector('.ctime'), t0c = tc + .3;
+    cue(tc, () => st.textContent = 'Connecting…');
+    cue(tc + 1.0, () => st.textContent = 'Listening');
+    cue(v0 - .05, () => st.textContent = 'Speaking');
+    cue(v1 + .25, () => st.textContent = 'Listening');
+    ticker(tt => { if (!clk.isConnected) return true; const s = Math.max(0, Math.floor(tt - t0c)); clk.textContent = `00:${String(s).padStart(2, '0')}`; return false; });
+    // her tile: the lip-sync clip if it exists, else her still with a slow push while she speaks
+    const tile = win.querySelector('.tile'), v = tile.querySelector('video');
+    if (VIDEO_OK){ v.src = VIDEO_URL; vidSync(v, v0, S.clips.meera_06.duration); }
+    else { v.remove(); const ti = document.createElement('div'); ti.style.cssText = 'position:absolute;inset:0;background:url(assets/people/meera_wide.jpg) center/cover'; tile.appendChild(ti);
+      cue(v0 - .2, () => A(ti, [{transform:'scale(1)'},{transform:'scale(1.06)'}], (v1 - v0 + .4)*1000, {ease:'linear'})); }
+    cue(v0 - .1, () => A(tile, [{boxShadow:'0 12px 30px rgba(40,10,40,.18), 0 0 0 0 rgba(95,61,204,0)'},{boxShadow:'0 12px 30px rgba(40,10,40,.18), 0 0 0 5px rgba(95,61,204,.55)'}], 260));
+    cue(v1 + .2, () => A(tile, [{boxShadow:'0 12px 30px rgba(40,10,40,.18), 0 0 0 5px rgba(95,61,204,.55)'},{boxShadow:'0 12px 30px rgba(40,10,40,.18), 0 0 0 0 rgba(95,61,204,0)'}], 300));
+    // Arjun's card: rises before he speaks; his words on their spoken times; waveform while he talks
+    const p = card.querySelector('p'), aw = S.clips.arjun_06.words;
+    p.innerHTML = '\u201C' + aw.map((w, i) => `<span class="f7w" style="opacity:0">${w[0]}${i === aw.length - 1 ? '\u201D' : ''}</span>`).join(' ');
+    const pws = [...p.querySelectorAll('.f7w')];
+    cue(a0 - .5, () => rise(card, 380, 0, 16));
+    aw.forEach((w, i) => cue(a0 + w[1], () => A(pws[i], [{opacity:0},{opacity:1}], 160)));
+    const bars = [...card.querySelectorAll('.sp u')], mic = win.querySelector('.mic'), sp = card.querySelector('.sp');
+    ticker(tt => { if (!card.isConnected) return true; const on = tt >= a0 && tt < a1;
+      bars.forEach((u, i) => u.style.transform = `scaleY(${on ? (.35 + .65*Math.abs(Math.sin(tt*9 + i*1.3))).toFixed(2) : .35})`);
+      mic.style.boxShadow = on ? `0 0 0 ${(10 + 8*Math.abs(Math.sin(tt*6))).toFixed(1)}px rgba(95,61,204,.18)` : 'none';
+      return tt > v1 + 1; });
+    cue(a1 + .2, () => A(sp, [{opacity:1},{opacity:0}], 300));
+    // her reply on its spoken word times
+    const cp = win.querySelector('.cprompt'), mw = S.clips.meera_06.words, pink = new Set(['mock', 'interview.']);
+    cp.innerHTML = mw.map(w => `<span class="f7w" style="opacity:0${pink.has(w[0]) ? ';color:var(--accent)' : ''}">${w[0]}</span>`).join(' ');
+    const cws = [...cp.querySelectorAll('.f7w')];
+    mw.forEach((w, i) => cue(v0 + w[1], () => A(cws[i], [{opacity:0},{opacity:1}], 160)));
+  });
+});
+
+/* 7 · Her expertise, as agents: her portrait in its ring drops in with "Built by Meera on her twin" on "built"; on each
+   named agent a dashed line draws down from her and its card rises; prices tick in last; the mock interview takes the ring */
+scene(() => {
+  const t = B('7') - .3, id = 'narr_07';
+  retire('f6', t);
+  cue(t, () => { const r = mk(7); fadeIn(r, FX.gap, 380);
+    wordsIn(hwords(r.querySelector('.hd')), t + .3, 80);
+    const me = r.querySelector('.f7me'), lbl = r.querySelector('.lbl'), cards = [...r.querySelectorAll('.agc')], pz = cards.map(c => c.querySelector('.ft'));
+    hide(me, lbl, cards, pz);
+    const tb = W(id, 'built') - .2;
+    cue(tb, () => { A(me, [{opacity:0, transform:'scale(.9)'},{opacity:1, transform:'none'}], 420, {ease:GS.backo}); rise(lbl, 400, 160, 10); });
+    // the lines draw from her down to each card through a mask (the dashes stay put)
+    const svg = r.querySelector('svg'), NS = 'http://www.w3.org/2000/svg', defs = document.createElementNS(NS, 'defs'); svg.prepend(defs);
+    const lines = [...svg.querySelectorAll('path')].map((l, i) => {
+      const m = document.createElementNS(NS, 'mask'); m.id = 'f7m' + i;
+      [['maskUnits', 'userSpaceOnUse'], ['x', 0], ['y', 0], ['width', 1920], ['height', 1080]].forEach(([k, v]) => m.setAttribute(k, v));
+      const ml = document.createElementNS(NS, 'path'); ml.setAttribute('d', l.getAttribute('d')); ml.setAttribute('stroke', '#fff'); ml.setAttribute('stroke-width', 10); ml.setAttribute('fill', 'none');
+      m.appendChild(ml); defs.appendChild(m); const L = ml.getTotalLength() || 600;
+      ml.style.strokeDasharray = `${L}px ${L}px`; ml.style.strokeDashoffset = `${L}px`; l.setAttribute('mask', `url(#f7m${i})`); return [ml, L]; });
+    // path order in the svg: left (mock), middle (résumé), right (rehearsal)
+    [[0, W(id, 'mock')], [1, W(id, 'résumé')], [2, W(id, 'offer-call')]].forEach(([i, at]) => {
+      const [ml, L] = lines[i];
+      cue(at - .35, () => A(ml, [{strokeDashoffset:`${L}px`},{strokeDashoffset:'0px'}], 300, {ease:GS.p2o}));
+      cue(at - .05, () => A(cards[i], [{opacity:0, transform:'translateY(24px)'},{opacity:1, transform:'none'}], 480, {ease:GS.p3o}));
+      sfx('pop', at, {gain:.16});
+    });
+    const tp = WE(id, 'rehearsal') + .1;
+    pz.forEach((p, i) => cue(tp + i*.09, () => rise(p, 320, 0, 8)));
+    cue(tp + .55, () => { cards[0].classList.add('on'); A(cards[0], [{scale:'1'},{scale:'1.035'},{scale:'1'}], 520, {ease:GS.p3o}); });
+    sfx('pop', tp + .55, {gain:.14});
+  });
+  // the camera pushes into the mock interview card, which becomes the unlock card in 7a
+  const tq = B('7a') - .3 - .45;
+  cue(tq, () => { const r = U.f7, c = r && r.querySelector('.agc'); if (!c) return;
+    const p = P(c); r.style.transformOrigin = `${p.x}px ${p.y}px`;
+    A(r, [{transform:'scale(1)'},{transform:'scale(1.5)'}], 450, {ease:GS.p2i}); });
+  sfx('whoosh', tq + .15, {gain:.22});
+});
+
+/* 7a · A taste first, then the full round: the sample round ticks on "few questions"; on "unlocks" Pay with UPI → the
+   Razorpay sheet: Processing, then Payment successful (circle springs, tick draws, chime), the bar fills, the sheet
+   goes, and "Paid · Your interview is ready" slides in. */
+scene(() => {
+  const t = B('7a') - .3, id = 'narr_07a';
+  cue(t, () => { fadeOutMs(U.f7, FXQ.out); cue(t + .4, () => { kill(U.f7); U.f7 = null; });
+    const r = mk('7a'); A(r, [{opacity:0, transform:'scale(.985)'},{opacity:1, transform:'none'}], 360, {delay:FXQ.out, ease:GS.p3o});
+    wordsIn(hwords(r.querySelector('.hd')), t + .35, 80);
+    const pw = r.querySelector('.pw'), rows = [...pw.querySelectorAll(':scope > div:last-child > .card')], [sample, unlock, paid] = rows;
+    const pay = r.querySelector('.paybtn'), dim = r.querySelector('.rzd'), rz = r.querySelector('.rz');
+    const proc = rz.querySelector('.rzp'), succ = [...rz.querySelectorAll('.rb > :not(.rzp)')], ok = rz.querySelector('.ok'), tick = rz.querySelector('.ok path'), bar = rz.querySelector('.prog u');
+    const sIc = sample.querySelector('.ic'), sChip = sample.querySelector('.chip');
+    hide(sIc, sChip, paid, dim, rz, succ);
+    tick.style.strokeDasharray = '24'; tick.style.strokeDashoffset = '24';
+    const ts = W(id, 'few') - .1;
+    cue(ts, () => A(sIc, [{opacity:0, transform:'scale(.6)'},{opacity:1, transform:'scale(1.15)', offset:.6},{opacity:1, transform:'none'}], 320, {ease:GS.p3o}));
+    cue(ts + .15, () => A(sChip, [{opacity:0, transform:'scale(.8)'},{opacity:1, transform:'none'}], 300, {ease:GS.backo})); sfx('pop', ts + .15, {gain:.15});
+    const tpay = W(id, 'unlocks') - .05;
+    cue(tpay + .1, () => { A(dim, [{opacity:0},{opacity:1}], 260);
+      A(rz, [{opacity:0, transform:'translateY(40px) scale(.98)'},{opacity:1, transform:'none'}], 420, {delay:60, ease:GS.p3o}); });
+    const tok = tpay + 1.05;   // ~0.8 s of Processing
+    cue(tok, () => { A(proc, [{opacity:1},{opacity:0}], 140); proc.style.position = 'absolute';
+      succ.forEach((n, i) => A(n, [{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'none'}], 320, {delay:120 + i*70, ease:GS.p3o}));
+      A(ok, [{opacity:0, transform:'scale(.6)'},{opacity:1, transform:'scale(1.08)', offset:.65},{opacity:1, transform:'none'}], 520, {ease:GS.p3o});
+      A(tick, [{strokeDashoffset:'24'},{strokeDashoffset:'0'}], 380, {delay:240, ease:GS.p2o}); });
+    sfx('chime', tok + .2, {gain:.32});
+    cue(tok + .6, () => A(bar, [{width:'0%'},{width:'100%'}], 1300, {ease:'linear'}));
+    const tout = tok + 2.0;
+    cue(tout, () => { A(rz, [{opacity:1, transform:'none'},{opacity:0, transform:'translateY(30px)'}], 300, {ease:GS.p2i}); A(dim, [{opacity:1},{opacity:0}], 300, {delay:60});
+      pay.innerHTML = '<span data-ic="check" data-s="16"></span>Paid'; hydrate(pay); pay.style.background = '#16A34A'; });
+    cue(tout + .3, () => rise(paid, 400, 0, 12)); sfx('pop', tout + .35, {gain:.14});
+  });
+  const payEl = () => U['f7a'] && U['f7a'].querySelector('.paybtn'), tP = W(id, 'unlocks') - .05;
+  curShow(tP - .9, 1500, 960);
+  curTo(tP - .7, payEl, .55);
+  click(tP - .08, payEl, null, .38);
+});
+
+/* 7b · Scored on her rubric: the scorecard builds row by row; "Meera reviews it herself" (included) rises; he requests it */
+scene(() => {
+  const t = B('7b') - .3, id = 'narr_07b';
+  retire('f7a', t);
+  cue(t, () => { const r = mk('7b'); fadeIn(r, FX.gap, 380);
+    wordsIn(hwords(r.querySelector('.hd')), t + .3, 80);
+    const pw = r.querySelector('.pw'), [head, grid, ask] = [...pw.children], [colL, colR] = [...grid.children];
+    const score = colL.children[1], left = [...colL.children].slice(2), crit = [...colR.querySelectorAll('.crit')];
+    hide(score, left, crit, ask);
+    const t0 = W(id, 'Scored') - .05;
+    cue(t0, () => A(score, [{opacity:0, transform:'scale(.9)'},{opacity:1, transform:'none'}], 420, {ease:GS.backo})); sfx('pop', t0, {gain:.15});
+    crit.forEach((c, i) => { const at = W(id, 'rubric') - .1 + i*.14; cue(at, () => rise(c, 320, 0, 8)); sfx('pop', at, {gain:.1}); });
+    left.forEach((n, i) => cue(W(id, 'same') - .2 + i*.08, () => rise(n, 320, 0, 6)));
+    cue(WE(id, 'night') + .1, () => rise(ask, 420, 0, 12));
+  });
+  const req = () => U['f7b'] && U['f7b'].querySelector('.pw > div:last-child .btnp'), tr = B('8') - 1.0;
+  curShow(tr - .95, 1600, 980);
+  curTo(tr - .75, req, .55);
+  click(tr - .05, req, () => { const b = req(); if (b) b.textContent = 'Requested'; }, .36);
+});
+
+/* 8 · The morning after: Meera at her table; she opens his scorecard herself (Review); the night's answers light, the count to 58 */
+scene(() => {
+  const t = B('8') - .3, id = 'narr_08', tr = W(id, 'reviews');
+  retire('f7b', t);
+  cue(t, () => { const r = mk(8); fadeIn(r, FX.gap, 380);
+    wordsIn(hwords(r.querySelector('.hd')), t + .3, 80);
+    [...r.querySelectorAll('.btns')].find(b => b.textContent.trim() === 'Review').classList.add('f8rev');
+    const secs = r.querySelectorAll('.mainp .sec'), night = [secs[1], ...r.querySelectorAll('.mainp .stat')];
+    night.forEach(n => A(n, [{opacity:.32},{opacity:.32}], 1));
+    const head = secs[1], base = head.textContent.replace(/\d+\s*$/, '');
+    const c0 = W(id, 'answered') - .1, c1 = WE(id, 'fifty-eight');
+    cue(c0, () => night.forEach((n, i) => A(n, [{opacity:.32, transform:'translateY(6px)'},{opacity:1, transform:'none'}], 400, {delay:i*110, ease:GS.p3o})));
+    sfx('pop', c0 + .1, {gain:.14});
+    ticker(tt => { if (!head.isConnected) return true; const p = clamp((tt - c0)/(c1 - c0)); head.textContent = base + Math.max(1, Math.round(58*(1 - Math.pow(1 - p, 1.6)))); return tt > c1 + .2; });
+  });
+  const rev = () => U.f8 && U.f8.querySelector('.f8rev');
+  curShow(tr - 1.2, 1380, 980);
+  curTo(tr - .75, rev, .7);
+  click(tr - .02, rev, () => { const c = U.f8.querySelector('.chip.v'); if (c) c.textContent = 'In review'; }, .4);
+});
+
+/* 9 · A 1:1 with Meera herself: her booking page slides up; the live mock row rings on "one-on-one"; the 24th lights and
+   the slots stagger in on "Meera herself"; 11:30, Pay, and the button becomes "Booked · Meet link sent" on "books it" */
+scene(() => {
+  const t = B('9') - .3, id = 'narr_09';
+  retire('f8', t);
+  cue(t, () => { const r = mk(9); fadeIn(r, FX.gap, 380);
+    wordsIn(hwords(r.querySelector('.hd')), t + .3, 80);
+    const pw = r.querySelector('.pw'); A(pw, [{opacity:0, transform:`translateY(32px) ${base(pw)}`},{opacity:1, transform:base(pw)}], 520, {delay:120, ease:GS.p3o});
+    const types = [...r.querySelectorAll('.bkt')], day = r.querySelector('.mg i.d24'), slots = [...r.querySelectorAll('.sl')], payb = r.querySelector('.bks .paybtn');
+    hide(slots);
+    cue(W(id, 'one-on-one') - .1, () => { types[0].classList.add('on'); A(types[0], [{scale:'1'},{scale:'1.03'},{scale:'1'}], 360, {ease:GS.p3o}); });
+    sfx('pop', W(id, 'one-on-one'), {gain:.12});
+    const tm = W(id, 'Meera') - .1;
+    cue(tm, () => { day.classList.add('on'); A(day, [{scale:'.7'},{scale:'1.12', offset:.6},{scale:'1'}], 360, {ease:GS.p3o}); });
+    slots.forEach((s, i) => cue(tm + .15 + i*.06, () => rise(s, 300, 0, 8)));
+  });
+  const sl = () => U.f9 && U.f9.querySelectorAll('.sl')[1], pb = () => U.f9 && U.f9.querySelector('.bks .paybtn');
+  const tb = W('narr_09', 'books');
+  curShow(tb - 1.4, 1500, 980);
+  curTo(tb - 1.25, sl, .5);
+  click(tb - .7, sl, () => sl().classList.add('on'), .34);
+  curTo(tb - .55, pb, .4);
+  click(tb - .05, pb, () => { const b = pb(); b.innerHTML = '<span data-ic="check" data-s="16"></span>Booked · Meet link sent'; hydrate(b); b.style.background = '#16A34A'; }, .38);
+  sfx('chime', tb + .1, {gain:.22});
+});
+
+/* 9b · Her time, where it matters: the chosen slot flies into her next week and lands as "Live mock: Arjun" with a violet
+   ring; the booking notification slides in. The same calendar as frame 3, now calm. */
+scene(() => {
+  const t = B('9b') - .3, id = 'narr_09b';
+  cue(t, () => { const r = mk('9b'), src = U.f9 && U.f9.querySelector('.sl.on');
+    A(r, [{opacity:0},{opacity:1}], 360, {delay:FX.out, ease:EO}); fadeOutMs(U.f9, FX.out);
+    wordsIn(hwords(r.querySelector('.hd')), t + .35, 80);
+    const evs = [...r.querySelectorAll('.ev')], hl = r.querySelector('.ev.evhl'), others = evs.filter(e => e !== hl), ntf = r.querySelector('.ntf');
+    hide(hl, ntf);
+    others.forEach((e, i) => A(e, [{opacity:0, transform:'scale(.9)'},{opacity:.86, transform:'none'}], 320, {delay:FX.out + 120 + i*40, ease:GS.p3o}));
+    const tl = t + .95;
+    if (src && hl){ const a = R(src), b = R(hl);
+      const fly = document.createElement('div'); fly.className = 'f9fly'; fly.textContent = 'Live mock: Arjun';
+      fly.style.cssText = `position:absolute;left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;z-index:60;border-radius:10px;background:#5F3DCC;color:#fff;font:600 15px/1 Geist;display:flex;align-items:center;justify-content:center`;
+      world.appendChild(fly); U.fly9 = fly;
+      A(fly, [{left:a.x + 'px', top:a.y + 'px', width:a.w + 'px', height:a.h + 'px', opacity:1},
+              {left:(a.x + b.x)/2 + 'px', top:Math.min(a.y, b.y) - 60 + 'px', width:(a.w + b.w)/2 + 'px', height:(a.h + b.h)/2 + 'px', opacity:1, offset:.45},
+              {left:b.x + 'px', top:b.y + 'px', width:b.w + 'px', height:b.h + 'px', opacity:1}], 640, {delay:150, ease:GS.p3io});
+    }
+    cue(tl, () => { kill(U.fly9); U.fly9 = null; A(hl, [{opacity:.6},{opacity:1}], 160); kill(U.f9); U.f9 = null; });
+    cue(tl + .4, () => A(ntf, [{opacity:0, transform:'translateX(40px)'},{opacity:1, transform:'none'}], 460, {ease:GS.p3o}));
+    sfx('ting', tl + .45, {gain:.2});
+  });
+  sfx('whoosh', t + .2, {gain:.2});
+});
+
+/* 10 · Now, your turn: four steps rise in order on their words (answers, method, time); "Your twin" lands on top and pulses on "ready" */
+scene(() => {
+  const t = B('10') - .3, id = 'narr_10';
+  retire('f9b', t);
+  cue(t, () => { const r = mk(10); fadeIn(r, FX.gap, 380);
+    wordsIn(hwords(r.querySelector('.hd')), t + .3, 80);
+    const steps = [...r.querySelectorAll('.step')]; hide(steps);
+    // one card per phrase, bottom step first; 'time' is the second one (the first is 'any time')
+    const at = [W(id, 'answers') - .1, W(id, 'method') - .1, W(id, 'time', 1) - .1, W(id, 'ready') - .15];
+    steps.forEach((s, i) => { cue(at[i], () => A(s, [{opacity:0, transform:'translateY(40px)'},{opacity:1, transform:'none'}], 520, {ease:GS.p3o})); sfx('pop', at[i], {gain:.13}); });
+    const you = steps[3];
+    cue(at[3] + .55, () => A(you, [{boxShadow:'0 0 0 0 rgba(228,77,134,0)', scale:'1'},{boxShadow:'0 0 0 12px rgba(228,77,134,.25)', scale:'1.04', offset:.4},{boxShadow:'0 0 0 0 rgba(228,77,134,0)', scale:'1'}], 1100, {ease:GS.p2io}));
+  });
+});
+
+/* 11 · End card: the steps fall away; Meera's ring, "One conversation can change a career." on "One", the big line on
+   "Now,", then the TwinCafe logo and twincafe.com. Holds. */
+scene(() => {
+  const t = B('11') - .3, id = 'narr_11';
+  cue(t, () => { const f = U.f10; if (f) A(f, [{opacity:1, transform:'none'},{opacity:0, transform:'translateY(40px)'}], 420, {ease:GS.p2i});
+    const r = mk(11); A(r, [{opacity:1},{opacity:1}], 1);
+    const ring = r.querySelector('.e11ring'), lock = r.querySelector('.e11lock'); hide(ring, lock);
+    cue(t + .3, () => A(ring, [{opacity:0, transform:'scale(.85)'},{opacity:1, transform:'none'}], 560, {ease:GS.backo}));
+    wordsIn(hwords(r.querySelector('.e11k')), W(id, 'One') - .1, 70);
+    wordsIn(hwords(r.querySelector('.e11h')), W(id, 'Now,') - .1, 95);
+    cue(WE(id, 'you.') + .4, () => rise(lock, 600, 0, 14));
+  });
+  cue(t + .5, () => { kill(U.f10); U.f10 = null; });
+});
+
+scene(curAuto);   // last: needs every scene's cursor actions
+
+/* ================= BOOT ================= */
+function setBed(k){
+  MUS.on = k !== '0'; if (MUS.on) MUS.bed = k;
+  S.musicBuf = S.musicBufs ? S.musicBufs[MUS.bed] : null;
+  if (S.musicOut) S.musicOut.gain.value = MUS.on ? 1 : 0;
+  document.querySelectorAll('#gate .mus button').forEach(b => b.classList.toggle('on', b.dataset.bed === (MUS.on ? MUS.bed : '0')));
+}
+document.querySelectorAll('#gate .mus button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setBed(b.dataset.bed); }));
+(async () => {
+  TL = await (await fetch('content/timeline.json', {cache:'no-store'})).json();
+  TL.keys = {'1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9','0':'10','a':'7a','b':'7b','c':'9b','e':'11'};
+  S.clips = await (await fetch('assets/audio/clips.json', {cache:'no-store'})).json();
+  S.ctx = new AudioContext(); S.ctx.suspend();
+  await Promise.all(Object.entries(S.clips).map(async ([id, c]) => {
+    try { S.buffers[id] = await S.ctx.decodeAudioData(await (await fetch(c.file)).arrayBuffer()); } catch(e){ console.warn('no audio for', id); }
+  }));
+  const dec = async u => { try { const r = await fetch(u); if (!r.ok) return null; return await S.ctx.decodeAudioData(await r.arrayBuffer()); } catch(e){ return null; } };
+  await Promise.all(['pop', 'whoosh', 'send_1', 'connect', 'upload', 'tap', 'type', 'ting', 'chime'].map(async k => { S.sfx[k] = await dec(`assets/sfx/${k}.mp3`); }));
+  if (!S.sfx.ting) S.sfx.ting = S.sfx.pop;   // the soft notification ting, else a pop
+  if (!S.sfx.chime) S.sfx.chime = S.sfx.ting;   // payment success
+  S.musicOut = S.ctx.createGain(); S.musicOut.connect(S.ctx.destination);
+  const BEDS = ['electro'];   // the IIT Delhi film's Electronic style, generated 18 Dec to this film's timeline
+  S.musicBufs = {}; await Promise.all(BEDS.map(async k => { S.musicBufs[k] = await dec(`assets/music/bed_${k}.mp3`); }));
+  BEDS.filter(k => !S.musicBufs[k]).forEach(k => { const b = document.querySelector(`#gate .mus button[data-bed="${k}"]`); if (b){ b.disabled = true; b.title = `bed_${k}.mp3 not found`; } });
+  if (!S.musicBufs[MUS.bed]) MUS.bed = BEDS.find(k => S.musicBufs[k]) || MUS.bed;
+  MUS.curve = null; setBed(MUS.on ? MUS.bed : '0');
+  // the video loads whole, as a blob: a server without byte ranges leaves it unseekable, stuck on frame 0
+  try { const r = await fetch('assets/video/meera_06.mp4'); if (r.ok){ VIDEO_URL = URL.createObjectURL(await r.blob()); VIDEO_OK = true; } } catch(e){}
+  // every image the film uses (templates, inline styles, scripts), fetched and decoded before Start, so no scene
+  // waits on the network the first time it appears (17 Dec: some photos were visibly late)
+  const IMGS = [...new Set((document.documentElement.innerHTML.match(/assets\/[\w\/.-]+\.(?:jpg|jpeg|png|svg|webp)/g) || []))];
+  WHO.forEach(([, , a]) => { if (!a.startsWith('svg:')) IMGS.push(`assets/people/who/${a}.jpg`); });   // frame 2's photos are named in script
+  let nImg = 0; window.PRELOADED = [];
+  await Promise.all(IMGS.map(async u => { const im = new Image(); im.src = u; window.PRELOADED.push(im);
+    try { await im.decode(); } catch(e){ console.warn('image failed', u); }
+    $('gate').querySelector('b').textContent = `Loading images ${++nImg}/${IMGS.length}…`; }));
+  layoutVoice();
+  $('gate').querySelector('b').textContent = 'Press Space to start';
+  $('gate').querySelector('i').textContent = `Voice loaded · ${fmt(TL.end)} · holds on the end card`;
+  if (S.debug) $('dbg').classList.remove('hidden');
+  await document.fonts.ready;
+  seek(+(Q.get('t') || 0)); S.ready = true; requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>

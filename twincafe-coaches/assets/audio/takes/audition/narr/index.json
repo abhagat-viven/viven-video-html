@@ -1,0 +1,70 @@
+{
+ "role": "NARR",
+ "text": "One conversation with you can change a career.\n\nMeera coaches engineers into product roles. So she made a digital twin on Twin Cafe, an AI that answers from her experience.\n\nOne conversation can change a career. Now, everyone can start one with you.",
+ "takes": [
+  {
+   "n": 1,
+   "label": "alok_v2",
+   "voice_id": "ojNjxYKrSUDwsRrANSYc",
+   "model": "eleven_multilingual_v2",
+   "file": "1_alok_v2.mp3",
+   "secs": 17.136
+  },
+  {
+   "n": 2,
+   "label": "rishab",
+   "voice_id": "MTqBov4zzTaS7e2ZO6wS",
+   "model": "eleven_multilingual_v2",
+   "file": "2_rishab.mp3",
+   "secs": 17.74
+  },
+  {
+   "n": 3,
+   "label": "natraj",
+   "voice_id": "Cgwq6eFJ3x2WzAvRye51",
+   "model": "eleven_multilingual_v2",
+   "file": "3_natraj.mp3",
+   "secs": 16.625
+  },
+  {
+   "n": 4,
+   "label": "vedant",
+   "voice_id": "2Pn556wLX4SxlaY4Bp5S",
+   "model": "eleven_multilingual_v2",
+   "file": "4_vedant.mp3",
+   "secs": 18.019
+  },
+  {
+   "n": 5,
+   "label": "dhananjay",
+   "voice_id": "mnlHLlgagNmPlvf52KvT",
+   "model": "eleven_multilingual_v2",
+   "file": "5_dhananjay.mp3",
+   "secs": 15.511
+  },
+  {
+   "n": 6,
+   "label": "apsara",
+   "voice_id": "g19dpkfwlJXgbfszAJu4",
+   "model": "eleven_multilingual_v2",
+   "file": "6_apsara.mp3",
+   "secs": 18.158
+  },
+  {
+   "n": 7,
+   "label": "phalguni",
+   "voice_id": "L3byiSo8keRhAPMA93vd",
+   "model": "eleven_multilingual_v2",
+   "file": "7_phalguni.mp3",
+   "secs": 17.369
+  },
+  {
+   "n": 8,
+   "label": "shilpa",
+   "voice_id": "uWbx9QiUmDAVk3uWEp25",
+   "model": "eleven_multilingual_v2",
+   "file": "8_shilpa.mp3",
+   "secs": 21.177
+  }
+ ]
+}
