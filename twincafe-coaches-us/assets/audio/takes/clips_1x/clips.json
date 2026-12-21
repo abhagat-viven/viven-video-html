@@ -1,0 +1,1374 @@
+{
+ "narr_01": {
+  "speaker": "NARR",
+  "text": "One conversation with you can change a career.",
+  "file": "assets/audio/narr_01.mp3",
+  "duration": 2.71,
+  "take": "narr",
+  "words": [
+   [
+    "One",
+    0,
+    0.209
+   ],
+   [
+    "conversation",
+    0.267,
+    0.882
+   ],
+   [
+    "with",
+    0.917,
+    1.045
+   ],
+   [
+    "you",
+    1.103,
+    1.312
+   ],
+   [
+    "can",
+    1.602,
+    1.765
+   ],
+   [
+    "change",
+    1.823,
+    2.078
+   ],
+   [
+    "a",
+    2.113,
+    2.136
+   ],
+   [
+    "career.",
+    2.194,
+    2.694
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.0
+ },
+ "narr_02": {
+  "speaker": "NARR",
+  "text": "The new grad. The career switcher. The first-time manager. All looking for advice like yours.",
+  "file": "assets/audio/narr_02.mp3",
+  "duration": 5.72,
+  "take": "narr",
+  "words": [
+   [
+    "The",
+    0.034,
+    0.162
+   ],
+   [
+    "new",
+    0.22,
+    0.347
+   ],
+   [
+    "grad.",
+    0.405,
+    0.916
+   ],
+   [
+    "The",
+    1.207,
+    1.323
+   ],
+   [
+    "career",
+    1.381,
+    1.659
+   ],
+   [
+    "switcher.",
+    1.717,
+    2.298
+   ],
+   [
+    "The",
+    2.437,
+    2.553
+   ],
+   [
+    "first-time",
+    2.611,
+    3.029
+   ],
+   [
+    "manager.",
+    3.064,
+    3.668
+   ],
+   [
+    "All",
+    3.83,
+    4.086
+   ],
+   [
+    "looking",
+    4.144,
+    4.422
+   ],
+   [
+    "for",
+    4.481,
+    4.573
+   ],
+   [
+    "advice",
+    4.608,
+    4.933
+   ],
+   [
+    "like",
+    4.968,
+    5.119
+   ],
+   [
+    "yours.",
+    5.166,
+    5.7
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.0
+ },
+ "narr_03": {
+  "speaker": "NARR",
+  "text": "Everyone wants a few minutes of your time, and there's one of you.",
+  "file": "assets/audio/narr_03.mp3",
+  "duration": 3.264,
+  "take": "narr",
+  "words": [
+   [
+    "Everyone",
+    0.06,
+    0.513
+   ],
+   [
+    "wants",
+    0.56,
+    0.78
+   ],
+   [
+    "a",
+    0.815,
+    0.838
+   ],
+   [
+    "few",
+    0.896,
+    1.036
+   ],
+   [
+    "minutes",
+    1.082,
+    1.338
+   ],
+   [
+    "of",
+    1.361,
+    1.407
+   ],
+   [
+    "your",
+    1.465,
+    1.581
+   ],
+   [
+    "time,",
+    1.628,
+    2.046
+   ],
+   [
+    "and",
+    2.185,
+    2.313
+   ],
+   [
+    "there's",
+    2.359,
+    2.568
+   ],
+   [
+    "one",
+    2.626,
+    2.777
+   ],
+   [
+    "of",
+    2.812,
+    2.87
+   ],
+   [
+    "you.",
+    2.916,
+    3.23
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.016
+ },
+ "narr_04": {
+  "speaker": "NARR",
+  "text": "Rachel coaches engineers into product roles. So she made a digital twin on Twin Cafe, an AI that answers from her experience.",
+  "file": "assets/audio/narr_04.mp3",
+  "duration": 8.31,
+  "take": "narr",
+  "words": [
+   [
+    "Rachel",
+    0.073,
+    0.421
+   ],
+   [
+    "coaches",
+    0.491,
+    0.873
+   ],
+   [
+    "engineers",
+    0.955,
+    1.466
+   ],
+   [
+    "into",
+    1.524,
+    1.709
+   ],
+   [
+    "product",
+    1.791,
+    2.151
+   ],
+   [
+    "roles.",
+    2.209,
+    2.673
+   ],
+   [
+    "So",
+    2.836,
+    3.01
+   ],
+   [
+    "she",
+    3.091,
+    3.242
+   ],
+   [
+    "made",
+    3.312,
+    3.497
+   ],
+   [
+    "a",
+    3.532,
+    3.555
+   ],
+   [
+    "digital",
+    3.613,
+    3.95
+   ],
+   [
+    "twin",
+    4.008,
+    4.345
+   ],
+   [
+    "on",
+    4.6,
+    4.763
+   ],
+   [
+    "Twin",
+    4.821,
+    5.03
+   ],
+   [
+    "Cafe,",
+    5.088,
+    5.692
+   ],
+   [
+    "an",
+    5.831,
+    5.97
+   ],
+   [
+    "AI",
+    6.051,
+    6.458
+   ],
+   [
+    "that",
+    6.516,
+    6.644
+   ],
+   [
+    "answers",
+    6.702,
+    7.096
+   ],
+   [
+    "from",
+    7.143,
+    7.282
+   ],
+   [
+    "her",
+    7.34,
+    7.433
+   ],
+   [
+    "experience.",
+    7.491,
+    8.223
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.03
+ },
+ "narr_05": {
+  "speaker": "NARR",
+  "text": "She trained it on her interview rubric, her playbooks, her posts, and the stories she tells her clients.",
+  "file": "assets/audio/narr_05.mp3",
+  "duration": 5.805,
+  "take": "narr",
+  "words": [
+   [
+    "She",
+    0.06,
+    0.211
+   ],
+   [
+    "trained",
+    0.269,
+    0.594
+   ],
+   [
+    "it",
+    0.64,
+    0.71
+   ],
+   [
+    "on",
+    0.768,
+    0.884
+   ],
+   [
+    "her",
+    0.942,
+    1.035
+   ],
+   [
+    "interview",
+    1.093,
+    1.476
+   ],
+   [
+    "rubric,",
+    1.534,
+    2.056
+   ],
+   [
+    "her",
+    2.138,
+    2.254
+   ],
+   [
+    "playbooks,",
+    2.312,
+    2.974
+   ],
+   [
+    "her",
+    3.032,
+    3.171
+   ],
+   [
+    "posts,",
+    3.252,
+    3.728
+   ],
+   [
+    "and",
+    3.81,
+    3.961
+   ],
+   [
+    "the",
+    4.007,
+    4.077
+   ],
+   [
+    "stories",
+    4.123,
+    4.553
+   ],
+   [
+    "she",
+    4.587,
+    4.68
+   ],
+   [
+    "tells",
+    4.738,
+    4.959
+   ],
+   [
+    "her",
+    5.005,
+    5.087
+   ],
+   [
+    "clients.",
+    5.145,
+    5.76
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.025
+ },
+ "narr_06": {
+  "speaker": "NARR",
+  "text": "Late one night, Ethan, an engineer in Austin, finds her twin on LinkedIn and talks it through, face to face.",
+  "file": "assets/audio/narr_06.mp3",
+  "duration": 7.015,
+  "take": "narr",
+  "words": [
+   [
+    "Late",
+    0.073,
+    0.329
+   ],
+   [
+    "one",
+    0.387,
+    0.549
+   ],
+   [
+    "night,",
+    0.607,
+    0.944
+   ],
+   [
+    "Ethan,",
+    1.049,
+    1.571
+   ],
+   [
+    "an",
+    1.618,
+    1.757
+   ],
+   [
+    "engineer",
+    1.815,
+    2.186
+   ],
+   [
+    "in",
+    2.233,
+    2.291
+   ],
+   [
+    "Austin,",
+    2.349,
+    2.837
+   ],
+   [
+    "finds",
+    2.999,
+    3.313
+   ],
+   [
+    "her",
+    3.359,
+    3.464
+   ],
+   [
+    "twin",
+    3.522,
+    3.789
+   ],
+   [
+    "on",
+    3.893,
+    4.009
+   ],
+   [
+    "LinkedIn",
+    4.079,
+    4.555
+   ],
+   [
+    "and",
+    4.659,
+    4.88
+   ],
+   [
+    "talks",
+    4.938,
+    5.193
+   ],
+   [
+    "it",
+    5.24,
+    5.31
+   ],
+   [
+    "through,",
+    5.344,
+    5.774
+   ],
+   [
+    "face",
+    6.029,
+    6.296
+   ],
+   [
+    "to",
+    6.343,
+    6.401
+   ],
+   [
+    "face.",
+    6.459,
+    6.935
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.035
+ },
+ "narr_07": {
+  "speaker": "NARR",
+  "text": "Rachel also built agents on her expertise. A mock interview. A résumé review. A salary negotiation rehearsal.",
+  "file": "assets/audio/narr_07.mp3",
+  "duration": 7.786,
+  "take": "narr",
+  "words": [
+   [
+    "Rachel",
+    0.083,
+    0.513
+   ],
+   [
+    "also",
+    0.617,
+    0.966
+   ],
+   [
+    "built",
+    1.024,
+    1.244
+   ],
+   [
+    "agents",
+    1.302,
+    1.72
+   ],
+   [
+    "on",
+    1.825,
+    1.976
+   ],
+   [
+    "her",
+    2.034,
+    2.115
+   ],
+   [
+    "expertise.",
+    2.173,
+    2.939
+   ],
+   [
+    "A",
+    3.23,
+    3.299
+   ],
+   [
+    "mock",
+    3.381,
+    3.613
+   ],
+   [
+    "interview.",
+    3.717,
+    4.379
+   ],
+   [
+    "A",
+    4.542,
+    4.611
+   ],
+   [
+    "résumé",
+    4.716,
+    5.122
+   ],
+   [
+    "review.",
+    5.18,
+    5.668
+   ],
+   [
+    "A",
+    5.83,
+    5.9
+   ],
+   [
+    "salary",
+    6.004,
+    6.388
+   ],
+   [
+    "negotiation",
+    6.446,
+    7.061
+   ],
+   [
+    "rehearsal.",
+    7.119,
+    7.758
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.035
+ },
+ "narr_07a": {
+  "speaker": "NARR",
+  "text": "Ethan tries a few questions, then unlocks the full round.",
+  "file": "assets/audio/narr_07a.mp3",
+  "duration": 3.609,
+  "take": "narr",
+  "words": [
+   [
+    "Ethan",
+    0.06,
+    0.443
+   ],
+   [
+    "tries",
+    0.501,
+    0.815
+   ],
+   [
+    "a",
+    0.861,
+    0.896
+   ],
+   [
+    "few",
+    0.954,
+    1.105
+   ],
+   [
+    "questions,",
+    1.163,
+    1.825
+   ],
+   [
+    "then",
+    1.906,
+    2.115
+   ],
+   [
+    "unlocks",
+    2.22,
+    2.661
+   ],
+   [
+    "the",
+    2.719,
+    2.8
+   ],
+   [
+    "full",
+    2.858,
+    3.044
+   ],
+   [
+    "round.",
+    3.102,
+    3.613
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.011
+ },
+ "narr_07b": {
+  "speaker": "NARR",
+  "text": "Scored on her rubric, the same night.",
+  "file": "assets/audio/narr_07b.mp3",
+  "duration": 2.29,
+  "take": "narr",
+  "words": [
+   [
+    "Scored",
+    0.071,
+    0.535
+   ],
+   [
+    "on",
+    0.593,
+    0.698
+   ],
+   [
+    "her",
+    0.756,
+    0.837
+   ],
+   [
+    "rubric,",
+    0.895,
+    1.336
+   ],
+   [
+    "the",
+    1.359,
+    1.475
+   ],
+   [
+    "same",
+    1.533,
+    1.789
+   ],
+   [
+    "night.",
+    1.835,
+    2.265
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.03
+ },
+ "narr_08": {
+  "speaker": "NARR",
+  "text": "Next morning, Rachel reviews his scorecard herself. Her twin answered fifty-eight more overnight.",
+  "file": "assets/audio/narr_08.mp3",
+  "duration": 5.54,
+  "take": "narr",
+  "words": [
+   [
+    "Next",
+    0.068,
+    0.323
+   ],
+   [
+    "morning,",
+    0.381,
+    0.799
+   ],
+   [
+    "Rachel",
+    0.904,
+    1.217
+   ],
+   [
+    "reviews",
+    1.287,
+    1.612
+   ],
+   [
+    "his",
+    1.67,
+    1.763
+   ],
+   [
+    "scorecard",
+    1.786,
+    2.25
+   ],
+   [
+    "herself.",
+    2.297,
+    2.935
+   ],
+   [
+    "Her",
+    3.156,
+    3.295
+   ],
+   [
+    "twin",
+    3.353,
+    3.574
+   ],
+   [
+    "answered",
+    3.644,
+    4.015
+   ],
+   [
+    "fifty-eight",
+    4.073,
+    4.514
+   ],
+   [
+    "more",
+    4.549,
+    4.816
+   ],
+   [
+    "overnight.",
+    4.886,
+    5.548
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.03
+ },
+ "narr_09": {
+  "speaker": "NARR",
+  "text": "And when he wants a one-on-one with Rachel herself, he books it.",
+  "file": "assets/audio/narr_09.mp3",
+  "duration": 3.52,
+  "take": "narr",
+  "words": [
+   [
+    "And",
+    0.045,
+    0.22
+   ],
+   [
+    "when",
+    0.289,
+    0.452
+   ],
+   [
+    "he",
+    0.51,
+    0.58
+   ],
+   [
+    "wants",
+    0.638,
+    0.881
+   ],
+   [
+    "a",
+    0.916,
+    0.951
+   ],
+   [
+    "one-on-one",
+    1.021,
+    1.462
+   ],
+   [
+    "with",
+    1.497,
+    1.636
+   ],
+   [
+    "Rachel",
+    1.682,
+    1.938
+   ],
+   [
+    "herself,",
+    1.996,
+    2.577
+   ],
+   [
+    "he",
+    2.762,
+    2.844
+   ],
+   [
+    "books",
+    2.902,
+    3.145
+   ],
+   [
+    "it.",
+    3.203,
+    3.529
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.0
+ },
+ "narr_09b": {
+  "speaker": "NARR",
+  "text": "Her twin handled the rest, so her time goes where it matters.",
+  "file": "assets/audio/narr_09b.mp3",
+  "duration": 3.723,
+  "take": "narr",
+  "words": [
+   [
+    "Her",
+    0.06,
+    0.223
+   ],
+   [
+    "twin",
+    0.281,
+    0.582
+   ],
+   [
+    "handled",
+    0.687,
+    1.012
+   ],
+   [
+    "the",
+    1.047,
+    1.117
+   ],
+   [
+    "rest,",
+    1.175,
+    1.616
+   ],
+   [
+    "so",
+    1.778,
+    1.906
+   ],
+   [
+    "her",
+    1.976,
+    2.08
+   ],
+   [
+    "time",
+    2.138,
+    2.452
+   ],
+   [
+    "goes",
+    2.51,
+    2.73
+   ],
+   [
+    "where",
+    2.765,
+    2.916
+   ],
+   [
+    "it",
+    2.951,
+    3.009
+   ],
+   [
+    "matters.",
+    3.055,
+    3.717
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.017
+ },
+ "narr_10": {
+  "speaker": "NARR",
+  "text": "Your answers, any time. Your method, as agents. Your time, for the people ready for it.",
+  "file": "assets/audio/narr_10.mp3",
+  "duration": 5.342,
+  "take": "narr",
+  "words": [
+   [
+    "Your",
+    0.06,
+    0.246
+   ],
+   [
+    "answers,",
+    0.304,
+    0.791
+   ],
+   [
+    "any",
+    0.826,
+    1.023
+   ],
+   [
+    "time.",
+    1.081,
+    1.546
+   ],
+   [
+    "Your",
+    1.708,
+    1.883
+   ],
+   [
+    "method,",
+    1.929,
+    2.312
+   ],
+   [
+    "as",
+    2.335,
+    2.486
+   ],
+   [
+    "agents.",
+    2.556,
+    3.218
+   ],
+   [
+    "Your",
+    3.287,
+    3.473
+   ],
+   [
+    "time,",
+    3.531,
+    3.891
+   ],
+   [
+    "for",
+    3.938,
+    4.054
+   ],
+   [
+    "the",
+    4.1,
+    4.17
+   ],
+   [
+    "people",
+    4.205,
+    4.483
+   ],
+   [
+    "ready",
+    4.53,
+    4.75
+   ],
+   [
+    "for",
+    4.808,
+    4.971
+   ],
+   [
+    "it.",
+    5.04,
+    5.331
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.018
+ },
+ "narr_11": {
+  "speaker": "NARR",
+  "text": "One conversation can change a career. Now, everyone can start one with you.",
+  "file": "assets/audio/narr_11.mp3",
+  "duration": 4.046,
+  "take": "narr",
+  "words": [
+   [
+    "One",
+    0.06,
+    0.292
+   ],
+   [
+    "conversation",
+    0.35,
+    1.024
+   ],
+   [
+    "can",
+    1.082,
+    1.209
+   ],
+   [
+    "change",
+    1.267,
+    1.523
+   ],
+   [
+    "a",
+    1.546,
+    1.581
+   ],
+   [
+    "career.",
+    1.639,
+    2.15
+   ],
+   [
+    "Now,",
+    2.289,
+    2.498
+   ],
+   [
+    "everyone",
+    2.544,
+    2.928
+   ],
+   [
+    "can",
+    2.962,
+    3.079
+   ],
+   [
+    "start",
+    3.125,
+    3.334
+   ],
+   [
+    "one",
+    3.392,
+    3.508
+   ],
+   [
+    "with",
+    3.543,
+    3.659
+   ],
+   [
+    "you.",
+    3.717,
+    4.007
+   ]
+  ],
+  "voice": "Wren",
+  "trimmed_lead": 0.024
+ },
+ "rachel_06": {
+  "speaker": "RACHEL",
+  "text": "Yes. Your engineering years already count, if you tell them as product decisions. Start with my mock interview. Try a few questions and see how it feels.",
+  "file": "assets/audio/rachel_06.mp3",
+  "duration": 8.32,
+  "take": "rachel",
+  "words": [
+   [
+    "Yes.",
+    0,
+    0.43
+   ],
+   [
+    "Your",
+    0.488,
+    0.662
+   ],
+   [
+    "engineering",
+    0.72,
+    1.242
+   ],
+   [
+    "years",
+    1.289,
+    1.509
+   ],
+   [
+    "already",
+    1.567,
+    1.904
+   ],
+   [
+    "count,",
+    1.962,
+    2.264
+   ],
+   [
+    "if",
+    2.287,
+    2.38
+   ],
+   [
+    "you",
+    2.426,
+    2.508
+   ],
+   [
+    "tell",
+    2.566,
+    2.728
+   ],
+   [
+    "them",
+    2.775,
+    2.914
+   ],
+   [
+    "as",
+    2.961,
+    3.042
+   ],
+   [
+    "product",
+    3.1,
+    3.46
+   ],
+   [
+    "decisions.",
+    3.506,
+    4.156
+   ],
+   [
+    "Start",
+    4.563,
+    4.853
+   ],
+   [
+    "with",
+    4.888,
+    5.027
+   ],
+   [
+    "my",
+    5.074,
+    5.155
+   ],
+   [
+    "mock",
+    5.213,
+    5.41
+   ],
+   [
+    "interview.",
+    5.468,
+    6.014
+   ],
+   [
+    "Try",
+    6.084,
+    6.339
+   ],
+   [
+    "a",
+    6.397,
+    6.432
+   ],
+   [
+    "few",
+    6.478,
+    6.606
+   ],
+   [
+    "questions",
+    6.664,
+    7.094
+   ],
+   [
+    "and",
+    7.14,
+    7.233
+   ],
+   [
+    "see",
+    7.279,
+    7.419
+   ],
+   [
+    "how",
+    7.454,
+    7.558
+   ],
+   [
+    "it",
+    7.616,
+    7.686
+   ],
+   [
+    "feels.",
+    7.732,
+    8.243
+   ]
+  ]
+ },
+ "ethan_06": {
+  "speaker": "ETHAN",
+  "text": "I'm a backend engineer, five years in. I want to move into product. Can you help me?",
+  "file": "assets/audio/ethan_06.mp3",
+  "duration": 4.02,
+  "take": "ethan",
+  "words": [
+   [
+    "I'm",
+    0,
+    0.186
+   ],
+   [
+    "a",
+    0.232,
+    0.255
+   ],
+   [
+    "backend",
+    0.302,
+    0.615
+   ],
+   [
+    "engineer,",
+    0.673,
+    1.091
+   ],
+   [
+    "five",
+    1.138,
+    1.335
+   ],
+   [
+    "years",
+    1.37,
+    1.556
+   ],
+   [
+    "in.",
+    1.614,
+    1.858
+   ],
+   [
+    "I",
+    1.939,
+    1.974
+   ],
+   [
+    "want",
+    2.055,
+    2.171
+   ],
+   [
+    "to",
+    2.194,
+    2.241
+   ],
+   [
+    "move",
+    2.276,
+    2.415
+   ],
+   [
+    "into",
+    2.45,
+    2.554
+   ],
+   [
+    "product.",
+    2.601,
+    3.1
+   ],
+   [
+    "Can",
+    3.32,
+    3.46
+   ],
+   [
+    "you",
+    3.506,
+    3.576
+   ],
+   [
+    "help",
+    3.611,
+    3.75
+   ],
+   [
+    "me?",
+    3.796,
+    3.947
+   ]
+  ]
+ }
+}

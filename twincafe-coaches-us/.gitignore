@@ -1,0 +1,21 @@
+.env
+reference/
+deliverables/*.wav
+deliverables/*.mp4
+__pycache__/
+assets/real/
+# big sources the film doesn't load (kept locally; regenerate with tools/)
+assets/people/*.png
+assets/music/raw/
+assets/music/pre_arjun/
+assets/music/bed_a.mp3
+assets/music/bed_b.mp3
+assets/audio/takes/old/
+assets/audio/takes/*.raw.mp3
+assets/audio/*_raw.mp3
+assets/music/pre_chetan/
+assets/music/pre_9b/
+assets/music/regen_9b/
+
+# internal planning notes (cite internal GTM docs); kept local
+content/storyline.md
