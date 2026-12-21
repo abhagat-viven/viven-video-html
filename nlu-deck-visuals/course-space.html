@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course Space · slide visual</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* uc-course .vis: 600x518 */
+  :root { --w: 600px; --h: 518px; --z: 1.08; }
+  .frame { width: var(--w); height: var(--h); }
+  .app { width: calc(var(--w) / var(--z)); height: calc(var(--h) / var(--z)); transform: scale(var(--z)); }
+</style>
+</head>
+<body>
+<div class="frame" id="shot">
+  <div class="app">
+    <div class="hd">
+      <span class="bk"><i data-ic="back" data-s="18"></i></span>
+      <span class="av lg"><img src="img/space-crim.jpg" alt=""></span>
+      <span class="tt"><b>Criminal Law I<span class="ad">Admin</span></b><span>62 members</span></span>
+      <span class="rt"><span class="ib"><i data-ic="search" data-s="16"></i></span><span class="ib"><i data-ic="dots" data-s="16"></i></span></span>
+    </div>
+
+    <div class="log">
+      <div class="part">
+        <span class="av"><img src="img/student.jpg" alt=""></span>
+        <div class="col">
+          <p class="nm">Riya</p>
+          <div class="them"><span class="mention">@space</span> What’s this week’s reading on mens rea about?<span class="tm">7:12 PM</span></div>
+        </div>
+      </div>
+
+      <div class="part">
+        <span class="av"><img src="img/space-crim.jpg" alt=""><b class="tw"></b></span>
+        <div class="col">
+          <p class="nm">Criminal Law I’s Twin</p>
+          <article class="ans">
+            <div class="bdy">
+              <p>Intention, knowledge and negligence, and how courts tell them apart. The first two cases on Week 4’s list set out the test.</p>
+            </div>
+            <div class="meta">
+              <span class="chip"><i data-ic="books" data-s="14"></i>3 Sources</span>
+              <span class="r">7:12 PM</span>
+            </div>
+            <div class="ft"><span class="btn"><i data-ic="chime" data-s="16"></i>Chime in</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <p class="ph">Ask Criminal Law I</p>
+      <div class="row">
+        <span class="ci"><i data-ic="add" data-s="18"></i></span>
+        <span class="rt">
+          <span class="npv"><span class="to">To:</span> Everyone <i data-ic="down" data-s="14"></i></span>
+          <span class="ci"><i data-ic="mic" data-s="18"></i></span>
+          <span class="ci snd"><i data-ic="up" data-s="18"></i></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+</body>
+</html>
